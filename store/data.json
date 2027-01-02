@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-02T10:47:52.808Z",
+ "checkedAt": "2027-01-02T10:56:26.082Z",
  "heartbeat": "2027-01",
  "fetched": {
   "wikipedia": "2027-01-02T00:26:02.451Z"
@@ -6019,7 +6019,7 @@
    "name": "The Vanguard",
    "start": "2027-01-02",
    "end": "2027-01-03",
-   "done": 4,
+   "done": 5,
    "of": 12
   },
   "skyesports-championship-2026-the-gauntlet": {
@@ -6039,21 +6039,21 @@
    "name": "The Vanguard",
    "start": "2027-01-02",
    "end": "2027-01-03",
-   "done": 4,
+   "done": 5,
    "of": 12,
    "rows": [
     {
      "team": "Higg Boson",
      "rank": 1,
-     "total": 48,
-     "pos": 16,
-     "fin": 32,
+     "total": 59,
+     "pos": 20,
+     "fin": 39,
      "w": 1,
-     "mv": 2,
      "by": [
       27,
       8,
       2,
+      11,
       11
      ]
     },
@@ -6064,121 +6064,157 @@
      "pos": 16,
      "fin": 31,
      "w": 1,
-     "mv": -1,
      "by": [
       17,
       0,
       22,
-      8
+      8,
+      0
      ]
     },
     {
      "team": "Team Apex Gaming",
      "rank": 3,
-     "total": 41,
-     "pos": 15,
-     "fin": 26,
+     "total": 47,
+     "pos": 17,
+     "fin": 30,
      "w": 0,
-     "mv": -1,
      "by": [
       20,
       13,
       5,
-      3
+      3,
+      6
      ]
     },
     {
      "team": "VR1 Esports",
      "rank": 4,
-     "total": 36,
+     "total": 41,
      "pos": 16,
-     "fin": 20,
+     "fin": 25,
      "w": 1,
-     "mv": 5,
      "by": [
       4,
       0,
       13,
-      19
-     ]
-    },
-    {
-     "team": "Veltrik",
-     "rank": 5,
-     "total": 30,
-     "pos": 9,
-     "fin": 21,
-     "w": 0,
-     "mv": 2,
-     "by": [
-      3,
-      10,
-      6,
-      11
+      19,
+      5
      ]
     },
     {
      "team": "Astrix",
-     "rank": 6,
-     "total": 27,
-     "pos": 9,
-     "fin": 18,
+     "rank": 5,
+     "total": 40,
+     "pos": 15,
+     "fin": 25,
      "w": 0,
+     "mv": 1,
      "by": [
       8,
       1,
       14,
-      4
+      4,
+      13
+     ]
+    },
+    {
+     "team": "GG Esports",
+     "rank": 6,
+     "total": 34,
+     "pos": 18,
+     "fin": 16,
+     "w": 1,
+     "mv": 2,
+     "by": [
+      2,
+      17,
+      6,
+      1,
+      8
      ]
     },
     {
      "team": "Myth Official",
      "rank": 7,
-     "total": 27,
+     "total": 33,
      "pos": 9,
-     "fin": 18,
+     "fin": 24,
      "w": 0,
-     "mv": -3,
      "by": [
       7,
       15,
       4,
-      1
+      1,
+      6
      ]
     },
     {
-     "team": "GG Esports",
+     "team": "Veltrik",
      "rank": 8,
-     "total": 26,
-     "pos": 13,
-     "fin": 13,
-     "w": 1,
+     "total": 30,
+     "pos": 9,
+     "fin": 21,
+     "w": 0,
      "mv": -3,
      "by": [
-      2,
-      17,
+      3,
+      10,
       6,
-      1
+      11,
+      0
      ]
     },
     {
      "team": "Team Areeb",
      "rank": 9,
-     "total": 26,
+     "total": 28,
      "pos": 10,
-     "fin": 16,
+     "fin": 18,
      "w": 0,
-     "mv": 1,
      "by": [
       1,
       5,
       11,
-      9
+      9,
+      2
+     ]
+    },
+    {
+     "team": "Learn From Past",
+     "rank": 10,
+     "total": 28,
+     "pos": 9,
+     "fin": 19,
+     "w": 0,
+     "mv": 1,
+     "by": [
+      9,
+      1,
+      1,
+      10,
+      7
+     ]
+    },
+    {
+     "team": "CRQ",
+     "rank": 11,
+     "total": 26,
+     "pos": 11,
+     "fin": 15,
+     "w": 1,
+     "mv": 5,
+     "by": [
+      2,
+      2,
+      0,
+      1,
+      21
      ]
     },
     {
      "team": "Orangutan",
-     "rank": 10,
+     "rank": 12,
      "total": 22,
      "pos": 1,
      "fin": 21,
@@ -6188,49 +6224,22 @@
       10,
       7,
       2,
-      3
-     ]
-    },
-    {
-     "team": "Learn From Past",
-     "rank": 11,
-     "total": 21,
-     "pos": 6,
-     "fin": 15,
-     "w": 0,
-     "mv": 1,
-     "by": [
-      9,
-      1,
-      1,
-      10
+      3,
+      0
      ]
     },
     {
      "team": "Naqsh Esports",
-     "rank": 12,
-     "total": 17,
-     "pos": 4,
-     "fin": 13,
+     "rank": 13,
+     "total": 20,
+     "pos": 5,
+     "fin": 15,
      "w": 0,
      "mv": -1,
      "by": [
       13,
       2,
       1,
-      1
-     ]
-    },
-    {
-     "team": "Santa Esports Titans",
-     "rank": 13,
-     "total": 14,
-     "pos": 3,
-     "fin": 11,
-     "w": 0,
-     "by": [
-      4,
-      6,
       1,
       3
      ]
@@ -6238,43 +6247,48 @@
     {
      "team": "Zero Ark",
      "rank": 14,
-     "total": 14,
-     "pos": 0,
-     "fin": 14,
+     "total": 19,
+     "pos": 1,
+     "fin": 18,
      "w": 0,
      "by": [
       4,
       2,
       3,
+      5,
       5
      ]
     },
     {
-     "team": "Team 8Bit",
+     "team": "Santa Esports Titans",
      "rank": 15,
-     "total": 10,
-     "pos": 0,
-     "fin": 10,
+     "total": 16,
+     "pos": 3,
+     "fin": 13,
      "w": 0,
+     "mv": -2,
+     "by": [
+      4,
+      6,
+      1,
+      3,
+      2
+     ]
+    },
+    {
+     "team": "Team 8Bit",
+     "rank": 16,
+     "total": 14,
+     "pos": 0,
+     "fin": 14,
+     "w": 0,
+     "mv": -1,
      "by": [
       4,
       4,
       1,
-      1
-     ]
-    },
-    {
-     "team": "CRQ",
-     "rank": 16,
-     "total": 5,
-     "pos": 1,
-     "fin": 4,
-     "w": 0,
-     "by": [
-      2,
-      2,
-      0,
-      1
+      1,
+      4
      ]
     }
    ],
@@ -6310,6 +6324,15 @@
      "fin": 9,
      "mvp": "Superb",
      "mf": 5
+    },
+    {
+     "n": 5,
+     "map": "Miramar",
+     "day": 1,
+     "team": "CRQ",
+     "fin": 11,
+     "mvp": "Evil",
+     "mf": 5
     }
    ],
    "up": {
@@ -6320,7 +6343,7 @@
     "n": 12,
     "to": "The Final Survival"
    },
-   "at": "2027-01-02T10:17:17.239Z"
+   "at": "2027-01-02T10:56:26.082Z"
   },
   {
    "eventId": "sky-champ-2026",
