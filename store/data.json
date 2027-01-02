@@ -158,7 +158,9 @@
      "name": "In-game qualifiers",
      "start": "2027-01-15",
      "end": "2027-01-21",
-     "note": "Top 1,024 squads go through"
+     "note": "Top 1,024 squads go through",
+     "go": 1024,
+     "to": "Round 1"
     },
     {
      "name": "The Grind",
@@ -166,47 +168,91 @@
      "end": "2027-02-09",
      "teams": 64,
      "side": true,
-     "note": "Invited teams, played alongside the open rounds"
+     "note": "Invited teams, played alongside the open rounds",
+     "path": "grind",
+     "go": 8,
+     "to": "Grind Lane 2"
     },
     {
      "name": "Round 1",
      "start": "2027-01-28",
      "end": "2027-02-04",
      "teams": 1024,
-     "note": "The open field starts here"
+     "note": "The open field starts here",
+     "go": 496,
+     "to": "Round 2"
     },
     {
      "name": "Round 2",
      "start": "2027-02-11",
      "end": "2027-02-14",
-     "note": "16 Grind teams join"
+     "note": "16 Grind teams join",
+     "teams": 512,
+     "go": 224,
+     "to": "Round 3",
+     "join": 16
+    },
+    {
+     "name": "Grind Lane 1",
+     "start": "2027-02-15",
+     "end": "2027-02-18",
+     "teams": 24,
+     "side": true,
+     "path": "grind",
+     "go": 8,
+     "to": "Grind Lane 2",
+     "note": "Top 8 go on to Grind Lane 2"
     },
     {
      "name": "Round 3",
      "start": "2027-02-22",
      "end": "2027-02-25",
-     "note": "32 Grind teams join"
+     "note": "32 Grind teams join",
+     "teams": 256,
+     "go": 120,
+     "to": "Round 4",
+     "join": 32
+    },
+    {
+     "name": "Grind Lane 2",
+     "start": "2027-02-27",
+     "end": "2027-02-28",
+     "teams": 16,
+     "side": true,
+     "path": "grind",
+     "go": 8,
+     "to": "the quarter-finals",
+     "note": "Top 8 go on to the quarter-finals"
     },
     {
      "name": "Round 4",
      "start": "2027-03-04",
      "end": "2027-03-07",
      "teams": 128,
-     "note": "40 of 128 teams go through"
+     "note": "40 of 128 teams go through",
+     "go": 40,
+     "to": "the quarter-finals",
+     "join": 8
     },
     {
      "name": "Quarter-finals",
      "start": "2027-03-11",
      "end": "2027-03-14",
      "teams": 48,
-     "note": "Top 6 go straight to the final"
+     "note": "Top 6 go straight to the final",
+     "go": 32,
+     "to": "the semi-finals",
+     "seats": 6
     },
     {
      "name": "Semi-finals",
      "start": "2027-03-24",
      "end": "2027-03-27",
      "teams": 32,
-     "note": "6 places in the final"
+     "note": "6 places in the final",
+     "go": 16,
+     "to": "the survival stage",
+     "seats": 6
     },
     {
      "name": "Survival stage",
@@ -214,7 +260,8 @@
      "end": "2027-03-29",
      "teams": 16,
      "side": true,
-     "note": "Last 4 places in the final"
+     "note": "Last 4 places in the final",
+     "seats": 4
     },
     {
      "name": "Grand finals",
@@ -224,7 +271,24 @@
      "note": "Three days on stage in Surat"
     }
    ],
-   "city": "Surat"
+   "city": "Surat",
+   "watch": {
+    "label": "KRAFTON India Esports on YouTube",
+    "url": "https://www.youtube.com/channel/UCugG6-k5QGbq_iDEPAnG4NQ",
+    "platform": "YouTube",
+    "id": "UCugG6-k5QGbq_iDEPAnG4NQ"
+   },
+   "checked": "2027-01-02",
+   "entry": {
+    "closes": "2027-01-10",
+    "url": "https://www.kraftonindiaesports.com/ActiveTournaments/BGIS2027",
+    "rules": [
+     "Indian citizens, 16 or older",
+     "BGMI level 30 or higher",
+     "Platinum I or higher in ranked classic squad matches (TPP)",
+     "A squad of four, with a fifth player if you like"
+    ]
+   }
   },
   {
    "id": "pmgo-2027-s1",

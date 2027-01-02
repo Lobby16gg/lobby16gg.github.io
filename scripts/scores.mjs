@@ -63,7 +63,7 @@ export async function scores({ data, site, get, now, today, budget = 6 }) {
       if (!same) { rounds.splice(old ? rounds.indexOf(old) : rounds.length, old ? 1 : 0, { ...next, at: new Date(now).toISOString() }); }
     } catch (err) { log.push(`Zone Standings: ${s}: ${err.message}`); if (/HTTP (403|429|5)/.test(err.message)) throw err; }
   }
-  rounds.sort((a, b) => b.start.localeCompare(a.start)); data.rounds = rounds.slice(0, 14);
+  rounds.sort((a, b) => b.start.localeCompare(a.start)); data.rounds = rounds.slice(0, 24);
   // A finished grand final becomes a normal points table by itself.
   for (const e of on) {
     const mine = data.rounds.filter(r => r.eventId === e.id), pages = Object.values(map).filter(p => p.event === e.id), f = mine.find(r => isFinal(r.name)) || (pages.length === 1 ? mine[0] : null), name = /\d{4}/.test(e.short || '') ? e.short : e.name;
