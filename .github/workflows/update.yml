@@ -54,7 +54,7 @@ jobs:
       - continue-on-error: true
         run: node tools/cards.mjs
       # A ready page for every address, so people can find them on Google.
-      - run: node scripts/pages.mjs
+      - run: node scripts/pages.mjs site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
@@ -68,3 +68,6 @@ jobs:
       - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with: { artifact_name: github-pages-again }
+      # Tell Bing and friends which pages changed. Google reads the sitemap instead.
+      - continue-on-error: true
+        run: node scripts/ping.mjs

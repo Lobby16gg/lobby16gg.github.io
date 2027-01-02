@@ -1,18 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { eventCard, buildPages, key } from '../scripts/pages.mjs';
+import { eventCard, buildPages, key, stamp, ROBOTS } from '../scripts/pages.mjs';
 
 const read = f => readFile(new URL(f, import.meta.url), 'utf8');
 const data = JSON.parse(await read('../store/data.json')), index = await read('../site/index.html');
-const { pages, skipped, sitemap, quiet, cards } = buildPages(data, index);
+const { pages, skipped, sitemap, quiet, cards, home } = buildPages(data, index);
 
 test('every page is complete, with its own title and address', () => {
   assert.deepEqual(skipped, []);
   assert.ok(pages.size > 20);
   const titles = new Set();
   for (const [p, h] of pages) {
-    assert.match(p, /^\/(404|live|points|schedule|news|about|rankings|privacy|guide(\/hindi)?|(team|tournament)(\/[a-z0-9-]+)?)\/$/);
+    assert.match(p, /^\/(404|live|points|schedule|news|about|rankings|answers|privacy|guide(\/hindi)?|(team|tournament)(\/[a-z0-9-]+)?)\/$/);
     assert.doesNotMatch(h.replace(/<script>[\s\S]*?<\/script>/g, ''), /undefined|NaN|\[object|Invalid Date/, p);
     assert.equal((h.match(/<h1/g) || []).length, 1, p);
     if (p !== '/404/') assert.ok(h.includes(`<link rel="canonical" href="https://lobby16.com${p}">`), p);
@@ -82,4 +82,25 @@ test('event cards for Google hold only what is known', () => {
   const o = card({ tickets: { url: 'https://t.example/', price: 0, from: '2027-03-10' } }).offers; assert.equal(o.price, 0); assert.equal(o.priceCurrency, 'INR'); assert.equal(o.validFrom, '2027-03-10');
   const live = [...pages.values()].flatMap(h => [...h.matchAll(/ld\+json">(.*?)<\/script>/g)].flatMap(m => JSON.parse(m[1]))).filter(x => x['@type'] === 'SportsEvent');
   for (const x of live) assert.equal(x.location['@type'], 'Place', x.name);
+});
+
+test('quick answers say what the data says, on their own page and on Home', () => {
+  const d = structuredClone(data); d.checkedAt = '2027-01-02T16:00:00.000Z'; d.events.find(e => e.id === 'sky-champ-2026').stages.find(s => s.name === 'The Vanguard').start = '2027-01-02';
+  const on = at => { const r = buildPages({ ...d, checkedAt: at }, index), L = JSON.parse(r.pages.get('/answers/').match(/ld\+json">(.*?)<\/script>/)[1]); return q => L.find(x => x['@type'] === 'FAQPage').mainEntity.find(x => q.test(x.name))?.acceptedAnswer.text; };
+  const now = on('2027-01-02T16:00:00.000Z');
+  assert.match(now(/^Who won BGIS 2026/), /^Team SouL\. .*173 points/); assert.match(now(/^How many trophies does Team SouL/), /^4 major BGMI titles\. .*CEGC 2025 and PMIS 2019/); assert.match(now(/^Is there a BGMI tournament match today/), /^Yes, The Vanguard/);
+  assert.match(on('2027-01-09T06:00:00.000Z')(/match today/), /^No match today\. Nothing is planned for 9 January 2027\. Next up: The Grand Finale .* 11 January 2027/);
+  assert.match(on('2027-01-01T20:00:00.000Z')(/match today/), /^Yes/, 'after midnight in India it is already the next day');
+  const later = on('2028-06-01T06:00:00.000Z'); assert.match(later(/going on now/), /^None right now/); assert.equal(later(/squad join/), undefined);
+  assert.match(home, /<div class="wrap sec" id="fans"><div/); assert.match(home, /Who won BGIS 2026\?/); assert.equal((home.match(/"WebSite"/g) || []).length, 1); assert.ok(!pages.get('/team/').includes('"WebSite"'));
+  assert.match(pages.get('/team/team-soul/'), /Also won<\/h3>.*PMIS 2019, before BGMI existed/); assert.match(pages.get('/tournament/bgis-2026/'), /Who was the MVP of BGIS 2026\?/);
+});
+
+test('search engines hear about a page only when it really changed, and not too often', () => {
+  const H = 36e5, t = Date.parse('2027-01-05T00:00:00Z'), page = (n, u = 1) => [['/x/', `<link href="/a.css?v=${u}"><p>${n}</p><p>Updated ${u} o'clock.</p>`]], go = (p, old, h) => stamp(p, old, new Date(t + h * H));
+  const a = go(page('one'), {}, 0); assert.deepEqual(a.tell, ['/x/']); assert.match(a.sitemap, /<lastmod>2027-01-05T00:00:00.000Z<\/lastmod>/);
+  const b = go(page('one', 2), a.seen, 1); assert.deepEqual(b.tell, []); assert.deepEqual(b.seen, a.seen);
+  const c = go(page('two'), b.seen, 2); assert.deepEqual(c.tell, []); assert.match(c.sitemap, /T02:00/); assert.deepEqual(go(page('two'), c.seen, 7).tell, ['/x/'], 'told once the six hours are over');
+  assert.deepEqual(go(page('one'), null, 0).tell, [], 'nobody is told when the live list could not be read');
+  assert.match(ROBOTS, /^User-agent: \*\nAllow: \/\n/); assert.ok(!/OAI-SearchBot|PerplexityBot|Googlebot|bingbot/.test(ROBOTS));
 });

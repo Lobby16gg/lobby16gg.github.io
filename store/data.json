@@ -5243,6 +5243,19 @@
    "points": 233
   }
  ],
+ "also": [
+  {
+   "event": "CEGC 2025",
+   "team": "Team SouL",
+   "end": "2025-11-16"
+  },
+  {
+   "event": "PMIS 2019",
+   "team": "Team SouL",
+   "end": "2019-03-10",
+   "note": "before BGMI existed"
+  }
+ ],
  "teams": [
   {
    "name": "Team SouL",

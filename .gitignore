@@ -13,6 +13,9 @@ site/schedule/
 site/news/
 site/about/
 site/rankings/
+site/answers/
+site/seen.json
+tell.json
 site/og/
 site/404.html
 # Private notes: this repository is public

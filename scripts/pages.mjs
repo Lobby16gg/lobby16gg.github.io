@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { answers, tourAnswers, indiaDay } from './answers.mjs';
 
 const SITE = 'https://lobby16.com';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -113,7 +114,7 @@ ${lang === 'hi' ? fonts.replace('&display=swap', '&family=Hind:wght@400;500;600;
 <main>
 ${body.replace('<!--crumbs-->', `<p class="crumb">${crumbs.slice(0, -1).map(([n, p]) => `<a href="${p}">${esc(n)}</a>`).join(' / ')}</p>`)}
 </main>
-<footer><div class="wrap"><div><p>Updated ${esc(updated)}.</p>${D.tables.some(t => t.source === 'Wikipedia') ? '<p style="margin-top:8px">World championship results from <a href="https://en.wikipedia.org/wiki/PUBG_Mobile_Global_Championship_2026">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>' : ''}${credit ? '<p style="margin-top:8px">' + (D.events.some(e => e.page) ? 'Tournament data' : 'India ranking') + ' from <a href="https://liquipedia.net/pubgmobile/BGMI_Esports/KIE_Global_Leaderboard">Liquipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>' : ''}<p style="margin-top:8px"><a href="/team/">All teams</a>, <a href="/rankings/">rankings</a>, <a href="/tournament/">all tournaments</a>, <a href="/guide/">how points work</a></p></div><p>Lobby16 is an independent fan project, not affiliated with KRAFTON or PUBG MOBILE. Team names and logos belong to their owners. <a href="/about/">About and contact</a>, <a href="/privacy/">privacy and terms</a></p></div></footer>
+<footer><div class="wrap"><div><p>Updated ${esc(updated)}.</p>${D.tables.some(t => t.source === 'Wikipedia') ? '<p style="margin-top:8px">World championship results from <a href="https://en.wikipedia.org/wiki/PUBG_Mobile_Global_Championship_2026">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>' : ''}${credit ? '<p style="margin-top:8px">' + (D.events.some(e => e.page) ? 'Tournament data' : 'India ranking') + ' from <a href="https://liquipedia.net/pubgmobile/BGMI_Esports/KIE_Global_Leaderboard">Liquipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>' : ''}<p style="margin-top:8px"><a href="/team/">All teams</a>, <a href="/rankings/">rankings</a>, <a href="/tournament/">all tournaments</a>, <a href="/answers/">quick answers</a>, <a href="/guide/">how points work</a></p></div><p>Lobby16 is an independent fan project, not affiliated with KRAFTON or PUBG MOBILE. Team names and logos belong to their owners. <a href="/about/">About and contact</a>, <a href="/privacy/">privacy and terms</a></p></div></footer>
 <script>(()=>{const r=document.documentElement,q=matchMedia('(prefers-color-scheme:dark)'),n=()=>(r.dataset.theme||(q.matches?'dark':'light'))==='dark',d=()=>r.toggleAttribute('data-night',n());d();q.addEventListener('change',d);document.getElementById('mode')?.addEventListener('click',()=>{const v=n()?'light':'dark';r.dataset.theme=v;try{localStorage.setItem('l16-mode',v)}catch{}d()})})()</script>
 <script data-goatcounter="https://lobby16.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
@@ -129,6 +130,12 @@ ${body.replace('<!--crumbs-->', `<p class="crumb">${crumbs.slice(0, -1).map(([n,
   const moved = (p, n) => (nowAt.has(p) && key(nowAt.get(p)) !== key(n) ? `, now ${esc(nowAt.get(p))}` : '');
   const attempt = (what, f) => { try { f(); } catch (err) { skipped.push(`${what}: ${err.message}`); } }; // one odd entry never stops the site from publishing
 
+  /* ---------- quick answers ---------- */
+  const faq = Q => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Q.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const say = { date, span, money, key, th, list, n0, series: SERIES, teamTo: n => teamPath.get(key(n)), tourTo: n => tourPath(n) || (runs.some(r => r.s === n) ? `/tournament/${slug(n)}/` : '') };
+  // Trophies outside the major list: open finals in our tables, and older ones kept by hand in `also`.
+  const alsoWon = k => [...(D.also || []).filter(x => key(x.team) === k), ...D.tables.filter(t => t.final && t.kind === 'open' && t.rows[0] && key(t.rows[0].team) === k)].sort((a, b) => b.end.localeCompare(a.end));
+
   /* ---------- teams ---------- */
   for (const t of open) attempt(t.name, () => {
     const points = t.rank ? rows[t.rank - 1].points : 0, squad = Object.entries(D.rosters?.teams || {}).find(x => key(x[0]) === t.k)?.[1] || [];
@@ -136,7 +143,7 @@ ${body.replace('<!--crumbs-->', `<p class="crumb">${crumbs.slice(0, -1).map(([n,
     const shown = new Set([...(line || []), ...squad, ...(last ? last[1] : [])]), old = Object.entries(paths).filter(([p, L]) => !shown.has(p) && L.some(x => key(x[0]) === t.k)).map(([p, L]) => [p, L.filter(x => key(x[0]) === t.k)]).sort((a, b) => b[1].at(-1)[2] - a[1].at(-1)[2]);
     const stars = (D.players?.rows || []).filter(p => key(p.team) === t.k), prizes = (D.awards || []).flatMap(a => a.list.filter(x => key(x[2]) === t.k).map(x => [a.event, x[0], x[1]]));
     const facts = [
-      t.wins.length ? `${t.name} has won ${t.wins.length === 1 ? 'one major BGMI trophy' : `${t.wins.length} major BGMI trophies`}: ${list(t.wins.map(h => h.event))}.` : t.seconds.length ? `The best major result of ${t.name} is runner-up at ${list(t.seconds.map(h => h.event))}.` : '',
+      t.wins.length ? `${t.name} has won ${t.wins.length === 1 ? 'one major BGMI trophy' : `${t.wins.length} major BGMI trophies`}: ${list(t.wins.map(h => h.event))}.${alsoWon(t.k).length ? ` It also won ${list(alsoWon(t.k).map(x => x.event))}.` : ''}` : t.seconds.length ? `The best major result of ${t.name} is runner-up at ${list(t.seconds.map(h => h.event))}.` : '',
       t.rank ? `${t.name} is ranked ${th(t.rank)} in India with ${n0(points)} KIE points, as of ${date(D.rankings.asOf)}.` : '',
       t.finals.length ? `In its latest final in our records, ${t.finals[0].t.event}, it finished ${th(t.finals[0].place)}.` : '',
     ].filter(Boolean);
@@ -145,7 +152,7 @@ ${body.replace('<!--crumbs-->', `<p class="crumb">${crumbs.slice(0, -1).map(([n,
       app: 'team', hide: !worth.includes(t), image: { kind: 'team', name: t.name, color: t.color, tag: t.tag, line: [t.rank ? `#${t.rank} in India` : '', t.wins.length ? `${t.wins.length} major ${t.wins.length === 1 ? 'title' : 'titles'}` : ''].filter(Boolean).join(', ') || 'BGMI team', cups: t.wins.slice(-5).map(h => CUPS[series(h.event)] || 'cup') },
       title: `${t.name} ${t.wins.length > 1 ? `trophies list${has.length > 1 ? `, ${list(has.slice(1))}` : ""} in BGMI` : `BGMI: ${list(has) || 'results and squad'}`} | Lobby16`, about: facts.slice(0, 2).join(' ').slice(0, 300) || `${t.name} in BGMI esports: results, players and squad.`, tab: 'Teams', trail: [['Teams', '/team/'], [t.name, teamPath.get(t.k)]],
       body: `<div class="th1" style="--c:${t.color}"><div class="wrap">${logo(t)}<div><h1>${esc(t.name)}</h1><p>${t.rank ? `Ranked ${th(t.rank)} in India with ${n0(points)} points` : t.wins.length ? `${t.wins.length} major ${t.wins.length === 1 ? 'title' : 'titles'}` : 'BGMI esports team'}.</p><div class="row"><span class="btn">Follow this team</span><span class="btn">Share picture</span>${t.channel ? `<a class="btn" href="https://www.youtube.com/channel/${esc(t.channel)}" target="_blank" rel="noopener">YouTube</a>` : ''}</div></div></div></div>
-<div class="wrap sec late"><!--crumbs--><p class="lede">${facts.map(esc).join(' ')}</p><div class="duo"><div><h2>Trophies</h2>${t.wins.length ? [...t.wins].reverse().map(h => `<div class="won">${cup(h)}<div><b>${tourLink(h.event)}</b><span>${esc(h.place)}. Beat ${esc(h.runnerUp)}${h.points ? ` with ${h.points} points` : ''}</span></div></div>`).join('') : '<p>No major title yet.</p>'}${t.seconds.length ? `<h3>Runner-up</h3>${[...t.seconds].reverse().map(h => kv(tourLink(h.event), `Lost to ${esc(h.champion)}`)).join('')}` : ''}</div>
+<div class="wrap sec late"><!--crumbs--><p class="lede">${facts.map(esc).join(' ')}</p><div class="duo"><div><h2>Trophies</h2>${t.wins.length ? [...t.wins].reverse().map(h => `<div class="won">${cup(h)}<div><b>${tourLink(h.event)}</b><span>${esc(h.place)}. Beat ${esc(h.runnerUp)}${h.points ? ` with ${h.points} points` : ''}</span></div></div>`).join('') : '<p>No major title yet.</p>'}${alsoWon(t.k).length ? `<h3>${t.wins.length ? 'Also won' : 'Other titles'}</h3>${alsoWon(t.k).map(x => kv(tourLink(x.event) + (x.note ? `, ${esc(x.note)}` : ''), date(x.end.slice(0, 7)))).join('')}` : ''}${t.seconds.length ? `<h3>Runner-up</h3>${[...t.seconds].reverse().map(h => kv(tourLink(h.event), `Lost to ${esc(h.champion)}`)).join('')}` : ''}</div>
 <div>${t.finals.length ? `<h2>Recent finals</h2>${t.finals.map(f => kv(tourLink(f.t.event), `${th(f.place)}, ${n0(f.row.total)} points`)).join('')}` : ''}${line ? `<h3>Squad now</h3>${line.map(p => kv(esc(p) + (Q.igl?.includes(p) ? ', in-game leader' : ''), before(p))).join('')}<p class="note">${pickOf(Q.teams, t.k) ? `After the transfer window closed on ${date(Q.window)}.` : 'The rest of the line-up is not confirmed yet.'}</p>` : ''}${squad.length ? `<h3>Squad at ${esc(D.rosters.event)}</h3>${squad.map(p => { const s = stars.find(x => x.name === p), w = nowAt.get(p); return kv(esc(p) + (s ? `, ${n0(s.fin)} finishes` : ''), w ? (key(w) === t.k ? 'Still here' : `Now ${esc(w)}`) : pickOf(Q.teams, t.k) || Q.left?.includes(p) ? 'Has left' : 'Not confirmed'); }).join('')}` : ''}${last ? `<h3>Squad at ${esc(last[0])}</h3>${last[1].map(p => kv(esc(p), nowAt.has(p) && key(nowAt.get(p)) !== t.k ? `Now ${esc(nowAt.get(p))}` : '')).join('')}` : ''}${old.length ? `<h3>Played here before</h3>${old.map(([p, L]) => kv(`${esc(p)}, ${L.map(span4).join(', ')}`, nowAt.has(p) && key(nowAt.get(p)) !== t.k ? `Now ${esc(nowAt.get(p))}` : '')).join('')}` : ''}${prizes.length ? `<h3>Awards</h3>${prizes.map(a => kv(`${esc(a[1])}, ${esc(a[0])}`, esc(a[2]))).join('')}` : ''}</div></div></div>`,
     });
   });
@@ -156,7 +163,7 @@ ${body.replace('<!--crumbs-->', `<p class="crumb">${crumbs.slice(0, -1).map(([n,
     const full = t.rows.every(r => r.fin != null && r.pos != null), wins = t.rows.every(r => r.w != null);
     return `<div class="stdw"><table class="std"><thead><tr><th>#</th><th>Team</th>${wins ? '<th class="r opt">Wins</th>' : ''}${full ? '<th class="r">Placement</th><th class="r">Finishes</th>' : ''}<th class="r">Points</th></tr></thead><tbody>${t.rows.map((r, i) => i < from ? '' : `<tr${i < cut ? ' class="up"' : ''}><td>${r.rank || i + 1}</td><td>${teamLink(r.team)}</td>${wins ? `<td class="r opt">${n0(r.w)}</td>` : ''}${full ? `<td class="r">${n0(r.pos)}</td><td class="r">${n0(r.fin)}</td>` : ''}<td class="r"><b>${n0(r.total)}</b></td></tr>`).join('')}</tbody></table></div>`;
   };
-  const days = D.checkedAt.slice(0, 10), till = d => Math.round((Date.parse(d) - Date.parse(days)) / 864e5), inDays = d => { const n = till(d); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; };
+  const days = indiaDay(D.checkedAt), till = d => Math.round((Date.parse(d) - Date.parse(days)) / 864e5), inDays = d => { const n = till(d); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; };
   // The points of one day, added up from the matches played on it. Only when every match has its points for every team.
   const daily = r => { const R = r.rows, M2 = r.matches || []; if (!R.every(x => x.by?.length === r.done) || M2.length !== r.done || M2.some(m => !m.day)) return []; return [...new Set(M2.map(m => m.day))].sort((a, b) => b - a).map(d => { const L = M2.filter(m => m.day === d); return { d, n: L.length, rows: R.map(x => ({ team: x.team, total: L.reduce((a, m) => a + x.by[m.n - 1], 0) })).sort((a, b) => b.total - a.total) }; }); };
   // One big season on one page: what is on now, the tables, the road to the final and who has a seat in it. Used for events whose stages say how many teams go through (`go`, `seats`).
@@ -196,16 +203,17 @@ ${!over && e.entry && e.entry.closes >= days ? `<section class="bgj"><div><h2>Ca
     if (e && !t && e.stages.some(x => x.seats)) {
       const mine2 = (D.rounds || []).filter(r => r.eventId === e.id), { Q, html } = roadmap(e, name, mine2, before), r0 = mine2[0], lastDay = r0 && daily(r0)[0]?.d;
       return add(path, { title: r0 ? `${name} points table${lastDay ? ` Day ${lastDay}` : ''}: ${r0.name} standings | Lobby16` : `${name} schedule, format, points table and teams | Lobby16`, about: (r0 ? [facts.find(f => f.includes(' matches.')), ...facts] : facts).filter((x, i, a) => x && a.indexOf(x) === i).join(' ').slice(0, 300), tab: 'Schedule', trail: [['Tournaments', '/tournament/'], [name, path]], image: { kind: 'cup', name, cup: CUPS[series(name)] || 'cup', line: span(e.start, e.end) },
-        data: [eventCard(e, t, D.rounds || [], name, path, facts.join(' ')), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Q.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }].filter(Boolean), body: html });
+        data: [eventCard(e, t, D.rounds || [], name, path, facts.join(' ')), faq(Q)].filter(Boolean), body: html });
     }
     const awards = (D.awards || []).find(a => a.event === name)?.list || [], stars = D.players?.event?.startsWith(name) ? D.players.rows.slice(0, 10) : [];
+    const Q = tourAnswers(D, { name, e, t }, say);
     add(path, {
       title: e && !t ? (round ? `${name} points table, results and schedule | Lobby16` : `${name} schedule, dates, format and prize pool | Lobby16`) : `${name} ${t.final ? 'winner, points table and results' : 'points table'} | Lobby16`, about: facts.join(' ').slice(0, 300), tab: t ? 'Points' : 'Schedule',
       image: { kind: 'cup', name, cup: CUPS[series(name)] || 'cup', line: t?.final ? `${t.rows[0].team} won` : e ? span(e.start, e.end) : 'Points table' },
       trail: [['Tournaments', '/tournament/'], [name, path]],
-      data: eventCard(e, t, D.rounds || [], name, path, facts.join(' ')),
+      data: [eventCard(e, t, D.rounds || [], name, path, facts.join(' ')), Q.length && faq(Q)].filter(Boolean),
       body: `<div class="wrap sec"><!--crumbs--><div class="ttlc">${cup({ event: name })}<div><h1 class="ttl">${esc(name)}</h1>${long !== name ? `<p class="long">${esc(long)}</p>` : ''}</div></div><p class="lede">${facts.map(esc).join(' ')}</p><div class="row">${e?.watch ? `<a class="btn hot" href="/live/">Where to watch</a>` : ''}<a class="btn" href="/${t ? 'points' : 'schedule'}/">${t ? 'All points tables' : 'Full schedule'}</a>${run ? `<a class="btn" href="/tournament/${slug(code)}/">All ${esc(code)} winners</a>` : ''}</div>
-${t ? `<h2 class="gap">${esc(t.stage)} standings</h2>${standings(t)}${t.source === 'Zone Standings' ? `<p class="note">Points from <a href="${esc(t.url)}" target="_blank" rel="noopener">Zone Standings</a>.</p>` : ''}` : ''}${e ? (D.rounds || []).filter(r => r.eventId === e.id && !(t && r.url === t.url)).map(r => `<h2 class="gap">${esc(r.name)} points table</h2><p class="note">After match ${r.done} of ${r.of}. Points from <a href="${esc(r.url)}" target="_blank" rel="noopener">Zone Standings</a>.</p>${standings(r)}`).join('') : ''}${e ? `<h2 class="gap">Stages and dates</h2>${e.stages.map(x => `<div class="sg"><span>${brief(x.start, x.end)}</span><span><b>${esc(x.name)}</b>${x.note ? '<br>' + esc(x.note) : ''}</span><span>${x.teams ? n0(x.teams) + ' teams' : ''}</span></div>`).join('')}` : ''}${awards.length || stars.length ? `<div class="duo gap">${stars.length ? `<div><h2>Top players</h2>${stars.map((p, i) => kv(`${i + 1}. ${esc(p.name)}, ${esc(p.team)}${moved(p.name, p.team)}`, `${n0(p.fin)} finishes`)).join('')}</div>` : ''}${awards.length ? `<div><h2>Awards</h2>${awards.map(a => kv(esc(a[0]), `${esc(a[1])}, ${esc(a[2])}`)).join('')}</div>` : ''}</div>` : ''}</div>`,
+${t ? `<h2 class="gap">${esc(t.stage)} standings</h2>${standings(t)}${t.source === 'Zone Standings' ? `<p class="note">Points from <a href="${esc(t.url)}" target="_blank" rel="noopener">Zone Standings</a>.</p>` : ''}` : ''}${e ? (D.rounds || []).filter(r => r.eventId === e.id && !(t && r.url === t.url)).map(r => `<h2 class="gap">${esc(r.name)} points table</h2><p class="note">After match ${r.done} of ${r.of}. Points from <a href="${esc(r.url)}" target="_blank" rel="noopener">Zone Standings</a>.</p>${standings(r)}`).join('') : ''}${e ? `<h2 class="gap">Stages and dates</h2>${e.stages.map(x => `<div class="sg"><span>${brief(x.start, x.end)}</span><span><b>${esc(x.name)}</b>${x.note ? '<br>' + esc(x.note) : ''}</span><span>${x.teams ? n0(x.teams) + ' teams' : ''}</span></div>`).join('')}` : ''}${awards.length || stars.length ? `<div class="duo gap">${stars.length ? `<div><h2>Top players</h2>${stars.map((p, i) => kv(`${i + 1}. ${esc(p.name)}, ${esc(p.team)}${moved(p.name, p.team)}`, `${n0(p.fin)} finishes`)).join('')}</div>` : ''}${awards.length ? `<div><h2>Awards</h2>${awards.map(a => kv(esc(a[0]), `${esc(a[1])}, ${esc(a[2])}`)).join('')}</div>` : ''}</div>` : ''}${Q.length ? `<section class="gap"><h2>Quick answers</h2><dl class="gw">${Q.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><div class="row gap"><a class="btn" href="/answers/">More answers</a></div></section>` : ''}</div>`,
     });
   });
   for (const { s, won } of runs) attempt(s, () => {
@@ -237,7 +245,7 @@ ${t ? `<h2 class="gap">${esc(t.stage)} standings</h2>${standings(t)}${t.source =
 
   /* ---------- live, points, schedule, news and about ---------- */
   const banner = (art, h, p, rest) => `<div class="wrap sec" style="--art:url(/maps/b-${art}.webp)"><div class="head pgh"><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</div><div class="late">${rest}</div></div>`;
-  const today = new Date(D.checkedAt).toISOString().slice(0, 10), going = (D.rounds || []).find(r => r.start <= today && r.end >= today) || (D.rounds || [])[0], ev = going && D.events.find(e => e.id === going.eventId), soon = D.events.filter(e => (e.end.length < 10 ? e.end + '-31' : e.end) >= today).sort((a, b) => a.start.localeCompare(b.start)), tables = D.tables.filter(t => t.rows.length > 1), when = e => `${e.start.length < 10 ? date(e.start) : span(e.start, e.end)}${/announced/i.test(e.place || '') || !e.place ? '' : `, ${e.place}`}`;
+  const today = indiaDay(D.checkedAt), going = (D.rounds || []).find(r => r.start <= today && r.end >= today) || (D.rounds || [])[0], ev = going && D.events.find(e => e.id === going.eventId), soon = D.events.filter(e => (e.end.length < 10 ? e.end + '-31' : e.end) >= today).sort((a, b) => a.start.localeCompare(b.start)), tables = D.tables.filter(t => t.rows.length > 1), when = e => `${e.start.length < 10 ? date(e.start) : span(e.start, e.end)}${/announced/i.test(e.place || '') || !e.place ? '' : `, ${e.place}`}`;
   const on = soon.filter(e => e.game === 'BGMI' && e.start <= today && e.end.length === 10);
   const lead = going ? `${going.rows[0].team} ${going.done < going.of ? 'leads' : 'finished first in'} ${going.name} with ${n0(going.rows[0].total)} points after ${going.done} of ${going.of} matches.` : 'Watch BGMI live and see the points after every match.';
   add('/live/', { app: 'watch', tab: 'Live', trail: [['Live', '/live/']], title: `${ev ? `${eventName(ev)} live scores and points table` : 'BGMI live scores and streams'} | Lobby16`, about: `${lead} Standings, match winners and streams, updated after every match.`, image: { kind: 'page', name: 'Live scores', art: 'live', line: ev ? eventName(ev) : 'Points after every match' },
@@ -251,6 +259,19 @@ ${t ? `<h2 class="gap">${esc(t.stage)} standings</h2>${standings(t)}${t.source =
     body: banner('news', 'BGMI news', 'Headlines from other sites. Tap one to read it there.', (D.news || []).slice(0, 20).map(n => kv(`<a href="${link(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>`, esc(n.source))).join('')) });
   add('/about/', { app: 'about', tab: 'About', trail: [['About', '/about/']], title: 'About Lobby16: sources and contact', about: 'Lobby16 is a free, independent BGMI and PUBG Mobile fan site. Where its information comes from, and how to report a problem.', body: '' });
   add('/404/', { hide: true, tab: '', trail: [], title: 'Page not found | Lobby16', about: 'This page does not exist.', body: `<div class="wrap sec"><h1 class="ttl">You landed off the map</h1><p class="lede">There is no page at this address. It may have moved.</p><div class="row"><a class="btn hot" href="/">Go to Home</a><a class="btn" href="/team/">All teams</a><a class="btn" href="/tournament/">All tournaments</a></div></div>` });
+
+  /* ---------- what fans ask ---------- */
+  const asked = answers(D, say), face = x => (x.team ? logo(teams.get(key(x.team)) || { tag: '', color: '#1487a0' }) : x.cup ? cup({ event: x.cup }) : ''), full = x => `${x.a}. ${x.more}`.trim();
+  const ask = (x, h = 'h3') => `<article class="qr" id="${slug(x.q)}"><${h}>${esc(x.q)}</${h}><div><p class="qa">${face(x)}<strong>${esc(x.a)}</strong></p>${x.more ? `<p>${esc(x.more)}</p>` : ''}${x.to ? `<a href="${x.to[0]}">${esc(x.to[1])}</a>` : ''}</div></article>`;
+  const byId = Object.fromEntries(asked.map(g => [g.id, g.items])), first = asked[0];
+  attempt('Answers', () => add('/answers/', { title: 'BGMI esports questions and answers: winners, dates, trophies | Lobby16', about: [byId.today?.[0], byId.bgis?.[0], byId.players?.[0]].filter(Boolean).map(x => `${x.q} ${x.a}.`).join(' ').slice(0, 300), tab: '', trail: [['Quick answers', '/answers/']], image: { kind: 'page', name: 'Quick answers', art: 'points', line: 'Winners, dates, trophies and rules' },
+    data: faq(asked.flatMap(g => g.items.map(x => [x.q, full(x)]))),
+    body: `<div class="bga qtop"><div class="wrap"><!--crumbs--><h1 class="ttl">Quick answers</h1><p class="long">What BGMI fans ask most. Updated ${esc(updated)}.</p><div class="row qj" role="group" aria-label="Topics">${asked.slice(1).map(g => `<a class="btn" href="#${g.id}">${esc(g.title)}</a>`).join('')}</div><div class="qnow">${first.items.map(x => ask(x, 'h2')).join('')}</div></div></div>
+<div class="wrap sec qs">${asked.slice(1).map(g => `<section id="${g.id}"><h2>${esc(g.title)}</h2>${g.items.map(x => ask(x)).join('')}</section>`).join('')}<p class="note">Worked out from the tables and dates on this site. Something wrong? <a href="https://forms.gle/X4xad4sfARygoRiw7" target="_blank" rel="noopener">Tell us</a> and we will fix it.</p></div>` }));
+  // Home is index.html itself. Assistants and some search engines do not run its scripts, so the most asked answers are put into it as plain text. Everybody sees them.
+  const front = [byId.today?.[0], byId.bgis?.[0], byId.bgis?.find(x => /start\?$/.test(x.q)), byId.players?.[0], byId.players?.find(x => /number 1 BGMI team/.test(x.q)), byId.rules?.[1]].filter(Boolean);
+  const site = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Lobby16', alternateName: ['Lobby16 BGMI', 'lobby16.com'], url: SITE + '/' }, { '@context': 'https://schema.org', '@type': 'Organization', name: 'Lobby16', url: SITE + '/', logo: `${SITE}/icon-512.png`, description: 'Independent fan site for BGMI and PUBG Mobile esports.' }];
+  const home = index.replace(/\r/g, '').replace('<div class="wrap sec" id="fans" hidden></div>', () => `<div class="wrap sec" id="fans"><div class="head"><h2>Fans ask</h2><p>Short answers, always up to date.</p></div><div class="qh">${front.map(x => `<article><h3>${esc(x.q)}</h3><p class="qa">${face(x)}<strong>${esc(x.a)}</strong></p>${x.more ? `<p>${esc(x.more)}</p>` : ''}</article>`).join('')}</div><a class="btn" href="/answers/">More answers</a></div>`).replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(site).replace(/</g, '\\u003c')}</script>\n</head>`);
 
   /* ---------- how points work, in English and Hindi ---------- */
   // Scale and tie-breaks: official rulebook of Google Play Arena 2026 (section 6). The examples come from our own tables, so they stay current.
@@ -325,16 +346,37 @@ ${c ? `<section class="gs"><h2>${g.real(tourLink(eg.event))}</h2><p>${g.realP(c.
 <ul><li>Lobby16 is an independent fan project. It is not made, checked or endorsed by KRAFTON, PUBG MOBILE, YouTube, Kick or any team or organiser.</li><li>It is free, and provided as it is. We try to keep everything correct, but check official channels before relying on a date or result.</li><li>The news page is a list of headlines and short summaries written by other sites, shown with their name and a link. We do not write, check or endorse those stories, and the site named on each one is responsible for it. If one is wrong, unfair or about you, tell us and we will look at it and remove it where needed.</li><li>Live scores are entered by a fan site from the broadcast and can be late or wrong. The organiser's own result always counts.</li><li>Names, logos and videos belong to their owners. If something of yours should not be here, tell us and we will correct or remove it.</li><li>Our code is open source under the ${out('https://github.com/Lobby16gg/lobby16gg.github.io', 'AGPL licence')}. The Lobby16 name and logo are not: please do not use them for your own site or app.</li><li>Lobby16 is not aimed at children under 16.</li><li>If we change this page, the date at the top changes too.</li></ul>
 <h2>Contact</h2>
 <p>For privacy, corrections or removals, use the ${out(REPORT, 'report form')}. No sign-in is needed.</p></div>` });
-  return { pages, skipped, quiet, cards, sitemap: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...[...pages.keys()].filter(p => !quiet.has(p))].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n` };
+  return { pages, skipped, quiet, cards, home, sitemap: siteMap(['/', ...[...pages.keys()].filter(p => !quiet.has(p))]) };
 }
 
+const siteMap = (paths, when = {}) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `<url><loc>${SITE}${p}</loc>${when[p] ? `<lastmod>${when[p]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+
+// When each page last really changed, for the sitemap, and which ones to tell search engines about. A new "Updated" time alone is no change,
+// and nobody is told about the same page more than once in six hours. `old` is what the live site says, or null when it could not be read.
+export function stamp(pages, old, now = new Date()) {
+  const at = now.toISOString(), seen = {}, tell = [];
+  for (const [p, h] of pages) {
+    const hash = createHash('sha1').update(h.replace(/Updated [^<]*/g, '').replace(/\?v=\w+/g, '')).digest('hex').slice(0, 12), was = old?.[p] || []; let [, , told, when] = was;
+    if (!old) [told, when] = [hash, at]; else if (hash !== told && !(now - Date.parse(when) < 216e5)) { tell.push(p); [told, when] = [hash, at]; }
+    seen[p] = [hash, was[0] === hash ? was[1] : at, told, when];
+  }
+  return { seen, tell, sitemap: siteMap(Object.keys(seen), Object.fromEntries(Object.entries(seen).map(([p, x]) => [p, x[1]]))) };
+}
+
+// Search engines and the search side of AI assistants are welcome, because they send people here. Robots that only collect text to train models are asked to stay out.
+export const ROBOTS = `User-agent: *\nAllow: /\n\n${['GPTBot', 'ClaudeBot', 'CCBot', 'Bytespider'].map(b => `User-agent: ${b}`).join('\n')}\nDisallow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
+
+// `node scripts/pages.mjs` fills site/. With a folder (the publish gives one) it also fills in Home, which would otherwise change a file we keep.
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  const site = fileURLToPath(new URL('../site/', import.meta.url));
-  const { pages, skipped, sitemap } = buildPages(JSON.parse(await readFile(site + 'data.json', 'utf8')), await readFile(site + 'index.html', 'utf8'), new Set(await readdir(site + 'og').catch(() => [])));
-  for (const d of ['team', 'tournament', 'privacy', 'guide', 'live', 'points', 'schedule', 'news', 'about', 'rankings']) await rm(site + d, { recursive: true, force: true });
+  const into = process.argv[2], site = into ? into.replace(/\/?$/, '/') : fileURLToPath(new URL('../site/', import.meta.url));
+  const { pages, skipped, quiet, home } = buildPages(JSON.parse(await readFile(site + 'data.json', 'utf8')), await readFile(site + 'index.html', 'utf8'), new Set(await readdir(site + 'og').catch(() => [])));
+  for (const d of ['team', 'tournament', 'privacy', 'guide', 'live', 'points', 'schedule', 'news', 'about', 'rankings', 'answers']) await rm(site + d, { recursive: true, force: true });
   for (const [p, html] of pages) { const f = p === '/404/' ? `${site}404.html` : `${site}${p.slice(1)}index.html`; await mkdir(dirname(f), { recursive: true }); await writeFile(f, html); }
-  await writeFile(site + 'sitemap.xml', sitemap);
-  await writeFile(site + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+  if (into) await writeFile(site + 'index.html', home);
+  const old = !process.env.CI ? {} : await fetch(`${SITE}/seen.json?${Date.now()}`, { signal: AbortSignal.timeout(15000) }).then(r => (r.ok ? r.json() : r.status === 404 ? {} : null)).catch(() => null);
+  const { seen, tell, sitemap } = stamp([['/', home], ...[...pages].filter(([p]) => !quiet.has(p))], old);
+  await writeFile(site + 'sitemap.xml', sitemap); await writeFile(site + 'seen.json', JSON.stringify(seen)); await writeFile(site + 'robots.txt', ROBOTS);
+  if (process.env.CI) await writeFile(new URL('../tell.json', import.meta.url), JSON.stringify(tell));
   skipped.forEach(s => console.log(`Skipped ${s}`));
-  console.log(`${pages.size} pages made`);
+  console.log(`${pages.size} pages made, ${tell.length} changed`);
 }
