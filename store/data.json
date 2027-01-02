@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-02T09:25:58.363Z",
+ "checkedAt": "2027-01-02T09:31:20.819Z",
  "heartbeat": "2027-01",
  "fetched": {
   "wikipedia": "2027-01-02T00:26:02.451Z"
@@ -6019,7 +6019,7 @@
    "name": "The Vanguard",
    "start": "2027-01-02",
    "end": "2027-01-03",
-   "done": 2,
+   "done": 3,
    "of": 12
   },
   "skyesports-championship-2026-the-gauntlet": {
@@ -6039,210 +6039,228 @@
    "name": "The Vanguard",
    "start": "2027-01-02",
    "end": "2027-01-03",
-   "done": 2,
+   "done": 3,
    "of": 12,
    "rows": [
     {
-     "team": "Higg Boson",
+     "team": "GOSOLO RC",
      "rank": 1,
-     "total": 35,
-     "pos": 10,
-     "fin": 25,
+     "total": 39,
+     "pos": 16,
+     "fin": 23,
      "w": 1,
+     "mv": 4,
      "by": [
-      27,
-      8
+      17,
+      0,
+      22
      ]
     },
     {
      "team": "Team Apex Gaming",
      "rank": 2,
-     "total": 33,
-     "pos": 10,
-     "fin": 23,
+     "total": 38,
+     "pos": 14,
+     "fin": 24,
      "w": 0,
      "by": [
       20,
-      13
+      13,
+      5
      ]
     },
     {
-     "team": "Myth Official",
+     "team": "Higg Boson",
      "rank": 3,
-     "total": 22,
-     "pos": 7,
-     "fin": 15,
-     "w": 0,
-     "mv": 5,
-     "by": [
-      7,
-      15
-     ]
-    },
-    {
-     "team": "GG Esports",
-     "rank": 4,
-     "total": 19,
-     "pos": 12,
-     "fin": 7,
+     "total": 37,
+     "pos": 10,
+     "fin": 27,
      "w": 1,
-     "mv": 10,
-     "by": [
-      2,
-      17
-     ]
-    },
-    {
-     "team": "GOSOLO RC",
-     "rank": 5,
-     "total": 17,
-     "pos": 6,
-     "fin": 11,
-     "w": 0,
      "mv": -2,
      "by": [
-      17,
-      0
-     ]
-    },
-    {
-     "team": "Orangutan",
-     "rank": 6,
-     "total": 17,
-     "pos": 1,
-     "fin": 16,
-     "w": 0,
-     "mv": -1,
-     "by": [
-      10,
-      7
-     ]
-    },
-    {
-     "team": "Naqsh Esports",
-     "rank": 7,
-     "total": 15,
-     "pos": 4,
-     "fin": 11,
-     "w": 0,
-     "mv": -3,
-     "by": [
-      13,
+      27,
+      8,
       2
      ]
     },
     {
-     "team": "Veltrik",
-     "rank": 8,
-     "total": 13,
-     "pos": 4,
-     "fin": 9,
+     "team": "Myth Official",
+     "rank": 4,
+     "total": 26,
+     "pos": 9,
+     "fin": 17,
      "w": 0,
-     "mv": 5,
+     "mv": -1,
      "by": [
-      3,
-      10
+      7,
+      15,
+      4
      ]
     },
     {
-     "team": "Learn From Past",
-     "rank": 9,
-     "total": 10,
-     "pos": 4,
-     "fin": 6,
-     "w": 0,
-     "mv": -3,
+     "team": "GG Esports",
+     "rank": 5,
+     "total": 25,
+     "pos": 13,
+     "fin": 12,
+     "w": 1,
+     "mv": -1,
      "by": [
-      9,
-      1
-     ]
-    },
-    {
-     "team": "Santa Esports Titans",
-     "rank": 10,
-     "total": 10,
-     "pos": 2,
-     "fin": 8,
-     "w": 0,
-     "mv": 1,
-     "by": [
-      4,
+      2,
+      17,
       6
      ]
     },
     {
      "team": "Astrix",
-     "rank": 11,
-     "total": 9,
-     "pos": 1,
-     "fin": 8,
+     "rank": 6,
+     "total": 23,
+     "pos": 6,
+     "fin": 17,
      "w": 0,
-     "mv": -4,
+     "mv": 5,
      "by": [
       8,
-      1
-     ]
-    },
-    {
-     "team": "Team 8Bit",
-     "rank": 12,
-     "total": 8,
-     "pos": 0,
-     "fin": 8,
-     "w": 0,
-     "by": [
-      4,
-      4
-     ]
-    },
-    {
-     "team": "Team Areeb",
-     "rank": 13,
-     "total": 6,
-     "pos": 3,
-     "fin": 3,
-     "w": 0,
-     "mv": 3,
-     "by": [
       1,
-      5
+      14
      ]
     },
     {
-     "team": "Zero Ark",
-     "rank": 14,
-     "total": 6,
-     "pos": 0,
-     "fin": 6,
+     "team": "Veltrik",
+     "rank": 7,
+     "total": 19,
+     "pos": 4,
+     "fin": 15,
      "w": 0,
-     "mv": -5,
+     "mv": 1,
      "by": [
-      4,
-      2
+      3,
+      10,
+      6
      ]
     },
     {
-     "team": "CRQ",
-     "rank": 15,
-     "total": 4,
-     "pos": 0,
-     "fin": 4,
+     "team": "Orangutan",
+     "rank": 8,
+     "total": 19,
+     "pos": 1,
+     "fin": 18,
      "w": 0,
+     "mv": -2,
      "by": [
-      2,
+      10,
+      7,
       2
      ]
     },
     {
      "team": "VR1 Esports",
+     "rank": 9,
+     "total": 17,
+     "pos": 6,
+     "fin": 11,
+     "w": 0,
+     "mv": 7,
+     "by": [
+      4,
+      0,
+      13
+     ]
+    },
+    {
+     "team": "Team Areeb",
+     "rank": 10,
+     "total": 17,
+     "pos": 6,
+     "fin": 11,
+     "w": 0,
+     "mv": 3,
+     "by": [
+      1,
+      5,
+      11
+     ]
+    },
+    {
+     "team": "Naqsh Esports",
+     "rank": 11,
+     "total": 16,
+     "pos": 4,
+     "fin": 12,
+     "w": 0,
+     "mv": -4,
+     "by": [
+      13,
+      2,
+      1
+     ]
+    },
+    {
+     "team": "Learn From Past",
+     "rank": 12,
+     "total": 11,
+     "pos": 4,
+     "fin": 7,
+     "w": 0,
+     "mv": -3,
+     "by": [
+      9,
+      1,
+      1
+     ]
+    },
+    {
+     "team": "Santa Esports Titans",
+     "rank": 13,
+     "total": 11,
+     "pos": 3,
+     "fin": 8,
+     "w": 0,
+     "mv": -3,
+     "by": [
+      4,
+      6,
+      1
+     ]
+    },
+    {
+     "team": "Zero Ark",
+     "rank": 14,
+     "total": 9,
+     "pos": 0,
+     "fin": 9,
+     "w": 0,
+     "by": [
+      4,
+      2,
+      3
+     ]
+    },
+    {
+     "team": "Team 8Bit",
+     "rank": 15,
+     "total": 9,
+     "pos": 0,
+     "fin": 9,
+     "w": 0,
+     "mv": -3,
+     "by": [
+      4,
+      4,
+      1
+     ]
+    },
+    {
+     "team": "CRQ",
      "rank": 16,
      "total": 4,
      "pos": 0,
      "fin": 4,
      "w": 0,
-     "mv": -6,
+     "mv": -1,
      "by": [
-      4,
+      2,
+      2,
       0
      ]
     }
@@ -6261,6 +6279,15 @@
      "day": 1,
      "team": "GG Esports",
      "fin": 7
+    },
+    {
+     "n": 3,
+     "map": "Erangel",
+     "day": 1,
+     "team": "GOSOLO RC",
+     "fin": 12,
+     "mvp": "Lovish",
+     "mf": 5
     }
    ],
    "up": {
@@ -6271,7 +6298,7 @@
     "n": 12,
     "to": "The Final Survival"
    },
-   "at": "2027-01-02T08:45:12.153Z"
+   "at": "2027-01-02T09:31:20.819Z"
   },
   {
    "eventId": "sky-champ-2026",
