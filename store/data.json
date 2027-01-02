@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-02T11:49:00.690Z",
+ "checkedAt": "2027-01-02T12:09:55.901Z",
  "heartbeat": "2027-01",
  "fetched": {
   "wikipedia": "2027-01-02T00:26:02.451Z"
@@ -5781,6 +5781,13 @@
  ],
  "videos": [],
  "news": [
+  {
+   "title": "ClutchGod Joins Revenant XSpark as a Content Creator",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/clutchgod-joins-revenant-xspark-as-creator/",
+   "at": "2027-01-02T12:03:16.000Z",
+   "source": "TalkEsport",
+   "about": "Revenant XSpark has signed ClutchGod as a content creator. ClutchGod reunites with former teammates Neyoo and Ghatak at the organisation. ClutchGod is yet to clarify his competitive future with MadKings."
+  },
   {
    "title": "PUBG Mobile 4.8 Update Top Features Revealed",
    "url": "https://www.talkesport.com/news/pubg-mobile-4-8-update-top-features-revealed/",
