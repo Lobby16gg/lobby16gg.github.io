@@ -94,7 +94,7 @@ test('logos come only from YouTube pictures, and videos skip live streams', asyn
 });
 
 test('what Kick and YouTube send is published but never kept in the repository', () => {
-  const live = { fetched: { calendar: 'c', logos: 'l', youtube: 'y' }, streams: [{ platform: 'Kick', title: 'secret stream' }], videos: [{ id: 'v' }], tables: [1], teams: [{ name: 'A', channel: 'UC1', logo: 'https://yt3.ggpht.com/a' }, { name: 'B', logo: 'https://lobby16gg.github.io/logos/b.webp' }] };
+  const live = { fetched: { calendar: 'c', logos: 'l', youtube: 'y' }, streams: [{ platform: 'Kick', title: 'secret stream' }], videos: [{ id: 'v' }], tables: [1], teams: [{ name: 'A', channel: 'UC1', logo: 'https://yt3.ggpht.com/a' }, { name: 'B', logo: 'https://lobby16.com/logos/b.webp' }] };
   const k = keep(live); assert.ok(!/secret|yt3|"v"/.test(JSON.stringify(k))); assert.equal(k.teams[1].logo, live.teams[1].logo); assert.deepEqual(k.fetched, { calendar: 'c' });
   assert.deepEqual(join(k, live), live); assert.deepEqual(join(k, null), k);
   assert.equal(changed(k, { ...live, streams: [] }), false); assert.equal(changed(k, { ...live, tables: [2] }), true);

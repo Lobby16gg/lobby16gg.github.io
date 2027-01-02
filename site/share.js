@@ -66,7 +66,7 @@ async function draw(d, size) {
   disc(c, mx + 30, my, 30, '#17b6c4'); c.save(); c.translate(mx, my - 30); c.scale(1.5, 1.5); c.fillStyle = '#ffd23f'; c.fill(new Path2D('M8 23c3-9 9-12 15-11 7 1 11 6 9 12s-8 9-14 8-12-3-10-9z')); c.beginPath(); c.arc(22, 21, 7.5, 0, 7); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(); disc(c, 22, 21, 2.6, '#ff5a3c'); c.restore();
   c.font = big(58); c.fillStyle = '#fff'; c.fillText('Lobby16', mx + 78, my + 20);
   for (const [h, paint] of parts) { paint(y); y += h + gap; }
-  say(c, 'lobby16gg.github.io', H - edge - 14, text(34, 700));
+  say(c, 'lobby16.com', H - edge - 14, text(34, 700));
   return { cv, used, room, logo: !!logo };
 }
 

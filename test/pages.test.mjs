@@ -15,10 +15,10 @@ test('every page is complete, with its own title and address', () => {
     assert.match(p, /^\/(404|live|points|schedule|news|about|rankings|privacy|guide(\/hindi)?|(team|tournament)(\/[a-z0-9-]+)?)\/$/);
     assert.doesNotMatch(h.replace(/<script>[\s\S]*?<\/script>/g, ''), /undefined|NaN|\[object|Invalid Date/, p);
     assert.equal((h.match(/<h1/g) || []).length, 1, p);
-    if (p !== '/404/') assert.ok(h.includes(`<link rel="canonical" href="https://lobby16gg.github.io${p}">`), p);
+    if (p !== '/404/') assert.ok(h.includes(`<link rel="canonical" href="https://lobby16.com${p}">`), p);
     titles.add(h.match(/<title>(.*?)<\/title>/)[1]);
     JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-    assert.equal(sitemap.includes(`github.io${p}<`), !quiet.has(p), p); assert.equal(h.includes('content="noindex'), quiet.has(p), p);
+    assert.equal(sitemap.includes(`lobby16.com${p}<`), !quiet.has(p), p); assert.equal(h.includes('content="noindex'), quiet.has(p), p);
     assert.equal((h.match(/property="og:image"/g) || []).length, 1, p);
   }
   assert.equal(titles.size, pages.size);

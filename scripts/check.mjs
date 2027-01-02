@@ -56,7 +56,7 @@ export async function look(site, fetcher = fetch) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  const { bad, pages, files } = await look((process.argv[2] || 'https://lobby16gg.github.io').replace(/\/$/, ''));
+  const { bad, pages, files } = await look((process.argv[2] || 'https://lobby16.com').replace(/\/$/, ''));
   console.log(`${pages} pages and ${files} files checked, ${bad.length} problems`); bad.forEach(b => console.log(`- ${b}`));
   if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, `problems=${JSON.stringify(bad.slice(0, 30))}\n`, { flag: 'a' });
 }

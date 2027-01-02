@@ -313,7 +313,7 @@ const steady = d => JSON.stringify({ ...keep(d), checkedAt: 0 });
 export const changed = (a, b) => steady(a) !== steady(b);
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  const root = new URL('..', import.meta.url), store = new URL('store/data.json', root), SITE = 'https://lobby16gg.github.io/data.json';
+  const root = new URL('..', import.meta.url), store = new URL('store/data.json', root), SITE = 'https://lobby16.com/data.json';
   const kept = JSON.parse(await readFile(store)), live = await fetch(`${SITE}?${Date.now()}`, { signal: AbortSignal.timeout(20000) }).then(r => (r.ok ? r.json() : null)).catch(() => null), prev = join(kept, live), config = JSON.parse(await readFile(new URL('config.json', root)));
   const { data, log } = await update({ config, prev, env: process.env });
   await writeFile(new URL('site/data.json', root), JSON.stringify(data) + '\n');

@@ -267,7 +267,7 @@ function versus() {
 }
 
 /* ---------- schedule ---------- */
-const gcal = e => { const f = s => s.replace(/-/g, ''), z = new Date((day(e.end) + 1) * 864e5).toISOString().slice(0, 10); return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title(e), dates: f(e.start) + '/' + f(z), details: 'https://lobby16gg.github.io/schedule/', location: e.place || '' }); };
+const gcal = e => { const f = s => s.replace(/-/g, ''), z = new Date((day(e.end) + 1) * 864e5).toISOString().slice(0, 10); return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title(e), dates: f(e.start) + '/' + f(z), details: 'https://lobby16.com/schedule/', location: e.place || '' }); };
 function schedule() {
   const t = today(), L = D.events.filter(e => state(e) !== 'over' && (game === 'All' || e.game === game)).sort((a, b) => a.start.localeCompare(b.start)), dated = e => e.start.length === 10;
   $('gm').innerHTML = ['All', 'BGMI', 'PUBG Mobile'].map(g => `<button data-gm="${g}" aria-pressed="${g === game}">${g}</button>`).join('');
@@ -537,9 +537,9 @@ let raw = '';
 async function load() { try { const r = await (window.early || fetch('data.json?' + Date.now(), { cache: 'no-store' })); window.early = null; if (!r.ok) throw 0; const x = await r.text(); if (x === raw) return; raw = x; const first = !D; D = JSON.parse(x); $('main').classList.remove('wait'); modern(); if (first) ti = Math.max(0, D.tables.findIndex(t => !t.final)); all(); if (first) { if (location.hash === '#search') find(); if (where().spot) route(true); else if (history.state?.y) scrollTo({ top: history.state.y, behavior: 'instant' }); } } catch (e) { $('main').classList.remove('wait'); if (!D) $('lead').textContent = 'The latest data could not load. Check your connection and refresh.'; else console.warn(e); } }
 theme(); modern(); counting(); route(); load(); setInterval(() => document.hidden || load(), 120000);
 // Counts visits with GoatCounter: no cookies, and only on the real site. Moving between pages does not load them again, so each one is counted by hand.
-if (location.hostname === 'lobby16gg.github.io') {
+if (location.hostname === 'lobby16.com') {
   hit = () => { if (location.hash !== '#visits') window.goatcounter.count?.({ path: location.pathname, title: document.title }); };
   window.goatcounter = { no_onload: true };
   const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = 'https://lobby16.goatcounter.com/count'; s.onload = hit; document.head.append(s);
 }
-if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.hostname === 'lobby16.com') navigator.serviceWorker.register('sw.js').catch(() => {});
