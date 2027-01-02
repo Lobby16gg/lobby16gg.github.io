@@ -1,0 +1,1 @@
+{ "name": "lobby16", "private": true, "type": "module", "license": "AGPL-3.0-or-later", "scripts": { "test": "node --test", "update": "node scripts/update.mjs" } }

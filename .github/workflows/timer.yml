@@ -1,0 +1,28 @@
+# Runs the updater every 10 minutes. GitHub's own schedule can be hours late, so this workflow
+# waits in the "timer" environment (Settings > Environments > timer > Wait timer: 10), runs the
+# updater, then starts itself again. No machine is used while it waits.
+# To stop it: Actions > Timer > ... > Disable workflow.
+name: Timer
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '23 * * * *' }] # restarts the chain if it ever breaks
+permissions: { actions: write, contents: read }
+concurrency: { group: timer, cancel-in-progress: false }
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: timer
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - name: Stop if the 10-minute wait is not set up
+        run: |
+          started=$(gh run view ${{ github.run_id }} --json createdAt --jq .createdAt)
+          waited=$(( $(date +%s) - $(date -d "$started" +%s) ))
+          echo "Waited ${waited}s"
+          if [ "$waited" -lt 480 ]; then echo "::error::Set a 10 minute wait timer on the 'timer' environment first."; exit 1; fi
+      - name: Run the updater
+        continue-on-error: true
+        run: gh workflow run update.yml --ref main
+      - name: Start the next wait
+        run: for i in 1 2 3; do gh workflow run timer.yml --ref main && exit 0; sleep 15; done; exit 1

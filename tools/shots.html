@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Lobby16 pictures from the 3D maps</title><base href="/site/">
+<p>Makes the page banners (site/maps/b-*.webp) and the flat map (site/island.webp) from our own 3D maps. Serve the project folder, open this page and run <code>await snap('teams')</code>.</p>
+<div id="box" style="width:1800px;height:560px"><canvas id="c"></canvas></div>
+<script type="module">
+import { createIsland } from '/site/scene.js';
+const SKY = { day: ['#5cc4f2', '#d9f4ff'], gold: ['#f08a4b', '#ffe3ae'], dawn: ['#7fb4ee', '#ffd9cf'], night: ['#0a1636', '#27508a'] };
+const SHOTS = {
+  teams: { map: 'erangel', sky: 'day', from: [-2.6, 1.75, 6.1], look: [.5, .25, -.6], fov: 30, shift: .17 },
+  points: { map: 'miramar', sky: 'gold', from: [3.7, 1.55, 5.3], look: [-.4, .3, -.8], fov: 30, shift: .17 },
+  schedule: { map: 'rondo', sky: 'dawn', from: [4.6, 1.6, 4.6], look: [-.2, .3, -.4], fov: 30, shift: .17 },
+  live: { map: 'rondo', sky: 'night', night: true, from: [.2, 1.15, 4.9], look: [1.3, .35, 0], fov: 30, shift: .17 },
+  news: { map: 'erangel', sky: 'night', night: true, from: [3.2, 1.5, 6], look: [-.4, .25, -.4], fov: 30, shift: .17 },
+  about: { map: 'miramar', sky: 'day', from: [-4.4, 1.7, 5], look: [.4, .25, -.4], fov: 30, shift: .17 },
+  flat: { map: 'erangel', size: [1024, 1024], fill: '#0b7f99', from: [0, 40, .001], look: [0, 0, 0], fov: 14 },
+};
+let isle; const $ = i => document.getElementById(i);
+window.snap = async name => {
+  const s = SHOTS[name], [w, h] = s.size || [1800, 560]; Object.assign($('box').style, { width: w + 'px', height: h + 'px' });
+  isle ||= await createIsland($('c'), { still: true, shot: s }); await isle.show(s.map); isle.setNight(!!s.night); isle.aim(s); isle.aim(s);
+  const o = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = o.getContext('2d'); if (s.fill) g.fillStyle = s.fill; else { const [a, b] = SKY[s.sky], l = g.createLinearGradient(0, 0, 0, h * .62); l.addColorStop(0, a); l.addColorStop(1, b); g.fillStyle = l; } g.fillRect(0, 0, w, h);
+  if (s.sky === 'gold') { const c = g.createRadialGradient(w * .52, h * .3, 10, w * .52, h * .3, 420); c.addColorStop(0, '#fff6d8'); c.addColorStop(.12, '#fff0bf'); c.addColorStop(.14, 'rgb(255 236 180 / .55)'); c.addColorStop(1, 'rgb(255 220 150 / 0)'); g.fillStyle = c; g.fillRect(0, 0, w, h); }
+  if (s.night) { let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 170; i++) { g.fillStyle = `rgb(255 255 255 / ${.25 + rnd() * .7})`; g.beginPath(); g.arc(rnd() * w, rnd() * h * .5, .7 + rnd() * 1.5, 0, 7); g.fill(); } g.fillStyle = '#fff3cf'; g.beginPath(); g.arc(w * .47, h * .17, 26, 0, 7); g.fill(); g.fillStyle = '#132552'; g.beginPath(); g.arc(w * .47 + 12, h * .17 - 7, 23, 0, 7); g.fill(); }
+  isle.aim(s); g.drawImage($('c'), 0, 0, w, h); return o.toDataURL('image/webp', .78);
+};
+window.ready = true;
+</script>

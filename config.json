@@ -1,0 +1,76 @@
+{
+  "siteName": "Lobby16",
+  "liquipedia": {
+    "wiki": "pubgmobile",
+    "lookbackDays": 45,
+    "maxRequestsPerRun": 8,
+    "calendarEveryHours": 6
+  },
+  "wikipedia": {
+    "everyHours": 12,
+    "finals": [
+      {
+        "page": "PUBG Mobile Global Championship {year}",
+        "event": "PMGC {year}",
+        "id": "pmgc-{year}"
+      },
+      {
+        "page": "PUBG Mobile World Cup {year}",
+        "event": "PMWC {year}",
+        "id": "pmwc-{year}"
+      }
+    ],
+    "series": [
+      {
+        "page": "Battlegrounds Mobile India Series",
+        "code": "BGIS"
+      }
+    ]
+  },
+  "youtube": {
+    "channels": [
+      {
+        "id": "UCugG6-k5QGbq_iDEPAnG4NQ",
+        "name": "KRAFTON India Esports",
+        "game": "BGMI"
+      },
+      {
+        "id": "UCmeeY9kzNswUpbYyJntb3Aw",
+        "name": "PUBG MOBILE Esports",
+        "game": "PUBG Mobile"
+      }
+    ]
+  },
+  "kick": {
+    "channels": [
+      {
+        "slug": "skyesports",
+        "name": "Skyesports"
+      },
+      {
+        "slug": "nodwingaming",
+        "name": "NODWIN Gaming"
+      }
+    ],
+    "games": "battlegrounds mobile india|pubg mobile|bgmi"
+  },
+  "news": [
+    {
+      "name": "TalkEsport",
+      "feed": "https://www.talkesport.com/feed/",
+      "site": "https://www.talkesport.com/",
+      "match": "bgmi|bgis|bmps|bmsd|bmic|pubg mobile|krafton india"
+    },
+    {
+      "name": "Zone Standings",
+      "list": "https://zonestandings.com/news",
+      "site": "https://zonestandings.com",
+      "everyHours": 3,
+      "match": "bgmi|bgis|india|skyesports|pubg mobile|pmgc|pmwc|pmgo"
+    }
+  ],
+  "scores": {
+    "site": "https://zonestandings.com"
+  },
+  "hideNews": []
+}

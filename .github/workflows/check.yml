@@ -1,0 +1,26 @@
+# Opens every page of the published site four times a day and checks the numbers on it. If something is wrong it opens
+# an issue, which GitHub emails to the owner, and closes it once all is well again. It never changes the site.
+name: Check the site
+on:
+  schedule: [{ cron: '41 1,7,13,19 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+concurrency: { group: check, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - id: look
+        run: node scripts/check.mjs
+      - env: { GH_TOKEN: '${{ github.token }}', PROBLEMS: '${{ steps.look.outputs.problems }}' }
+        run: |
+          T='Lobby16 needs a look: the site check found a problem'
+          N=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$T\"" --json number --jq '.[0].number // empty')
+          BODY=$(jq -r '.[] | "- " + .' <<< "$PROBLEMS")
+          if [ -n "$BODY" ] && [ -z "$N" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$T" --body "$BODY"; fi
+          if [ -n "$BODY" ] && [ -n "$N" ]; then gh issue edit "$N" -R "$GITHUB_REPOSITORY" --body "$BODY"; fi
+          if [ -z "$BODY" ] && [ -n "$N" ]; then gh issue close "$N" -R "$GITHUB_REPOSITORY" --comment 'All is well again.'; fi

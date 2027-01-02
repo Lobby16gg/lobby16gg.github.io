@@ -1,0 +1,19 @@
+# Made on every publish by scripts/pages.mjs
+# Holds what Kick and YouTube sent, so it is published but never saved here. The part we keep is store/data.json
+site/data.json
+site/privacy/
+site/guide/
+site/team/
+site/tournament/
+site/sitemap.xml
+site/robots.txt
+site/live/
+site/points/
+site/schedule/
+site/news/
+site/about/
+site/rankings/
+site/og/
+site/404.html
+# Private notes: this repository is public
+CLAUDE*.md

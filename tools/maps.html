@@ -1,0 +1,82 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Lobby16 map painter</title>
+<p>Paints our own maps for the home page, in the spirit of Miramar and Rondo. Open the console and run <code>await paint('miramar')</code>: it returns the painted ground, the heights and the places of trees, houses and towers. They are saved as site/maps/NAME.webp, NAME.png and NAME.json.</p>
+<script>
+/* Nothing here is traced or copied from the game: the coasts are drawn by hand as a few points, the rest is noise. */
+const mix = (a, b, t) => a + (b - a) * t, sat = x => Math.max(0, Math.min(1, x)), smooth = (a, b, x) => { const t = sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const noiseOf = seed => { const r = rng(seed), P = new Float32Array(65536).map(() => r()); return (x, y) => { const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, u = a * a * a * (a * (a * 6 - 15) + 10), v = b * b * b * (b * (b * 6 - 15) + 10), p = (X, Y) => P[((Y & 255) << 8) | (X & 255)]; return mix(mix(p(i, j), p(i + 1, j), u), mix(p(i, j + 1), p(i + 1, j + 1), u), v) * 2 - 1; }; };
+const MAPS = {
+  erangel: { seed: 23, wild: .022,
+    land: [[[.15,.22],[.20,.15],[.29,.13],[.38,.10],[.48,.08],[.58,.10],[.68,.11],[.77,.16],[.84,.23],[.89,.33],[.86,.42],[.88,.50],[.84,.58],[.78,.64],[.72,.68],[.63,.67],[.55,.69],[.46,.68],[.38,.70],[.29,.69],[.21,.64],[.15,.56],[.12,.47],[.16,.41],[.25,.40],[.33,.375],[.36,.335],[.31,.305],[.22,.315],[.14,.30]], [[.33,.80],[.40,.765],[.50,.775],[.60,.76],[.69,.79],[.73,.835],[.68,.88],[.58,.90],[.48,.925],[.39,.885]], [[.075,.40],[.10,.385],[.105,.42],[.08,.43]]],
+    river: [[[.33,.35],[.40,.365],[.44,.41],[.43,.47],[.38,.52]], [[.90,.52],[.80,.50],[.75,.46],[.76,.40]]], lake: [[.375,.525,.02]],
+    hills: [[.53,.25,.10,.62],[.31,.21,.06,.42],[.62,.50,.07,.5],[.24,.53,.06,.42],[.79,.27,.06,.42],[.55,.85,.05,.34],[.42,.61,.05,.3]],
+    towns: [[.475,.54,24,.045],[.27,.255,20,.046],[.67,.34,22,.046],[.53,.835,18,.05],[.565,.42,14,.034],[.73,.60,14,.036],[.45,.145,12,.032],[.26,.655,12,.032],[.63,.655,10,.028],[.19,.47,9,.028],[.83,.40,9,.026],[.49,.36,9,.026]],
+    roads: [[0,4],[4,2],[4,11],[11,6],[11,1],[0,9],[0,7],[0,8],[8,5],[5,10],[10,2],[6,2],[4,5]], marks: [['bridge',.405,.735,1.35,1],['bridge',.635,.72,1.6,1],['radar',.60,.825,0,1],['radar',.46,.86,.8,.8],['stacks',.79,.555,0,1.25]], trees: 1150 },
+  miramar: { seed: 41,
+    land: [[[.13,.30],[.19,.20],[.30,.15],[.40,.12],[.50,.14],[.58,.11],[.68,.16],[.76,.22],[.82,.30],[.86,.40],[.83,.47],[.77,.50],[.79,.56],[.74,.62],[.66,.62],[.62,.68],[.56,.74],[.49,.80],[.41,.83],[.33,.80],[.27,.74],[.20,.68],[.14,.60],[.11,.50],[.15,.42]], [[.68,.72],[.75,.69],[.81,.72],[.79,.79],[.72,.81],[.66,.78]], [[.86,.58],[.90,.60],[.88,.65],[.84,.63]]],
+    hills: [[.27,.31,.10,.75],[.40,.24,.07,.55],[.64,.27,.09,.8],[.33,.62,.09,.72],[.20,.50,.06,.55],[.72,.40,.06,.5],[.49,.66,.06,.42]],
+    towns: [[.53,.46,34,.062],[.30,.44,15,.04],[.70,.52,14,.035],[.47,.19,12,.032],[.42,.74,14,.036],[.74,.75,12,.03],[.19,.40,8,.026],[.56,.32,10,.03],[.78,.33,9,.028]], city: [.535,.455,26,.05,.16,.42],
+    roads: [[0,1],[0,2],[0,7],[7,3],[0,4],[1,6],[7,8],[2,8],[4,1]], marks: [['tank',.60,.55,0,1],['tank',.36,.50,0,.9],['tank',.45,.36,0,.8]], trees: 400 },
+  rondo: { seed: 77,
+    land: [[[.16,.36],[.22,.25],[.31,.19],[.41,.20],[.48,.15],[.58,.16],[.67,.20],[.74,.27],[.82,.32],[.85,.42],[.82,.51],[.85,.60],[.79,.68],[.70,.72],[.63,.79],[.53,.82],[.44,.78],[.36,.80],[.27,.75],[.23,.66],[.15,.60],[.18,.49]], [[.13,.72],[.18,.70],[.20,.75],[.15,.78]]],
+    river: [[[.50,.13],[.47,.24],[.40,.33],[.43,.43],[.52,.47],[.54,.56],[.47,.65],[.46,.80]], [[.52,.47],[.62,.45],[.70,.50],[.80,.47],[.88,.49]]], lake: [[.42,.40,.045],[.505,.60,.035]],
+    hills: [[.27,.33,.10,.85],[.66,.29,.09,.7],[.30,.64,.07,.55],[.76,.60,.05,.35]],
+    towns: [[.645,.60,30,.06],[.33,.48,16,.038],[.58,.36,14,.034],[.76,.40,12,.032],[.38,.70,14,.034],[.21,.55,9,.026],[.37,.26,9,.028],[.56,.73,11,.03],[.55,.22,8,.026]], city: [.645,.60,62,.078,.3,1.5],
+    karst: [[.27,.33,.026,.62],[.235,.37,.02,.45],[.31,.29,.018,.4],[.30,.375,.015,.34],[.66,.29,.024,.6],[.70,.325,.019,.46],[.625,.255,.017,.36],[.30,.64,.022,.48],[.265,.61,.015,.32],[.76,.55,.02,.42],[.44,.30,.014,.3],[.49,.70,.016,.34]],
+    roads: [[0,2],[2,3],[0,3],[1,4],[1,5],[1,6],[0,7],[4,7],[2,8]], marks: [['pagoda',.345,.415,0,1.15],['pagoda',.735,.655,.4,.8],['pagoda',.585,.29,.2,1],['pagoda',.42,.66,.3,1],['pagoda',.22,.50,0,.9]], trees: 1150 },
+};
+async function paint(name) {
+  const m = MAPS[name], N = 1024, noise = noiseOf(m.seed), rnd = rng(m.seed * 7), desert = name === 'miramar', old = name === 'erangel', W = m.wild || .035;
+  const fbm = (x, y, o = 5) => { let a = .5, s = 0; for (let i = 0; i < o; i++) { s += a * noise(x, y); x = x * 2.03 + 17; y = y * 2.03 + 9; a *= .5; } return s; };
+  const ridge = (x, y) => { let a = .55, s = 0; for (let i = 0; i < 5; i++) { s += a * (1 - Math.abs(noise(x, y))) ** 2; x = x * 2.1 + 5; y = y * 2.1 + 31; a *= .48; } return s; };
+  const seg = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = sat(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy)); return Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t); };
+  const line = (x, y, L) => { let d = 9; for (let i = 1; i < L.length; i++) d = Math.min(d, seg(x, y, L[i - 1], L[i])); return d; };
+  const inside = (x, y, L) => { let d = 9, c = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) { const a = L[i], b = L[j]; d = Math.min(d, seg(x, y, a, b)); if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c ? d : -d; };
+  // how far from the coast, in map widths: above zero is land
+  const coast = (u, v) => { const x = u + fbm(u * 7, v * 7) * W + fbm(u * 28, v * 28, 3) * .007, y = v + fbm(u * 7 + 40, v * 7) * W + fbm(u * 28 + 9, v * 28, 3) * .007; let d = -9; for (const L of m.land) d = Math.max(d, inside(x, y, L)); for (const L of m.river || []) d = Math.min(d, line(x, y, L) - .011); for (const [a, b, r] of m.lake || []) d = Math.min(d, Math.hypot(x - a, y - b) - r); return d; };
+  const up = (u, v, d) => {
+    if (d <= 0) return 0; let h = .034 + .075 * (1 - Math.exp(-d / .035)) + .02 * fbm(u * 9, v * 9) * sat(d / .04);
+    let k = 0; for (const [a, b, r, s] of m.hills) { const w = desert ? .16 : .06, q = Math.hypot(u - a + fbm(u * 8, v * 8 + 3) * w, v - b + fbm(u * 8 + 8, v * 8) * w) / r; k = Math.max(k, s * Math.exp(-q * q * 1.1)); }
+    k *= smooth(.005, .06, d); for (const [a, b, , r] of m.towns) k *= smooth(r * .55, r * 1.5, Math.hypot(u - a, v - b));
+    if (desert) { const e = k * (.5 + .75 * ridge(u * 9, v * 9)), n = 5, f = Math.floor(e * n) + smooth(.3, .95, e * n % 1); h += (f / n) * .5 + e * .42; } else if (m.karst) { const e = k * (.35 + .6 * ridge(u * 7, v * 7)), n = 11; h += (Math.floor(e * n) + smooth(.55, 1, e * n % 1)) / n; for (const [a, b, r, s] of m.karst) { const q = Math.hypot(u - a + fbm(u * 24, v * 24) * .012, v - b + fbm(u * 24 + 5, v * 24) * .012); h += s * smooth(r, r * .3, q) * smooth(.004, .02, d); } } else h += k * (.35 + .72 * ridge(u * 9, v * 9));
+    return Math.max(.03, Math.min(1, h));
+  };
+  const D = new Float32Array(N * N), H = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / (N - 1), v = j / (N - 1), d = coast(u, v); D[j * N + i] = d; H[j * N + i] = up(u, v, d); }
+  const at = (A, u, v) => A[Math.min(N - 1, Math.max(0, Math.round(v * (N - 1)))) * N + Math.min(N - 1, Math.max(0, Math.round(u * (N - 1))))];
+  const canvas = n => Object.assign(document.createElement('canvas'), { width: n, height: n }), c = canvas(N), g = c.getContext('2d'), im = g.createImageData(N, N), px = im.data;
+  const C = desert ? { low: [222, 178, 112], alt: [205, 146, 84], rock: [176, 98, 58], top: [236, 203, 150], beach: [240, 212, 158], tint: [151, 142, 84] } : old ? { low: [138, 156, 78], alt: [100, 126, 62], rock: [128, 112, 86], top: [156, 146, 108], beach: [218, 198, 148], tint: [176, 168, 84] } : { low: [92, 190, 88], alt: [44, 150, 84], rock: [126, 134, 130], top: [84, 168, 92], beach: [236, 228, 188], tint: [150, 214, 96] };
+  const blend = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const o = j * N + i, u = i / N, v = j / N, d = D[o]; let q;
+    if (d > 0) {
+      const e = H[Math.min(N - 1, j + 1) * N + i] - H[Math.max(0, j - 1) * N + i], f = H[j * N + Math.min(N - 1, i + 1)] - H[j * N + Math.max(0, i - 1)], s = Math.hypot(e, f) * 60, n = fbm(u * 14, v * 14), h = H[o];
+      q = blend(C.low, C.alt, smooth(-.25, .3, n)); q = blend(q, C.tint, smooth(.12, .4, fbm(u * 10 + 50, v * 10)) * (desert ? .35 : .55));
+      // small fields around the villages of Rondo
+      if (!desert) for (const [a, b, , r] of m.towns.slice(1)) { const w = Math.hypot(u - a, v - b); if (w < r * 2.3 && h < .17) { const x = Math.floor((u * .8 + v * .6) * 74), y = Math.floor((v * .8 - u * .6) * 74), t = noise(x * 7.3 + 3, y * 5.1); q = blend(q, old ? (t > .1 ? [216, 188, 96] : t > -.25 ? [190, 168, 88] : [134, 158, 78]) : t > .15 ? [206, 206, 104] : t > -.25 ? [104, 172, 92] : [150, 196, 112], .62 * smooth(r * 2.3, r * 1.4, w)); } }
+      // wide wheat fields across Erangel
+      if (old && h < .24) { const f = smooth(-.02, .1, fbm(u * 5 + 9, v * 5)); if (f > 0) { const x = Math.floor((u * .86 + v * .5) * 40), y = Math.floor((v * .86 - u * .5) * 40), t = noise(x * 5.7 + 1, y * 7.9); q = blend(q, t > .22 ? [230, 194, 96] : t > .02 ? [208, 174, 84] : t > -.2 ? [128, 152, 74] : t > -.4 ? [168, 144, 80] : [104, 134, 66], .85 * f); } }
+      q = blend(q, C.rock, smooth(.5, 1.5, s)); if (desert) q = blend(q, [142, 72, 46], .4 * smooth(.2, .8, Math.sin(h * 90) * .5 + .5) * smooth(.6, 1.6, s)); q = blend(q, C.top, smooth(desert ? .42 : .62, desert ? .62 : .85, h) * (1 - smooth(.6, 1.6, s) * .7)); q = blend(C.beach, q, smooth(.002, .012, d + n * .004));
+      const l = sat(.74 - (f * .75 + e * .8) * -9) * .9, k = mix(.5, 1.24, sat(.55 + (f + e) * 7.5)) + fbm(u * 60, v * 60, 3) * .1; q = q.map(x => x * k);
+    } else {
+      const w = -d; q = blend([31, 127, 130], [4, 47, 62], smooth(.0, .085, w + fbm(u * 9, v * 9) * .02)); const r = .5 + .5 * noise(u * 40, v * 40);
+      for (const [a, z] of [[.004, .9], [.011, .5], [.019, .28]]) q = blend(q, [96, 205, 200], z * smooth(.0016, .0004, Math.abs(w - a)) * smooth(.25, .5, r + (a < .005 ? .4 : 0)));
+    }
+    px[o * 4] = q[0]; px[o * 4 + 1] = q[1]; px[o * 4 + 2] = q[2]; px[o * 4 + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  // roads
+  const ways = []; for (const [a, b] of m.roads) { const A = m.towns[a], B = m.towns[b], L = [], n = 26, len = Math.hypot(B[0] - A[0], B[1] - A[1]); for (let i = 0; i <= n; i++) { const t = i / n, w = Math.sin(t * Math.PI) * noise(a * 9 + t * 2.2 + .3, b * 5 + .4) * .3 * len; L.push([mix(A[0], B[0], t) - (B[1] - A[1]) / len * w, mix(A[1], B[1], t) + (B[0] - A[0]) / len * w]); } ways.push(L); }
+  g.lineJoin = g.lineCap = 'round'; for (const [w, col] of [[5, desert ? 'rgb(96 60 38 / .55)' : 'rgb(52 66 36 / .55)'], [2.6, desert ? '#f3e2bd' : '#f4e9c4']]) { g.lineWidth = w; g.strokeStyle = col; for (const L of ways) { g.beginPath(); L.forEach(([u, v], i) => g[i ? 'lineTo' : 'moveTo'](u * N, v * N)); g.stroke(); } }
+  // town ground
+  for (const [a, b, , r] of m.towns) { const s = g.createRadialGradient(a * N, b * N, 0, a * N, b * N, r * N * .95); s.addColorStop(0, desert ? 'rgb(226 200 156 / .75)' : 'rgb(214 208 186 / .7)'); s.addColorStop(1, 'rgb(220 205 170 / 0)'); g.fillStyle = s; g.beginPath(); g.arc(a * N, b * N, r * N, 0, 7); g.fill(); }
+  // heights
+  const n2 = 257, c2 = canvas(n2), g2 = c2.getContext('2d'), i2 = g2.createImageData(n2, n2); for (let j = 0; j < n2; j++) for (let i = 0; i < n2; i++) { const z = Math.round(at(H, i / 256, j / 256) * 255), o = (j * n2 + i) * 4; i2.data[o] = i2.data[o + 1] = i2.data[o + 2] = z; i2.data[o + 3] = 255; } g2.putImageData(i2, 0, 0);
+  // houses, tall buildings and trees
+  const f4 = x => +x.toFixed(4), dry = (u, v, e = .006) => at(D, u, v) > e, steep = (u, v) => Math.abs(at(H, u + .008, v) - at(H, u - .008, v)) + Math.abs(at(H, u, v + .008) - at(H, u, v - .008));
+  const near = (u, v) => Math.min(...ways.map(L => line(u, v, L))), taken = [], free = (u, v, r) => taken.every(t => Math.hypot(t[0] - u, t[1] - v) > r + t[2]), blocks = [], houses = [], trees = [];
+  if (m.city) { const [a, b, n, r, lo, hi] = m.city; let guard = 0; while (blocks.length < n && guard++ < 4000) { const t = rnd() * 7, d = Math.sqrt(rnd()) * r, u = a + Math.cos(t) * d, v = b + Math.sin(t) * d; if (!dry(u, v) || !free(u, v, .0062)) continue; taken.push([u, v, .0062]); blocks.push([f4(u), f4(v), +((Math.round(rnd() * 2) * Math.PI / 4 + rnd() * .1).toFixed(2)), +(5 + rnd() * 3).toFixed(1), +(5 + rnd() * 3).toFixed(1), +(mix(hi, lo, Math.pow(d / r, .8)) * (.72 + rnd() * .4)).toFixed(3), Math.floor(rnd() * 5)]); } }
+  for (const [a, b, n, r] of m.towns) { let k = 0, guard = 0; while (k < n && guard++ < 3000) { const t = rnd() * 7, d = Math.sqrt(rnd()) * r, u = a + Math.cos(t) * d, v = b + Math.sin(t) * d; if (!dry(u, v) || !free(u, v, .0055) || steep(u, v) > .05) continue; taken.push([u, v, .0055]); houses.push([f4(u), f4(v), +(rnd() * 3.14).toFixed(2), +(3.4 + rnd() * 1.6).toFixed(1), +(3 + rnd() * 1.4).toFixed(1), Math.floor(rnd() * 5)]); k++; } }
+  let guard = 0; while (trees.length < m.trees && guard++ < 60000) { const u = rnd(), v = rnd(); if (!dry(u, v, .012) || steep(u, v) > (desert ? .05 : .11) || near(u, v) < (old ? .007 : .009) || !free(u, v, .004)) continue; const w = fbm(u * 8 + 20, v * 8); if (!desert && w < -.12 && rnd() > .12) continue; if (old && rnd() < smooth(-.02, .1, fbm(u * 5 + 9, v * 5)) * .93) continue; if (m.karst && m.karst.some(k => Math.hypot(k[0] - u, k[1] - v) < k[2] * .9)) continue; if (m.marks.some(k => Math.hypot(k[1] - u, k[2] - v) < .022)) continue; const kind = desert ? 0 : old ? (w < -.2 ? 2 : 0) : w > .1 ? 1 : fbm(u * 6 + 70, v * 6) > .06 ? 2 : 0; trees.push([f4(u), f4(v), +((desert ? .55 : .7) + rnd() * (desert ? .45 : .6)).toFixed(2), ...(kind ? [kind] : [])]); }
+  return { ground: c.toDataURL('image/webp', .8), height: c2.toDataURL('image/png'), json: JSON.stringify({ trees, houses, towns: m.towns.map(t => [t[0], t[1]]), blocks, marks: m.marks }) };
+}
+</script>

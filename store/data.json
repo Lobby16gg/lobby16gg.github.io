@@ -1,0 +1,7002 @@
+{
+ "checkedAt": "2027-01-02T09:05:30.750Z",
+ "heartbeat": "2027-01",
+ "fetched": {
+  "wikipedia": "2027-01-02T00:26:02.451Z"
+ },
+ "sources": [
+  {
+   "name": "Liquipedia",
+   "use": "events, stages, points tables",
+   "status": "waiting"
+  },
+  {
+   "name": "YouTube",
+   "use": "live and upcoming streams",
+   "status": "ok"
+  },
+  {
+   "name": "Kick",
+   "use": "live streams",
+   "status": "ok"
+  },
+  {
+   "name": "TalkEsport",
+   "use": "headlines",
+   "status": "ok"
+  },
+  {
+   "name": "Wikipedia",
+   "use": "world championships and BGIS winners",
+   "status": "ok"
+  },
+  {
+   "name": "Zone Standings",
+   "use": "live streams",
+   "status": "ok"
+  }
+ ],
+ "streams": [],
+ "channels": [
+  {
+   "name": "KRAFTON India Esports",
+   "platform": "YouTube",
+   "game": "BGMI",
+   "id": "UCugG6-k5QGbq_iDEPAnG4NQ",
+   "url": "https://www.youtube.com/channel/UCugG6-k5QGbq_iDEPAnG4NQ",
+   "note": "BGIS, BMPS, BMSD and BMIC, in Hindi and English"
+  },
+  {
+   "name": "NODWIN Gaming",
+   "platform": "Kick",
+   "game": "BGMI",
+   "id": "nodwingaming",
+   "url": "https://kick.com/nodwingaming",
+   "note": "BGMI Masters Series"
+  },
+  {
+   "name": "Skyesports",
+   "platform": "Kick",
+   "game": "BGMI",
+   "id": "skyesports",
+   "url": "https://kick.com/skyesports",
+   "note": "Skyesports Championship and CEGC"
+  },
+  {
+   "name": "PUBG MOBILE Esports",
+   "platform": "YouTube",
+   "game": "PUBG Mobile",
+   "id": "UCmeeY9kzNswUpbYyJntb3Aw",
+   "url": "https://www.youtube.com/channel/UCmeeY9kzNswUpbYyJntb3Aw",
+   "note": "PMGO, PMWC and PMGC"
+  }
+ ],
+ "events": [
+  {
+   "id": "sky-champ-2026",
+   "name": "Skyesports Championship 2026",
+   "game": "BGMI",
+   "official": false,
+   "tier": 2,
+   "start": "2026-12-27",
+   "end": "2027-01-14",
+   "place": "Online",
+   "prize": 3000000,
+   "currency": "INR",
+   "teams": 28,
+   "watch": {
+    "label": "Skyesports on Kick",
+    "url": "https://kick.com/skyesports",
+    "platform": "Kick",
+    "id": "skyesports"
+   },
+   "stages": [
+    {
+     "name": "The Gauntlet",
+     "start": "2026-12-27",
+     "end": "2026-12-30",
+     "teams": 16
+    },
+    {
+     "name": "The Vanguard",
+     "start": "2027-01-02",
+     "end": "2027-01-03"
+    },
+    {
+     "name": "The Conquest",
+     "start": "2027-01-04",
+     "end": "2027-01-06"
+    },
+    {
+     "name": "The Final Survival",
+     "start": "2027-01-07",
+     "end": "2027-01-07"
+    },
+    {
+     "name": "Grand Finale",
+     "start": "2027-01-11",
+     "end": "2027-01-14"
+    }
+   ],
+   "prizeNote": "reported",
+   "short": "Skyesports Championship"
+  },
+  {
+   "id": "pmcc-id-2026",
+   "name": "PUBG Mobile Campus Challenge Indonesia 2026",
+   "game": "PUBG Mobile",
+   "official": true,
+   "tier": 3,
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "place": "Online",
+   "prize": null,
+   "teams": 16,
+   "stages": []
+  },
+  {
+   "id": "bgis-2027",
+   "name": "Battlegrounds Mobile India Series 2027",
+   "short": "BGIS 2027",
+   "game": "BGMI",
+   "official": true,
+   "tier": 1,
+   "start": "2027-01-15",
+   "end": "2027-04-04",
+   "place": "Surat, India",
+   "prize": 20000000,
+   "currency": "INR",
+   "prizeNote": "or more",
+   "stages": [
+    {
+     "name": "Registration",
+     "start": "2026-12-27",
+     "end": "2027-01-10",
+     "note": "Open to all eligible squads"
+    },
+    {
+     "name": "In-game qualifiers",
+     "start": "2027-01-15",
+     "end": "2027-01-21",
+     "note": "Top 1,024 squads go through"
+    },
+    {
+     "name": "The Grind",
+     "start": "2027-01-25",
+     "end": "2027-02-09",
+     "teams": 64,
+     "side": true,
+     "note": "Invited teams, played alongside the open rounds"
+    },
+    {
+     "name": "Round 1",
+     "start": "2027-01-28",
+     "end": "2027-02-04",
+     "teams": 1024,
+     "note": "The open field starts here"
+    },
+    {
+     "name": "Round 2",
+     "start": "2027-02-11",
+     "end": "2027-02-14",
+     "note": "16 Grind teams join"
+    },
+    {
+     "name": "Round 3",
+     "start": "2027-02-22",
+     "end": "2027-02-25",
+     "note": "32 Grind teams join"
+    },
+    {
+     "name": "Round 4",
+     "start": "2027-03-04",
+     "end": "2027-03-07",
+     "teams": 128,
+     "note": "40 of 128 teams go through"
+    },
+    {
+     "name": "Quarter-finals",
+     "start": "2027-03-11",
+     "end": "2027-03-14",
+     "teams": 48,
+     "note": "Top 6 go straight to the final"
+    },
+    {
+     "name": "Semi-finals",
+     "start": "2027-03-24",
+     "end": "2027-03-27",
+     "teams": 32,
+     "note": "6 places in the final"
+    },
+    {
+     "name": "Survival stage",
+     "start": "2027-03-28",
+     "end": "2027-03-29",
+     "teams": 16,
+     "side": true,
+     "note": "Last 4 places in the final"
+    },
+    {
+     "name": "Grand finals",
+     "start": "2027-04-02",
+     "end": "2027-04-04",
+     "teams": 16,
+     "note": "Three days on stage in Surat"
+    }
+   ],
+   "city": "Surat"
+  },
+  {
+   "id": "pmgo-2027-s1",
+   "name": "PUBG Mobile Global Open 2027 Season 1",
+   "game": "PUBG Mobile",
+   "official": true,
+   "tier": 1,
+   "start": "2027-05",
+   "end": "2027-05",
+   "place": "Indonesia",
+   "prize": null,
+   "stages": []
+  },
+  {
+   "id": "pmwc-2027",
+   "name": "PUBG Mobile World Cup 2027",
+   "game": "PUBG Mobile",
+   "official": true,
+   "tier": 1,
+   "start": "2027-08",
+   "end": "2027-08",
+   "place": "To be announced",
+   "prize": null,
+   "stages": []
+  },
+  {
+   "id": "pmgo-2027-s2",
+   "name": "PUBG Mobile Global Open 2027 Season 2",
+   "game": "PUBG Mobile",
+   "official": true,
+   "tier": 1,
+   "start": "2027-10",
+   "end": "2027-10",
+   "place": "To be announced",
+   "prize": null,
+   "stages": []
+  },
+  {
+   "id": "pmgc-2027",
+   "name": "PUBG Mobile Global Championship 2027",
+   "game": "PUBG Mobile",
+   "official": true,
+   "tier": 1,
+   "start": "2027-11",
+   "end": "2027-12",
+   "place": "Egypt",
+   "prize": null,
+   "stages": []
+  }
+ ],
+ "tables": [
+  {
+   "eventId": "gpa-2026",
+   "event": "Google Play Arena 2026",
+   "stage": "Grand finals",
+   "end": "2026-12-20",
+   "final": true,
+   "kind": "open",
+   "rows": [
+    {
+     "team": "Orangutan",
+     "pos": 59,
+     "fin": 113,
+     "total": 172
+    },
+    {
+     "team": "Team SouL",
+     "pos": 53,
+     "fin": 91,
+     "total": 144
+    },
+    {
+     "team": "Revenant XSpark",
+     "pos": 57,
+     "fin": 84,
+     "total": 141
+    },
+    {
+     "team": "Nebula Esports",
+     "pos": 52,
+     "fin": 88,
+     "total": 140
+    },
+    {
+     "team": "4TR Official",
+     "pos": 34,
+     "fin": 87,
+     "total": 121
+    },
+    {
+     "team": "GodLike Esports",
+     "pos": 32,
+     "fin": 84,
+     "total": 116
+    },
+    {
+     "team": "Genesis Esports",
+     "pos": 33,
+     "fin": 80,
+     "total": 113
+    },
+    {
+     "team": "Thunder Hawks",
+     "pos": 46,
+     "fin": 66,
+     "total": 112
+    },
+    {
+     "team": "Team Outrage",
+     "pos": 28,
+     "fin": 78,
+     "total": 106
+    },
+    {
+     "team": "Vasista Esports",
+     "pos": 37,
+     "fin": 61,
+     "total": 98
+    },
+    {
+     "team": "Epigrotive Gaming",
+     "pos": 24,
+     "fin": 70,
+     "total": 94
+    },
+    {
+     "team": "Team 8Bit",
+     "pos": 23,
+     "fin": 69,
+     "total": 92
+    },
+    {
+     "team": "Mahi Clutchers",
+     "pos": 29,
+     "fin": 57,
+     "total": 86
+    },
+    {
+     "team": "Team AX",
+     "pos": 24,
+     "fin": 60,
+     "total": 84
+    },
+    {
+     "team": "Team OK",
+     "pos": 26,
+     "fin": 58,
+     "total": 84
+    },
+    {
+     "team": "Team Apex Gaming",
+     "pos": 19,
+     "fin": 46,
+     "total": 65
+    }
+   ]
+  },
+  {
+   "eventId": "pmgc-2026",
+   "event": "PMGC 2026",
+   "stage": "Grand finals",
+   "end": "2026-12-13",
+   "final": true,
+   "kind": "world",
+   "source": "Wikipedia",
+   "rows": [
+    {
+     "team": "Dplus KIA",
+     "country": "KR",
+     "w": 4,
+     "pos": 70,
+     "fin": 102,
+     "total": 172
+    },
+    {
+     "team": "Gaming Stars Esports",
+     "country": "TR",
+     "w": 2,
+     "pos": 51,
+     "fin": 101,
+     "total": 152
+    },
+    {
+     "team": "Alpha7 Esports",
+     "country": "BR",
+     "w": 1,
+     "pos": 49,
+     "fin": 95,
+     "total": 144
+    },
+    {
+     "team": "Nongshim RedForce",
+     "country": "KR",
+     "w": 3,
+     "pos": 55,
+     "fin": 87,
+     "total": 142
+    },
+    {
+     "team": "Team Flash",
+     "country": "VN",
+     "w": 2,
+     "pos": 55,
+     "fin": 87,
+     "total": 142
+    },
+    {
+     "team": "Nigma Galaxy",
+     "country": "AE",
+     "w": 1,
+     "pos": 43,
+     "fin": 88,
+     "total": 131
+    },
+    {
+     "team": "All Gamers",
+     "country": "CN",
+     "w": 1,
+     "pos": 38,
+     "fin": 89,
+     "total": 127
+    },
+    {
+     "team": "4Thrives Esports",
+     "country": "PK",
+     "w": 2,
+     "pos": 38,
+     "fin": 84,
+     "total": 122
+    },
+    {
+     "team": "Sharper Esports",
+     "country": "TH",
+     "w": 1,
+     "pos": 38,
+     "fin": 71,
+     "total": 109
+    },
+    {
+     "team": "AK Gold Esports",
+     "country": "ID",
+     "w": 1,
+     "pos": 37,
+     "fin": 71,
+     "total": 108
+    },
+    {
+     "team": "BRX MSM Esports",
+     "country": "TR",
+     "w": 0,
+     "pos": 31,
+     "fin": 66,
+     "total": 97
+    },
+    {
+     "team": "eArena",
+     "country": "TH",
+     "w": 1,
+     "pos": 29,
+     "fin": 62,
+     "total": 91
+    },
+    {
+     "team": "ULF Esports",
+     "country": "TR",
+     "w": 0,
+     "pos": 20,
+     "fin": 66,
+     "total": 86
+    },
+    {
+     "team": "S2G Esports",
+     "country": "TR",
+     "w": 0,
+     "pos": 19,
+     "fin": 67,
+     "total": 86
+    },
+    {
+     "team": "OLD NOT",
+     "country": "UZ",
+     "w": 0,
+     "pos": 15,
+     "fin": 62,
+     "total": 77
+    },
+    {
+     "team": "Team SouL",
+     "country": "IN",
+     "w": 0,
+     "pos": 20,
+     "fin": 47,
+     "total": 67
+    }
+   ]
+  },
+  {
+   "eventId": "cegc-2026",
+   "event": "CEGC 2026",
+   "stage": "Grand finals",
+   "end": "2026-12-13",
+   "final": true,
+   "kind": "open",
+   "rows": [
+    {
+     "team": "GodLike Esports",
+     "total": 170
+    },
+    {
+     "team": "Team Outrage",
+     "total": 165
+    },
+    {
+     "team": "Nebula Esports",
+     "total": 141
+    },
+    {
+     "team": "Mysterious4 Esports",
+     "total": 141
+    },
+    {
+     "team": "Revenant XSpark",
+     "total": 132
+    },
+    {
+     "team": "Team Tamilas",
+     "total": 115
+    },
+    {
+     "team": "4TR Official",
+     "total": 111
+    },
+    {
+     "team": "Wyld Fangs",
+     "total": 107
+    },
+    {
+     "team": "Unsigned Esports",
+     "total": 105
+    },
+    {
+     "team": "Vasista Esports",
+     "total": 104
+    },
+    {
+     "team": "Myth Official",
+     "total": 99
+    },
+    {
+     "team": "Gladiators Esports",
+     "total": 92
+    },
+    {
+     "team": "Epigrotive Gaming",
+     "total": 89
+    },
+    {
+     "team": "K9 Esports",
+     "total": 82
+    },
+    {
+     "team": "Thunder Hawks",
+     "total": 80
+    },
+    {
+     "team": "Rapid Chaos Esports",
+     "total": 74
+    }
+   ]
+  },
+  {
+   "eventId": "bmic-2026",
+   "event": "BMIC 2026",
+   "stage": "Final",
+   "end": "2026-11-01",
+   "final": true,
+   "rows": [
+    {
+     "team": "Nongshim RedForce",
+     "total": 233,
+     "country": "KR"
+    },
+    {
+     "team": "DRX",
+     "total": 151,
+     "country": "KR"
+    },
+    {
+     "team": "Dplus KIA",
+     "total": 149,
+     "country": "KR"
+    },
+    {
+     "team": "Gladiators Esports",
+     "total": 144,
+     "country": "IN"
+    },
+    {
+     "team": "Team Outrage",
+     "total": 125,
+     "country": "IN"
+    },
+    {
+     "team": "K9 Esports",
+     "total": 116,
+     "country": "IN"
+    },
+    {
+     "team": "GAME PT",
+     "total": 112,
+     "country": "KR"
+    },
+    {
+     "team": "KINOTROPE gaming",
+     "total": 95,
+     "country": "JP"
+    },
+    {
+     "team": "Team 8Bit",
+     "total": 93,
+     "country": "IN"
+    },
+    {
+     "team": "Epigrotive Gaming",
+     "total": 89,
+     "country": "IN"
+    },
+    {
+     "team": "REIGNITE",
+     "total": 88,
+     "country": "JP"
+    },
+    {
+     "team": "Team SouL",
+     "total": 87,
+     "country": "IN"
+    },
+    {
+     "team": "FOCUS",
+     "total": 81,
+     "country": "KR"
+    },
+    {
+     "team": "MAKING THE ROAD",
+     "total": 75,
+     "country": "JP"
+    },
+    {
+     "team": "Valor",
+     "total": 64,
+     "country": "JP"
+    },
+    {
+     "team": "Versus",
+     "total": 23,
+     "country": "JP"
+    }
+   ],
+   "kind": "international"
+  },
+  {
+   "eventId": "bmsd-2026",
+   "event": "BMSD 2026",
+   "stage": "Grand finals",
+   "end": "2026-10-18",
+   "final": true,
+   "rows": [
+    {
+     "team": "Team SouL",
+     "m": 18,
+     "w": 2,
+     "pos": 52,
+     "fin": 103,
+     "total": 155
+    },
+    {
+     "team": "Gladiators Esports",
+     "m": 18,
+     "w": 2,
+     "pos": 58,
+     "fin": 83,
+     "total": 141
+    },
+    {
+     "team": "Team 8Bit",
+     "m": 18,
+     "w": 3,
+     "pos": 51,
+     "fin": 89,
+     "total": 140
+    },
+    {
+     "team": "K9 Esports",
+     "m": 18,
+     "w": 2,
+     "pos": 52,
+     "fin": 83,
+     "total": 135
+    },
+    {
+     "team": "Epigrotive Gaming",
+     "m": 18,
+     "w": 2,
+     "pos": 50,
+     "fin": 83,
+     "total": 133
+    },
+    {
+     "team": "Team Outrage",
+     "m": 18,
+     "w": 1,
+     "pos": 36,
+     "fin": 87,
+     "total": 123
+    },
+    {
+     "team": "Version1 x Blue Army",
+     "m": 18,
+     "w": 2,
+     "pos": 39,
+     "fin": 83,
+     "total": 122
+    },
+    {
+     "team": "Welt Esports",
+     "m": 18,
+     "w": 2,
+     "pos": 45,
+     "fin": 75,
+     "total": 120
+    },
+    {
+     "team": "Meta Ninza",
+     "m": 18,
+     "w": 0,
+     "pos": 38,
+     "fin": 75,
+     "total": 113
+    },
+    {
+     "team": "Team Apex Gaming",
+     "m": 18,
+     "w": 1,
+     "pos": 39,
+     "fin": 59,
+     "total": 98
+    },
+    {
+     "team": "Revenant XSpark",
+     "m": 18,
+     "w": 1,
+     "pos": 19,
+     "fin": 70,
+     "total": 89
+    },
+    {
+     "team": "Myth Official",
+     "m": 18,
+     "w": 0,
+     "pos": 24,
+     "fin": 64,
+     "total": 88
+    },
+    {
+     "team": "Wyld Fangs",
+     "m": 18,
+     "w": 0,
+     "pos": 21,
+     "fin": 64,
+     "total": 85
+    },
+    {
+     "team": "Nebula Esports",
+     "m": 18,
+     "w": 0,
+     "pos": 23,
+     "fin": 60,
+     "total": 83
+    },
+    {
+     "team": "GodLike Esports",
+     "m": 18,
+     "w": 0,
+     "pos": 15,
+     "fin": 53,
+     "total": 68
+    },
+    {
+     "team": "Genesis Esports",
+     "m": 18,
+     "w": 0,
+     "pos": 14,
+     "fin": 53,
+     "total": 67
+    }
+   ],
+   "kind": "major"
+  },
+  {
+   "eventId": "bgms-2026",
+   "event": "BGMS Season 5",
+   "stage": "Grand finals",
+   "end": "2026-09-06",
+   "final": true,
+   "rows": [
+    {
+     "team": "Nebula Esports",
+     "m": 18,
+     "w": 4,
+     "total": 210,
+     "fin": 116,
+     "pos": 66,
+     "bonus": 28
+    },
+    {
+     "team": "Gladiators Esports",
+     "m": 18,
+     "w": 4,
+     "total": 189,
+     "fin": 114,
+     "pos": 62,
+     "bonus": 13
+    },
+    {
+     "team": "Orangutan",
+     "m": 18,
+     "w": 3,
+     "total": 187,
+     "fin": 120,
+     "pos": 46,
+     "bonus": 21
+    },
+    {
+     "team": "Rapid Chaos Esports",
+     "m": 18,
+     "w": 1,
+     "total": 170,
+     "fin": 93,
+     "pos": 57,
+     "bonus": 20
+    },
+    {
+     "team": "Team Apex Gaming",
+     "m": 18,
+     "w": 1,
+     "total": 163,
+     "fin": 90,
+     "pos": 43,
+     "bonus": 30
+    },
+    {
+     "team": "Reckoning Esports",
+     "m": 18,
+     "w": 1,
+     "total": 153,
+     "fin": 82,
+     "pos": 58,
+     "bonus": 13
+    },
+    {
+     "team": "Team Tamilas",
+     "m": 18,
+     "w": 1,
+     "total": 136,
+     "fin": 76,
+     "pos": 38,
+     "bonus": 22
+    },
+    {
+     "team": "Team SouL",
+     "m": 18,
+     "w": 1,
+     "total": 136,
+     "fin": 79,
+     "pos": 29,
+     "bonus": 28
+    },
+    {
+     "team": "Genesis Esports",
+     "m": 18,
+     "w": 0,
+     "total": 135,
+     "fin": 92,
+     "pos": 23,
+     "bonus": 20
+    },
+    {
+     "team": "Revenant XSpark",
+     "m": 18,
+     "w": 1,
+     "total": 131
+    },
+    {
+     "team": "Team 8Bit",
+     "m": 18,
+     "w": 1,
+     "total": 126
+    },
+    {
+     "team": "Elite Nova Esports",
+     "m": 18,
+     "w": 0,
+     "total": 120,
+     "fin": 78,
+     "pos": 28,
+     "bonus": 14
+    },
+    {
+     "team": "7Gods Esports",
+     "m": 18,
+     "w": 0,
+     "total": 116,
+     "fin": 65,
+     "pos": 25,
+     "bonus": 26
+    },
+    {
+     "team": "Team Outrage",
+     "m": 18,
+     "w": 0,
+     "total": 102,
+     "fin": 66,
+     "pos": 22,
+     "bonus": 14
+    },
+    {
+     "team": "Wyld Fangs",
+     "m": 18,
+     "w": 0,
+     "total": 93,
+     "fin": 67,
+     "pos": 18,
+     "bonus": 8
+    },
+    {
+     "team": "Myth Official",
+     "m": 18,
+     "w": 0,
+     "total": 83,
+     "fin": 48,
+     "pos": 24,
+     "bonus": 11
+    }
+   ],
+   "kind": "major"
+  },
+  {
+   "eventId": "pmwc-2026",
+   "event": "PMWC 2026",
+   "stage": "Grand finals",
+   "end": "2026-08-16",
+   "final": true,
+   "kind": "world",
+   "source": "Wikipedia",
+   "rows": [
+    {
+     "team": "S2G Esports",
+     "country": "TR",
+     "w": 3,
+     "pos": 65,
+     "fin": 89,
+     "total": 154
+    },
+    {
+     "team": "Nongshim RedForce",
+     "country": "KR",
+     "w": 3,
+     "pos": 47,
+     "fin": 102,
+     "total": 149
+    },
+    {
+     "team": "Aurora Gaming",
+     "country": "MN",
+     "w": 2,
+     "pos": 53,
+     "fin": 93,
+     "total": 146
+    },
+    {
+     "team": "eArena",
+     "country": "TH",
+     "w": 2,
+     "pos": 42,
+     "fin": 98,
+     "total": 140
+    },
+    {
+     "team": "Tianba",
+     "country": "CN",
+     "w": 2,
+     "pos": 37,
+     "fin": 88,
+     "total": 125
+    },
+    {
+     "team": "4Thrives Esports",
+     "country": "PK",
+     "w": 0,
+     "pos": 24,
+     "fin": 88,
+     "total": 112
+    },
+    {
+     "team": "Team Flash",
+     "country": "VN",
+     "w": 1,
+     "pos": 41,
+     "fin": 70,
+     "total": 111
+    },
+    {
+     "team": "Horaa Esports",
+     "country": "NP",
+     "w": 0,
+     "pos": 36,
+     "fin": 73,
+     "total": 109
+    },
+    {
+     "team": "Nigma Galaxy",
+     "country": "BH",
+     "w": 1,
+     "pos": 35,
+     "fin": 71,
+     "total": 106
+    },
+    {
+     "team": "FURIA",
+     "country": "BR",
+     "w": 1,
+     "pos": 47,
+     "fin": 58,
+     "total": 105
+    },
+    {
+     "team": "ULF Esports",
+     "country": "TR",
+     "w": 1,
+     "pos": 26,
+     "fin": 73,
+     "total": 99
+    },
+    {
+     "team": "Team Vitality",
+     "country": "ID",
+     "w": 0,
+     "pos": 32,
+     "fin": 67,
+     "total": 99
+    },
+    {
+     "team": "GodLike Esports",
+     "country": "IN",
+     "w": 1,
+     "pos": 18,
+     "fin": 66,
+     "total": 84
+    },
+    {
+     "team": "AlUla Club Esports",
+     "country": "SA",
+     "w": 1,
+     "pos": 32,
+     "fin": 51,
+     "total": 83
+    },
+    {
+     "team": "Orangutan",
+     "country": "IN",
+     "w": 0,
+     "pos": 16,
+     "fin": 60,
+     "total": 76
+    },
+    {
+     "team": "IDA Esports",
+     "country": "TR",
+     "w": 0,
+     "pos": 25,
+     "fin": 44,
+     "total": 69
+    }
+   ]
+  },
+  {
+   "eventId": "bmps-2026",
+   "event": "BMPS 2026",
+   "stage": "Grand finals",
+   "end": "2026-06-21",
+   "final": true,
+   "rows": [
+    {
+     "team": "GodLike Esports",
+     "total": 162
+    },
+    {
+     "team": "Divine Gaming",
+     "total": 152
+    },
+    {
+     "team": "Victores Sumus",
+     "total": 133
+    },
+    {
+     "team": "Gods Reign",
+     "total": 128
+    },
+    {
+     "team": "Team Apex Gaming",
+     "total": 123
+    },
+    {
+     "team": "Orangutan",
+     "total": 119
+    },
+    {
+     "team": "Team Tamilas",
+     "total": 116
+    },
+    {
+     "team": "Vasista Esports",
+     "total": 113
+    },
+    {
+     "team": "Reckoning Esports",
+     "total": 111
+    },
+    {
+     "team": "Nebula Esports",
+     "total": 107
+    },
+    {
+     "team": "Team 8Bit",
+     "total": 103
+    },
+    {
+     "team": "Genesis Esports",
+     "total": 99
+    },
+    {
+     "team": "Team SouL",
+     "total": 96
+    },
+    {
+     "team": "7Gods Esports",
+     "total": 95
+    },
+    {
+     "team": "Revenant XSpark",
+     "total": 86
+    },
+    {
+     "team": "Myth Official",
+     "total": 63
+    }
+   ],
+   "kind": "major"
+  },
+  {
+   "eventId": "bgis-2026",
+   "event": "BGIS 2026",
+   "stage": "Grand finals",
+   "end": "2026-03-29",
+   "final": true,
+   "rows": [
+    {
+     "team": "Team SouL",
+     "m": 18,
+     "w": 2,
+     "pos": 54,
+     "fin": 119,
+     "total": 173
+    },
+    {
+     "team": "Genesis Esports",
+     "m": 18,
+     "w": 2,
+     "pos": 49,
+     "fin": 120,
+     "total": 169
+    },
+    {
+     "team": "Orangutan",
+     "m": 18,
+     "w": 2,
+     "pos": 40,
+     "fin": 92,
+     "total": 132
+    },
+    {
+     "team": "Victores Sumus",
+     "m": 18,
+     "w": 2,
+     "pos": 49,
+     "fin": 79,
+     "total": 128
+    },
+    {
+     "team": "GodLike Esports",
+     "m": 18,
+     "w": 2,
+     "pos": 28,
+     "fin": 90,
+     "total": 118
+    },
+    {
+     "team": "K9 Esports",
+     "m": 18,
+     "w": 2,
+     "pos": 41,
+     "fin": 76,
+     "total": 117
+    },
+    {
+     "team": "Revenant XSpark",
+     "m": 18,
+     "w": 0,
+     "pos": 30,
+     "fin": 84,
+     "total": 114
+    },
+    {
+     "team": "Wyld Fangs",
+     "m": 18,
+     "w": 2,
+     "pos": 48,
+     "fin": 64,
+     "total": 112
+    },
+    {
+     "team": "Vasista Esports",
+     "m": 18,
+     "w": 1,
+     "pos": 35,
+     "fin": 68,
+     "total": 103
+    },
+    {
+     "team": "Nebula Esports",
+     "m": 18,
+     "w": 1,
+     "pos": 40,
+     "fin": 60,
+     "total": 100
+    },
+    {
+     "team": "Learn From Past",
+     "m": 18,
+     "w": 0,
+     "pos": 38,
+     "fin": 59,
+     "total": 97
+    },
+    {
+     "team": "Meta Ninza",
+     "m": 18,
+     "w": 1,
+     "pos": 31,
+     "fin": 64,
+     "total": 95
+    },
+    {
+     "team": "Myth Official",
+     "m": 18,
+     "w": 0,
+     "pos": 27,
+     "fin": 63,
+     "total": 90
+    },
+    {
+     "team": "Reckoning Esports",
+     "m": 18,
+     "w": 1,
+     "pos": 32,
+     "fin": 57,
+     "total": 89
+    },
+    {
+     "team": "Team Tamilas",
+     "m": 18,
+     "w": 0,
+     "pos": 20,
+     "fin": 61,
+     "total": 81
+    },
+    {
+     "team": "Welt Esports",
+     "m": 18,
+     "w": 0,
+     "pos": 14,
+     "fin": 48,
+     "total": 62
+    }
+   ],
+   "kind": "major"
+  },
+  {
+   "eventId": "pmgc-2025",
+   "event": "PMGC 2025",
+   "stage": "Grand finals",
+   "end": "2025-12-14",
+   "final": true,
+   "kind": "world",
+   "source": "Wikipedia",
+   "rows": [
+    {
+     "team": "Alpha7 Esports",
+     "country": "",
+     "w": 2,
+     "pos": 66,
+     "fin": 76,
+     "total": 142
+    },
+    {
+     "team": "ULF Esports",
+     "country": "",
+     "w": 4,
+     "pos": 60,
+     "fin": 73,
+     "total": 133
+    },
+    {
+     "team": "Alpha Gaming",
+     "country": "",
+     "w": 2,
+     "pos": 30,
+     "fin": 100,
+     "total": 130
+    },
+    {
+     "team": "ThunderTalk Gaming",
+     "country": "",
+     "w": 1,
+     "pos": 41,
+     "fin": 83,
+     "total": 124
+    },
+    {
+     "team": "Dplus KIA",
+     "country": "",
+     "w": 3,
+     "pos": 40,
+     "fin": 75,
+     "total": 115
+    },
+    {
+     "team": "DRX",
+     "country": "",
+     "w": 2,
+     "pos": 45,
+     "fin": 70,
+     "total": 115
+    },
+    {
+     "team": "D'Xavier",
+     "country": "",
+     "w": 2,
+     "pos": 57,
+     "fin": 55,
+     "total": 112
+    },
+    {
+     "team": "Alter Ego Ares",
+     "country": "",
+     "w": 0,
+     "pos": 33,
+     "fin": 68,
+     "total": 101
+    },
+    {
+     "team": "GOAT Team",
+     "country": "",
+     "w": 0,
+     "pos": 28,
+     "fin": 73,
+     "total": 101
+    },
+    {
+     "team": "Regnum Carya Esports",
+     "country": "",
+     "w": 0,
+     "pos": 22,
+     "fin": 77,
+     "total": 99
+    },
+    {
+     "team": "MadBulls",
+     "country": "",
+     "w": 1,
+     "pos": 31,
+     "fin": 67,
+     "total": 98
+    },
+    {
+     "team": "eArena",
+     "country": "",
+     "w": 0,
+     "pos": 34,
+     "fin": 61,
+     "total": 95
+    },
+    {
+     "team": "R8 Esports",
+     "country": "",
+     "w": 0,
+     "pos": 19,
+     "fin": 76,
+     "total": 95
+    },
+    {
+     "team": "Kara Esports",
+     "country": "",
+     "w": 1,
+     "pos": 25,
+     "fin": 65,
+     "total": 90
+    },
+    {
+     "team": "Vampire Esports",
+     "country": "",
+     "w": 0,
+     "pos": 24,
+     "fin": 56,
+     "total": 80
+    },
+    {
+     "team": "Team Flash",
+     "country": "",
+     "w": 0,
+     "pos": 21,
+     "fin": 55,
+     "total": 76
+    }
+   ]
+  },
+  {
+   "eventId": "bmsd-2025",
+   "event": "BMSD 2025",
+   "stage": "Grand finals",
+   "end": "2025-10-12",
+   "final": true,
+   "kind": "major",
+   "rows": [
+    {
+     "team": "Orangutan",
+     "w": 4,
+     "pos": 55,
+     "fin": 92,
+     "total": 147
+    },
+    {
+     "team": "K9 Esports",
+     "w": 3,
+     "pos": 62,
+     "fin": 80,
+     "total": 142
+    },
+    {
+     "team": "Team SouL",
+     "w": 1,
+     "pos": 40,
+     "fin": 94,
+     "total": 134
+    },
+    {
+     "team": "True Rippers",
+     "w": 2,
+     "pos": 46,
+     "fin": 77,
+     "total": 123
+    },
+    {
+     "team": "Nebula Esports",
+     "w": 2,
+     "pos": 46,
+     "fin": 74,
+     "total": 120
+    },
+    {
+     "team": "Gods Reign",
+     "w": 2,
+     "pos": 45,
+     "fin": 75,
+     "total": 120
+    },
+    {
+     "team": "Mysterious4 Esports",
+     "w": 1,
+     "pos": 23,
+     "fin": 96,
+     "total": 119
+    },
+    {
+     "team": "Madkings",
+     "w": 1,
+     "pos": 35,
+     "fin": 77,
+     "total": 112
+    },
+    {
+     "team": "FS Esports",
+     "w": 0,
+     "pos": 34,
+     "fin": 70,
+     "total": 104
+    },
+    {
+     "team": "Team 8Bit",
+     "w": 1,
+     "pos": 33,
+     "fin": 66,
+     "total": 99
+    },
+    {
+     "team": "Team AX",
+     "w": 1,
+     "pos": 34,
+     "fin": 61,
+     "total": 95
+    },
+    {
+     "team": "Victores Sumus",
+     "w": 0,
+     "pos": 32,
+     "fin": 61,
+     "total": 93
+    },
+    {
+     "team": "GodLike Esports",
+     "w": 0,
+     "pos": 28,
+     "fin": 59,
+     "total": 87
+    },
+    {
+     "team": "Cincinnati Kids",
+     "w": 0,
+     "pos": 27,
+     "fin": 60,
+     "total": 87
+    },
+    {
+     "team": "White Walkers",
+     "w": 0,
+     "pos": 19,
+     "fin": 67,
+     "total": 86
+    },
+    {
+     "team": "Vasista Esports",
+     "w": 0,
+     "pos": 17,
+     "fin": 49,
+     "total": 66
+    }
+   ]
+  },
+  {
+   "eventId": "pmwc-2025",
+   "event": "PMWC 2025",
+   "stage": "Grand finals",
+   "end": "2025-08-23",
+   "final": true,
+   "kind": "world",
+   "source": "Wikipedia",
+   "rows": [
+    {
+     "team": "Yangon Galacticos",
+     "country": "MM",
+     "w": 4,
+     "pos": 62,
+     "fin": 95,
+     "total": 157
+    },
+    {
+     "team": "Weibo Gaming",
+     "country": "CN",
+     "w": 2,
+     "pos": 58,
+     "fin": 84,
+     "total": 142
+    },
+    {
+     "team": "Alpha Gaming",
+     "country": "MN",
+     "w": 1,
+     "pos": 44,
+     "fin": 97,
+     "total": 141
+    },
+    {
+     "team": "DRX",
+     "country": "KR",
+     "w": 1,
+     "pos": 50,
+     "fin": 67,
+     "total": 117
+    },
+    {
+     "team": "Regnum Carya Esports",
+     "country": "TR",
+     "w": 2,
+     "pos": 50,
+     "fin": 62,
+     "total": 112
+    },
+    {
+     "team": "Nongshim RedForce",
+     "country": "KR",
+     "w": 1,
+     "pos": 36,
+     "fin": 74,
+     "total": 110
+    },
+    {
+     "team": "4Thrives Esports",
+     "country": "PK",
+     "w": 1,
+     "pos": 31,
+     "fin": 78,
+     "total": 109
+    },
+    {
+     "team": "Alter Ego Ares",
+     "country": "ID",
+     "w": 2,
+     "pos": 28,
+     "fin": 76,
+     "total": 104
+    },
+    {
+     "team": "Horaa Esports",
+     "country": "NP",
+     "w": 1,
+     "pos": 31,
+     "fin": 69,
+     "total": 100
+    },
+    {
+     "team": "Team Falcons",
+     "country": "FR",
+     "w": 2,
+     "pos": 31,
+     "fin": 64,
+     "total": 95
+    },
+    {
+     "team": "IDA Esports",
+     "country": "TR",
+     "w": 0,
+     "pos": 41,
+     "fin": 51,
+     "total": 92
+    },
+    {
+     "team": "POWR eSports",
+     "country": "SA",
+     "w": 1,
+     "pos": 28,
+     "fin": 61,
+     "total": 89
+    },
+    {
+     "team": "Team Secret",
+     "country": "VN",
+     "w": 0,
+     "pos": 34,
+     "fin": 49,
+     "total": 83
+    },
+    {
+     "team": "Fire Flux Esports",
+     "country": "TR",
+     "w": 0,
+     "pos": 15,
+     "fin": 67,
+     "total": 82
+    },
+    {
+     "team": "eArena",
+     "country": "TH",
+     "w": 0,
+     "pos": 23,
+     "fin": 34,
+     "total": 57
+    },
+    {
+     "team": "TT Global",
+     "country": "CN",
+     "w": 0,
+     "pos": 14,
+     "fin": 40,
+     "total": 54
+    }
+   ]
+  },
+  {
+   "eventId": "bmps-2025",
+   "event": "BMPS 2025",
+   "stage": "Grand finals",
+   "end": "2025-07-06",
+   "final": true,
+   "kind": "major",
+   "rows": [
+    {
+     "team": "Team Aryan x TMG Gaming",
+     "w": 3,
+     "pos": 57,
+     "fin": 79,
+     "total": 136
+    },
+    {
+     "team": "NoNx Esports",
+     "w": 2,
+     "pos": 48,
+     "fin": 84,
+     "total": 132
+    },
+    {
+     "team": "Los Hermanos",
+     "w": 1,
+     "pos": 48,
+     "fin": 78,
+     "total": 126
+    },
+    {
+     "team": "4Merical Esports",
+     "w": 3,
+     "pos": 54,
+     "fin": 71,
+     "total": 125
+    },
+    {
+     "team": "Team 8Bit",
+     "w": 1,
+     "pos": 38,
+     "fin": 78,
+     "total": 116
+    },
+    {
+     "team": "Gods Omen",
+     "w": 1,
+     "pos": 40,
+     "fin": 74,
+     "total": 114
+    },
+    {
+     "team": "4TR Official",
+     "w": 2,
+     "pos": 45,
+     "fin": 64,
+     "total": 109
+    },
+    {
+     "team": "TWOB",
+     "w": 0,
+     "pos": 42,
+     "fin": 67,
+     "total": 109
+    },
+    {
+     "team": "Gods Reign",
+     "w": 0,
+     "pos": 32,
+     "fin": 72,
+     "total": 104
+    },
+    {
+     "team": "K9 Esports",
+     "w": 1,
+     "pos": 34,
+     "fin": 68,
+     "total": 102
+    },
+    {
+     "team": "Team Forever",
+     "w": 1,
+     "pos": 30,
+     "fin": 71,
+     "total": 101
+    },
+    {
+     "team": "Rising Inferno Esports",
+     "w": 1,
+     "pos": 29,
+     "fin": 65,
+     "total": 94
+    },
+    {
+     "team": "Genesis Esports",
+     "w": 1,
+     "pos": 23,
+     "fin": 68,
+     "total": 91
+    },
+    {
+     "team": "Team Eggy",
+     "w": 0,
+     "pos": 24,
+     "fin": 64,
+     "total": 88
+    },
+    {
+     "team": "Team Insane Esports",
+     "w": 0,
+     "pos": 18,
+     "fin": 40,
+     "total": 58
+    },
+    {
+     "team": "2OP Official",
+     "w": 1,
+     "pos": 14,
+     "fin": 26,
+     "total": 40
+    }
+   ]
+  },
+  {
+   "eventId": "bgis-2025",
+   "event": "BGIS 2025",
+   "stage": "Grand finals",
+   "end": "2025-04-27",
+   "final": true,
+   "kind": "major",
+   "rows": [
+    {
+     "team": "Team Versatile",
+     "w": 3,
+     "pos": 68,
+     "fin": 101,
+     "total": 169
+    },
+    {
+     "team": "GodLike Esports",
+     "w": 1,
+     "total": 152
+    },
+    {
+     "team": "Orangutan",
+     "w": 3,
+     "pos": 50,
+     "fin": 93,
+     "total": 143
+    },
+    {
+     "team": "Reckoning Esports",
+     "w": 1,
+     "total": 132
+    },
+    {
+     "team": "True Rippers",
+     "w": 0,
+     "pos": 45,
+     "fin": 73,
+     "total": 118
+    },
+    {
+     "team": "SOA Esports",
+     "w": 1,
+     "pos": 48,
+     "fin": 62,
+     "total": 110
+    },
+    {
+     "team": "Cincinnati Kids",
+     "w": 2,
+     "pos": 46,
+     "fin": 54,
+     "total": 100
+    },
+    {
+     "team": "Medal Esports",
+     "w": 0,
+     "pos": 33,
+     "fin": 65,
+     "total": 98
+    },
+    {
+     "team": "FS Esports",
+     "w": 1,
+     "pos": 37,
+     "fin": 60,
+     "total": 97
+    },
+    {
+     "team": "16Score x BotArmy",
+     "w": 0,
+     "pos": 16,
+     "fin": 76,
+     "total": 92
+    },
+    {
+     "team": "4Ever Esports",
+     "w": 1,
+     "pos": 39,
+     "fin": 48,
+     "total": 87
+    },
+    {
+     "team": "Genesis Esports",
+     "w": 2,
+     "pos": 32,
+     "fin": 54,
+     "total": 86
+    },
+    {
+     "team": "Rivalry x NRI",
+     "w": 1,
+     "pos": 25,
+     "fin": 53,
+     "total": 78
+    },
+    {
+     "team": "NoNx Esports",
+     "w": 1,
+     "pos": 24,
+     "fin": 49,
+     "total": 73
+    },
+    {
+     "team": "Team SouL",
+     "w": 1,
+     "pos": 16,
+     "fin": 56,
+     "total": 72
+    },
+    {
+     "team": "Team H4K",
+     "w": 0,
+     "pos": 10,
+     "fin": 31,
+     "total": 41
+    }
+   ]
+  }
+ ],
+ "players": {
+  "event": "BGIS 2026 grand finals",
+  "matches": 18,
+  "rows": [
+   {
+    "name": "HunterZ",
+    "team": "Genesis Esports",
+    "fin": 40,
+    "share": 33,
+    "best": 6
+   },
+   {
+    "name": "Legit",
+    "team": "Team SouL",
+    "fin": 38,
+    "share": 32,
+    "best": 6
+   },
+   {
+    "name": "Goblin",
+    "team": "Team SouL",
+    "fin": 35,
+    "share": 29,
+    "best": 7
+   },
+   {
+    "name": "Pain",
+    "team": "Revenant XSpark",
+    "fin": 34,
+    "share": 40,
+    "best": 7
+   },
+   {
+    "name": "Fury",
+    "team": "Genesis Esports",
+    "fin": 34,
+    "share": 28,
+    "best": 5
+   },
+   {
+    "name": "Mafia",
+    "team": "Victores Sumus",
+    "fin": 33,
+    "share": 42,
+    "best": 6
+   },
+   {
+    "name": "Jonathan",
+    "team": "GodLike Esports",
+    "fin": 33,
+    "share": 37,
+    "best": 8
+   },
+   {
+    "name": "Akop",
+    "team": "Orangutan",
+    "fin": 30,
+    "share": 33,
+    "best": 7
+   },
+   {
+    "name": "Joker",
+    "team": "Team SouL",
+    "fin": 29,
+    "share": 24,
+    "best": 4
+   },
+   {
+    "name": "Attanki",
+    "team": "Orangutan",
+    "fin": 28,
+    "share": 30,
+    "best": 7
+   },
+   {
+    "name": "TraceGod",
+    "team": "Revenant XSpark",
+    "fin": 27,
+    "share": 32,
+    "best": 7
+   },
+   {
+    "name": "Knight",
+    "team": "K9 Esports",
+    "fin": 26,
+    "share": 34,
+    "best": 4
+   },
+   {
+    "name": "Detrox",
+    "team": "Myth Official",
+    "fin": 25,
+    "share": 40,
+    "best": 6
+   },
+   {
+    "name": "Goten",
+    "team": "Wyld Fangs",
+    "fin": 25,
+    "share": 39,
+    "best": 9
+   },
+   {
+    "name": "Admino",
+    "team": "GodLike Esports",
+    "fin": 25,
+    "share": 28,
+    "best": 4
+   },
+   {
+    "name": "Viper",
+    "team": "Genesis Esports",
+    "fin": 25,
+    "share": 21,
+    "best": 6
+   },
+   {
+    "name": "Beast",
+    "team": "Vasista Esports",
+    "fin": 24,
+    "share": 35,
+    "best": 5
+   },
+   {
+    "name": "Levii",
+    "team": "Reckoning Esports",
+    "fin": 23,
+    "share": 40,
+    "best": 5
+   },
+   {
+    "name": "Termi",
+    "team": "Learn From Past",
+    "fin": 22,
+    "share": 37,
+    "best": 5
+   },
+   {
+    "name": "MrIGL",
+    "team": "Team Tamilas",
+    "fin": 21,
+    "share": 34,
+    "best": 3
+   }
+  ]
+ },
+ "awards": [
+  {
+   "event": "BGIS 2026",
+   "list": [
+    [
+     "Tournament MVP",
+     "HunterZ",
+     "Genesis Esports"
+    ],
+    [
+     "Finals MVP",
+     "Legit",
+     "Team SouL"
+    ],
+    [
+     "Best in-game leader",
+     "Nakul",
+     "Team SouL"
+    ],
+    [
+     "Emerging star",
+     "Detrox",
+     "Myth Official"
+    ],
+    [
+     "Best clutch",
+     "Termi",
+     "Learn From Past"
+    ]
+   ]
+  },
+  {
+   "event": "BMSD 2026",
+   "list": [
+    [
+     "Tournament MVP",
+     "Shubh",
+     "Team 8Bit"
+    ],
+    [
+     "Finals MVP",
+     "Legit",
+     "Team SouL"
+    ],
+    [
+     "Best in-game leader",
+     "Areeb",
+     "Epigrotive Gaming"
+    ],
+    [
+     "Best clutch",
+     "Harsh",
+     "Team Apex Gaming"
+    ],
+    [
+     "Grenadier",
+     "Legit",
+     "Team SouL"
+    ]
+   ]
+  },
+  {
+   "event": "BMPS 2026",
+   "list": [
+    [
+     "Most valuable player",
+     "ScaryJod",
+     "Victores Sumus"
+    ],
+    [
+     "Finals MVP",
+     "Slug",
+     "Divine Gaming"
+    ],
+    [
+     "Best in-game leader",
+     "Aadi",
+     "Nebula Esports"
+    ],
+    [
+     "Eliminator award",
+     "Jonathan",
+     "Team Apex Gaming"
+    ]
+   ]
+  }
+ ],
+ "rosters": {
+  "event": "BGIS 2026",
+  "teams": {
+   "Team SouL": [
+    "Legit",
+    "Goblin",
+    "Joker",
+    "Thunder",
+    "Nakul"
+   ],
+   "Genesis Esports": [
+    "HunterZ",
+    "Viper",
+    "Fury",
+    "Gravity",
+    "Zap"
+   ],
+   "Orangutan": [
+    "WizzGod",
+    "Akop",
+    "Attanki",
+    "Aaru"
+   ],
+   "Victores Sumus": [
+    "ScaryJod",
+    "Venom",
+    "Owais",
+    "Mafia"
+   ],
+   "GodLike Esports": [
+    "Admino",
+    "Jonathan",
+    "Spower",
+    "Manya"
+   ],
+   "K9 Esports": [
+    "NinjaBoi",
+    "Slug",
+    "Knight",
+    "Omega"
+   ],
+   "Revenant XSpark": [
+    "Pain",
+    "NinjaJod",
+    "TraceGod",
+    "Punkk"
+   ],
+   "Wyld Fangs": [
+    "Goten",
+    "SprayGod",
+    "Kaanha",
+    "Sensei",
+    "Sam99"
+   ],
+   "Vasista Esports": [
+    "Saumay",
+    "Beast",
+    "Shayaan",
+    "Hector"
+   ],
+   "Nebula Esports": [
+    "KnowMe",
+    "Kratos",
+    "Phoenix",
+    "Aadi"
+   ],
+   "Learn From Past": [
+    "Rushboy",
+    "Termi",
+    "Honey",
+    "Maxx"
+   ],
+   "Meta Ninza": [
+    "Fierce",
+    "WhiteTiger",
+    "Apollo",
+    "Shadow7"
+   ],
+   "Myth Official": [
+    "Lucifer",
+    "Detrox",
+    "Harshil",
+    "Daddy"
+   ],
+   "Reckoning Esports": [
+    "SahilOP",
+    "Levii",
+    "Roman",
+    "Lovish",
+    "Godx"
+   ],
+   "Team Tamilas": [
+    "AimGod",
+    "FoxOP",
+    "Reaper",
+    "MrIGL"
+   ],
+   "Welt Esports": [
+    "Shyam",
+    "Justy",
+    "Proton",
+    "Gokul"
+   ]
+  }
+ },
+ "squads": {
+  "asOf": "2026-12-27",
+  "window": "2026-12-26",
+  "teams": {
+   "Team SouL": [
+    "Nakul",
+    "Goblin",
+    "Joker",
+    "Legit",
+    "Thunder"
+   ],
+   "GodLike Esports": [
+    "Manya",
+    "Admino",
+    "Saumay",
+    "Spower"
+   ],
+   "Team Apex Gaming": [
+    "Neyo",
+    "Jonathan",
+    "Aquanox",
+    "Justin",
+    "DeltaPG"
+   ],
+   "Orangutan": [
+    "Aaru",
+    "Akop",
+    "Attanki",
+    "WizzGod"
+   ],
+   "Genesis Esports": [
+    "Gravity",
+    "HunterZ",
+    "Fury",
+    "Kratos",
+    "Zap"
+   ],
+   "Team 8Bit": [
+    "Shubh",
+    "Harsh",
+    "Sarang",
+    "Skipz"
+   ],
+   "Team Outrage": [
+    "Omega",
+    "Knight",
+    "NinjaBoi",
+    "Slug"
+   ],
+   "Nebula Esports": [
+    "Owais",
+    "Mafia",
+    "Paritosh",
+    "ScaryJod",
+    "Venom"
+   ],
+   "Revenant XSpark": [
+    "Shadow7",
+    "NinjaJod",
+    "Pain",
+    "Phoenix",
+    "TraceGod"
+   ],
+   "Epigrotive Gaming": [
+    "Fierce",
+    "Levii",
+    "ProBGMI",
+    "Roman"
+   ],
+   "Team Tamilas": [
+    "MrIGL",
+    "Justy",
+    "Proton",
+    "Reaper"
+   ],
+   "Wyld Fangs": [
+    "Sensei",
+    "Goten",
+    "Kaanha",
+    "SprayGod"
+   ],
+   "Myth Official": [
+    "Detrox",
+    "Daddy",
+    "Harshil",
+    "Lucifer"
+   ],
+   "Vasista Esports": [
+    "Aadi",
+    "KnowMe",
+    "Shayaan",
+    "KioLmao",
+    "Pratik",
+    "RageGod"
+   ],
+   "K9 Esports": [
+    "Saumraj",
+    "Beast",
+    "Stranger",
+    "Taurus"
+   ],
+   "Welt Esports": [
+    "Gokul",
+    "Jonny",
+    "Rico",
+    "Shyam"
+   ],
+   "Meta Ninza": [
+    "Apollo",
+    "NadeGod",
+    "Javin",
+    "Adonis",
+    "Sukuna"
+   ],
+   "4TR Official": [
+    "Anonymous",
+    "Eggy",
+    "VipeR",
+    "Arther",
+    "FlexJod"
+   ],
+   "Thunder Hawks": [
+    "Hector",
+    "Rony",
+    "SnowJod",
+    "Termi"
+   ]
+  },
+  "part": {
+   "Team AX": [
+    "Aryan",
+    "Syrax"
+   ]
+  },
+  "igl": [
+   "Nakul",
+   "Manya",
+   "Neyo",
+   "Aaru",
+   "Gravity",
+   "Omega",
+   "Owais",
+   "Shadow7",
+   "MrIGL",
+   "Sensei",
+   "Detrox",
+   "Aadi",
+   "Saumraj",
+   "Apollo",
+   "Anonymous",
+   "Hector",
+   "Aryan"
+  ],
+  "from": {
+   "Neyo": "Gladiators Esports",
+   "Aquanox": "Gladiators Esports",
+   "Justin": "Gladiators Esports",
+   "DeltaPG": "Gladiators Esports",
+   "Owais": "Elite Nova Esports",
+   "Mafia": "Elite Nova Esports",
+   "Paritosh": "Elite Nova Esports",
+   "ScaryJod": "Elite Nova Esports",
+   "Venom": "Elite Nova Esports"
+  },
+  "left": [
+   "Rushboy"
+  ]
+ },
+ "lineups": {
+  "Gladiators Esports": [
+   "BMIC 2026",
+   [
+    "Neyo",
+    "Aquanox",
+    "Justin",
+    "DeltaPG"
+   ]
+  ],
+  "Elite Nova Esports": [
+   "BGMS Season 5",
+   [
+    "Owais",
+    "Mafia",
+    "Paritosh",
+    "ScaryJod",
+    "Venom"
+   ]
+  ],
+  "Divine Gaming": [
+   "BMPS 2026",
+   [
+    "Omega",
+    "Knight",
+    "NinjaBoi",
+    "Slug"
+   ]
+  ],
+  "Gods Reign": [
+   "BMPS 2026",
+   [
+    "Neyo",
+    "Aquanox",
+    "Justin",
+    "DeltaPG"
+   ]
+  ],
+  "Rapid Chaos Esports": [
+   "CEGC 2026",
+   [
+    "Flash",
+    "Fragger",
+    "Psycho",
+    "Toxic",
+    "DhruvOG"
+   ]
+  ],
+  "7Gods Esports": [
+   "BGMS Season 5",
+   [
+    "Ninjuu",
+    "Noir99"
+   ]
+  ],
+  "Version1 x Blue Army": [
+   "BMSD 2026",
+   [
+    "Punkk",
+    "Shayaan",
+    "Termi"
+   ]
+  ],
+  "Mysterious4 Esports": [
+   "BMSD 2025",
+   [
+    "SnowJod",
+    "Bunny",
+    "Heroo",
+    "Naman"
+   ]
+  ],
+  "True Rippers": [
+   "BMSD 2025",
+   [
+    "Jelly",
+    "Harsh",
+    "Hydro",
+    "KioLmao"
+   ]
+  ],
+  "FS Esports": [
+   "BMSD 2025",
+   [
+    "Roman",
+    "Levii",
+    "Lovish",
+    "Godx"
+   ]
+  ],
+  "Cincinnati Kids": [
+   "BMSD 2025",
+   [
+    "Skipz",
+    "Saumay",
+    "Juicy"
+   ]
+  ],
+  "NoNx Esports": [
+   "BMPS 2025",
+   [
+    "Roman",
+    "Levii",
+    "Lovish",
+    "Rushboy",
+    "Godx"
+   ]
+  ],
+  "Team Aryan x TMG Gaming": [
+   "BMPS 2025",
+   [
+    "Aryan",
+    "Syrax",
+    "Henry",
+    "Devotee",
+    "Vishu"
+   ]
+  ],
+  "Team Versatile": [
+   "BGIS 2025",
+   [
+    "Saumraj",
+    "Aquanox",
+    "Spower",
+    "Troye",
+    "Sheek"
+   ]
+  ],
+  "Team XSpark": [
+   "BMPS 2024",
+   [
+    "Shadow7",
+    "Sarang",
+    "SprayGod",
+    "Joker"
+   ]
+  ],
+  "Blind Esports": [
+   "BMPS 2023",
+   [
+    "Nakul",
+    "Manya",
+    "Joker",
+    "Rony"
+   ]
+  ],
+  "Global Esports": [
+   "BGMS Season 1",
+   [
+    "Nakul",
+    "Manya",
+    "Joker",
+    "Rony"
+   ]
+  ],
+  "Skylightz Gaming": [
+   "BGIS 2021",
+   [
+    "Saumraj",
+    "GamlaBoy",
+    "Pukar",
+    "RonaK"
+   ]
+  ],
+  "Nongshim RedForce": [
+   "BMIC 2026",
+   [
+    "XZY",
+    "TIZ1",
+    "DokC",
+    "Hyunbin",
+    "SOEZ"
+   ]
+  ],
+  "DRX": [
+   "BMIC 2026",
+   [
+    "Qx",
+    "BINI",
+    "Hoxy",
+    "TRE"
+   ]
+  ],
+  "Dplus KIA": [
+   "BMIC 2026",
+   [
+    "Favian",
+    "Nolbu",
+    "Porico",
+    "CHPZ",
+    "Cyxae"
+   ]
+  ],
+  "GAME PT": [
+   "BMIC 2026",
+   [
+    "Aaron",
+    "Jaemin",
+    "Jaesuk",
+    "Sentinel"
+   ]
+  ],
+  "FOCUS": [
+   "BMIC 2026",
+   [
+    "Hyde",
+    "Mahito",
+    "Mammoth",
+    "Newjeans",
+    "Rizzz"
+   ]
+  ],
+  "REIGNITE": [
+   "BMIC 2026",
+   [
+    "Nagon",
+    "Miz",
+    "YamaK",
+    "Taiki"
+   ]
+  ],
+  "Valor": [
+   "BMIC 2026",
+   [
+    "p1r",
+    "DokC (Japan)",
+    "Missile",
+    "Taishin",
+    "Chipomaru"
+   ]
+  ],
+  "Versus": [
+   "BMIC 2026",
+   [
+    "Ace",
+    "BBZz",
+    "Breaker",
+    "Reeey1"
+   ]
+  ],
+  "KINOTROPE gaming": [
+   "BMIC 2026",
+   [
+    "Naoto",
+    "SPORTA",
+    "OZISAN",
+    "TAMR4"
+   ]
+  ],
+  "MAKING THE ROAD": [
+   "BMIC 2026",
+   [
+    "Aibo",
+    "ItsuQ",
+    "PINE",
+    "REX",
+    "Garnet"
+   ]
+  ]
+ },
+ "careers": {
+  "asOf": "2026-12-27",
+  "players": {
+   "Nakul": [
+    [
+     "Global Esports",
+     2022,
+     2023
+    ],
+    [
+     "Blind Esports",
+     2023,
+     2023
+    ],
+    [
+     "Team SouL",
+     2024,
+     0
+    ]
+   ],
+   "Goblin": [
+    [
+     "NightMare Squad",
+     2020,
+     2021
+    ],
+    [
+     "Team Insane Esports",
+     2021,
+     2022
+    ],
+    [
+     "Team SouL",
+     2022,
+     2023
+    ],
+    [
+     "Carnival Gaming",
+     2024,
+     2024
+    ],
+    [
+     "Likitha Esports",
+     2025,
+     2025
+    ],
+    [
+     "Team SouL",
+     2025,
+     0
+    ]
+   ],
+   "Joker": [
+    [
+     "Global Esports",
+     2022,
+     2023
+    ],
+    [
+     "Blind Esports",
+     2023,
+     2023
+    ],
+    [
+     "Team SouL",
+     2024,
+     2024
+    ],
+    [
+     "Revenant XSpark",
+     2024,
+     2025
+    ],
+    [
+     "Team SouL",
+     2025,
+     0
+    ]
+   ],
+   "Legit": [
+    [
+     "MegaStars",
+     2023,
+     2024
+    ],
+    [
+     "TWOB",
+     2024,
+     2024
+    ],
+    [
+     "Medal Esports",
+     2024,
+     2025
+    ],
+    [
+     "Team SouL",
+     2025,
+     0
+    ]
+   ],
+   "Thunder": [
+    [
+     "MegaStars",
+     2023,
+     2024
+    ],
+    [
+     "Medal Esports",
+     2025,
+     2025
+    ],
+    [
+     "Team Forever",
+     2025,
+     2025
+    ],
+    [
+     "Team SouL",
+     2025,
+     0
+    ]
+   ],
+   "Manya": [
+    [
+     "Global Esports",
+     2022,
+     2023
+    ],
+    [
+     "Blind Esports",
+     2023,
+     2023
+    ],
+    [
+     "Team SouL",
+     2024,
+     2025
+    ],
+    [
+     "GodLike Esports",
+     2025,
+     0
+    ]
+   ],
+   "Admino": [
+    [
+     "OREsports",
+     2023,
+     2024
+    ],
+    [
+     "GodLike Esports",
+     2024,
+     0
+    ]
+   ],
+   "Saumay": [
+    [
+     "Team SouL",
+     2024,
+     2025
+    ],
+    [
+     "Reckoning Esports",
+     2025,
+     2025
+    ],
+    [
+     "Cincinnati Kids",
+     2025,
+     2025
+    ],
+    [
+     "Vasista Esports",
+     2025,
+     2026
+    ],
+    [
+     "GodLike Esports",
+     2026,
+     0
+    ]
+   ],
+   "Spower": [
+    [
+     "GodLike Esports",
+     2021,
+     2022
+    ],
+    [
+     "Blind Esports",
+     2023,
+     2023
+    ],
+    [
+     "Team SouL",
+     2024,
+     2024
+    ],
+    [
+     "Team Versatile",
+     2024,
+     2025
+    ],
+    [
+     "Team 8Bit",
+     2025,
+     2025
+    ],
+    [
+     "GodLike Esports",
+     2025,
+     0
+    ]
+   ],
+   "Neyo": [
+    [
+     "Team Insane Esports",
+     2021,
+     2022
+    ],
+    [
+     "Team SouL",
+     2023,
+     2023
+    ],
+    [
+     "Carnival Gaming",
+     2024,
+     2024
+    ],
+    [
+     "Likitha Esports",
+     2025,
+     2025
+    ],
+    [
+     "Gods Reign",
+     2025,
+     2026
+    ],
+    [
+     "Gladiators Esports",
+     2026,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     0
+    ]
+   ],
+   "Jonathan": [
+    [
+     "Entity Gaming",
+     2019,
+     2020
+    ],
+    [
+     "TSM Entity",
+     2020,
+     2021
+    ],
+    [
+     "GodLike Esports",
+     2021,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     0
+    ]
+   ],
+   "Aquanox": [
+    [
+     "TSM",
+     2021,
+     2023
+    ],
+    [
+     "Gods Reign",
+     2023,
+     2023
+    ],
+    [
+     "Revenant Esports",
+     2024,
+     2024
+    ],
+    [
+     "Team Versatile",
+     2024,
+     2025
+    ],
+    [
+     "Team 8Bit",
+     2025,
+     2025
+    ],
+    [
+     "Gods Reign",
+     2025,
+     2026
+    ],
+    [
+     "Gladiators Esports",
+     2026,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     0
+    ]
+   ],
+   "Justin": [
+    [
+     "Chemin Esports",
+     2022,
+     2023
+    ],
+    [
+     "Gladiators Esports",
+     2023,
+     2023
+    ],
+    [
+     "Gods Reign",
+     2024,
+     2024
+    ],
+    [
+     "MOGO Esports",
+     2024,
+     2024
+    ],
+    [
+     "Gods Reign",
+     2024,
+     2026
+    ],
+    [
+     "Gladiators Esports",
+     2026,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     0
+    ]
+   ],
+   "DeltaPG": [
+    [
+     "Rivalry Esports",
+     2021,
+     2022
+    ],
+    [
+     "Chemin Esports",
+     2022,
+     2023
+    ],
+    [
+     "Gladiators Esports",
+     2023,
+     2023
+    ],
+    [
+     "Gods Reign",
+     2024,
+     2024
+    ],
+    [
+     "MOGO Esports",
+     2024,
+     2024
+    ],
+    [
+     "Gods Reign",
+     2024,
+     2026
+    ],
+    [
+     "Gladiators Esports",
+     2026,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     0
+    ]
+   ],
+   "Aaru": [
+    [
+     "OREsports",
+     2022,
+     2023
+    ],
+    [
+     "Midwave Esports",
+     2023,
+     2023
+    ],
+    [
+     "FS Esports",
+     2024,
+     2024
+    ],
+    [
+     "Orangutan",
+     2024,
+     0
+    ]
+   ],
+   "Attanki": [
+    [
+     "Velocity Gaming",
+     2021,
+     2022
+    ],
+    [
+     "OREsports",
+     2022,
+     2023
+    ],
+    [
+     "Midwave Esports",
+     2023,
+     2023
+    ],
+    [
+     "FS Esports",
+     2024,
+     2024
+    ],
+    [
+     "Orangutan",
+     2024,
+     0
+    ]
+   ],
+   "Akop": [
+    [
+     "Aztecs Esports",
+     2021,
+     2021
+    ],
+    [
+     "Orangutan",
+     2021,
+     0
+    ]
+   ],
+   "WizzGod": [
+    [
+     "Marcos Gaming",
+     2020,
+     2022
+    ],
+    [
+     "Orangutan",
+     2022,
+     0
+    ]
+   ],
+   "Gravity": [
+    [
+     "Reckoning Esports",
+     2024,
+     2025
+    ],
+    [
+     "Genesis Esports",
+     2025,
+     0
+    ]
+   ],
+   "HunterZ": [
+    [
+     "Reckoning Esports",
+     2024,
+     2024
+    ],
+    [
+     "Team SouL",
+     2025,
+     2025
+    ],
+    [
+     "Genesis Esports",
+     2025,
+     0
+    ]
+   ],
+   "Fury": [
+    [
+     "Gods Reign",
+     2024,
+     2024
+    ],
+    [
+     "Phoenix Esports",
+     2024,
+     2025
+    ],
+    [
+     "Revenant XSpark",
+     2025,
+     2025
+    ],
+    [
+     "Genesis Esports",
+     2025,
+     0
+    ]
+   ],
+   "Kratos": [
+    [
+     "Nebula Esports",
+     2025,
+     2026
+    ],
+    [
+     "Genesis Esports",
+     2026,
+     0
+    ]
+   ],
+   "Zap": [
+    [
+     "WSB Gaming",
+     2023,
+     2023
+    ],
+    [
+     "K9 Esports",
+     2024,
+     2024
+    ],
+    [
+     "GodLike Esports",
+     2024,
+     2025
+    ],
+    [
+     "Genesis Esports",
+     2025,
+     0
+    ]
+   ],
+   "Shubh": [
+    [
+     "Reckoning Esports",
+     2024,
+     2025
+    ],
+    [
+     "Team 8Bit",
+     2026,
+     0
+    ]
+   ],
+   "Harsh": [
+    [
+     "Team Insane Esports",
+     2021,
+     2023
+    ],
+    [
+     "Blind Esports",
+     2024,
+     2024
+    ],
+    [
+     "Gujarat Tigers",
+     2024,
+     2024
+    ],
+    [
+     "Team Insane Esports",
+     2024,
+     2025
+    ],
+    [
+     "True Rippers",
+     2025,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     2026
+    ],
+    [
+     "Team 8Bit",
+     2026,
+     0
+    ]
+   ],
+   "Sarang": [
+    [
+     "7Sea Esports",
+     2021,
+     2022
+    ],
+    [
+     "Team XSpark",
+     2023,
+     2024
+    ],
+    [
+     "Revenant XSpark",
+     2024,
+     2025
+    ],
+    [
+     "Team Versatile",
+     2025,
+     2025
+    ],
+    [
+     "Team 8Bit",
+     2025,
+     0
+    ]
+   ],
+   "Skipz": [
+    [
+     "Team Insane Esports",
+     2022,
+     2023
+    ],
+    [
+     "Blind Esports",
+     2024,
+     2024
+    ],
+    [
+     "Gujarat Tigers",
+     2024,
+     2024
+    ],
+    [
+     "Team SouL",
+     2024,
+     2025
+    ],
+    [
+     "Cincinnati Kids",
+     2025,
+     2025
+    ],
+    [
+     "Team 8Bit",
+     2025,
+     0
+    ]
+   ],
+   "Omega": [
+    [
+     "Chemin Esports",
+     2021,
+     2021
+    ],
+    [
+     "Team SouL",
+     2022,
+     2023
+    ],
+    [
+     "Carnival Gaming",
+     2024,
+     2024
+    ],
+    [
+     "K9 Esports",
+     2024,
+     2026
+    ],
+    [
+     "Divine Gaming",
+     2026,
+     2026
+    ],
+    [
+     "Team Outrage",
+     2026,
+     0
+    ]
+   ],
+   "Knight": [
+    [
+     "Team H4K",
+     2025,
+     2025
+    ],
+    [
+     "K9 Esports",
+     2025,
+     2026
+    ],
+    [
+     "Divine Gaming",
+     2026,
+     2026
+    ],
+    [
+     "Team Outrage",
+     2026,
+     0
+    ]
+   ],
+   "NinjaBoi": [
+    [
+     "Global Esports",
+     2023,
+     2024
+    ],
+    [
+     "K9 Esports",
+     2024,
+     2026
+    ],
+    [
+     "Divine Gaming",
+     2026,
+     2026
+    ],
+    [
+     "Team Outrage",
+     2026,
+     0
+    ]
+   ],
+   "Slug": [
+    [
+     "Global Esports",
+     2023,
+     2024
+    ],
+    [
+     "K9 Esports",
+     2024,
+     2026
+    ],
+    [
+     "Divine Gaming",
+     2026,
+     2026
+    ],
+    [
+     "Team Outrage",
+     2026,
+     0
+    ]
+   ],
+   "Owais": [
+    [
+     "Team SouL",
+     2018,
+     2019
+    ],
+    [
+     "Fnatic",
+     2019,
+     2021
+    ],
+    [
+     "Team Forever",
+     2021,
+     2022
+    ],
+    [
+     "Numen Esports",
+     2024,
+     2024
+    ],
+    [
+     "Team 8Bit",
+     2024,
+     2025
+    ],
+    [
+     "Team Forever",
+     2025,
+     2025
+    ],
+    [
+     "Victores Sumus",
+     2025,
+     2026
+    ],
+    [
+     "Elite Nova Esports",
+     2026,
+     2026
+    ],
+    [
+     "Nebula Esports",
+     2026,
+     0
+    ]
+   ],
+   "Mafia": [
+    [
+     "Numen Esports",
+     2024,
+     2024
+    ],
+    [
+     "Team 8Bit",
+     2024,
+     2025
+    ],
+    [
+     "Team Forever",
+     2025,
+     2025
+    ],
+    [
+     "Victores Sumus",
+     2025,
+     2026
+    ],
+    [
+     "Elite Nova Esports",
+     2026,
+     2026
+    ],
+    [
+     "Nebula Esports",
+     2026,
+     0
+    ]
+   ],
+   "Paritosh": [
+    [
+     "Fnatic",
+     2019,
+     2021
+    ],
+    [
+     "Victores Sumus",
+     2026,
+     2026
+    ],
+    [
+     "Elite Nova Esports",
+     2026,
+     2026
+    ],
+    [
+     "Nebula Esports",
+     2026,
+     0
+    ]
+   ],
+   "ScaryJod": [
+    [
+     "Vasista Esports",
+     2025,
+     2025
+    ],
+    [
+     "Victores Sumus",
+     2025,
+     2026
+    ],
+    [
+     "Elite Nova Esports",
+     2026,
+     2026
+    ],
+    [
+     "Nebula Esports",
+     2026,
+     0
+    ]
+   ],
+   "Venom": [
+    [
+     "Gods Reign",
+     2024,
+     2024
+    ],
+    [
+     "Phoenix Esports",
+     2024,
+     2025
+    ],
+    [
+     "Medal Esports",
+     2025,
+     2025
+    ],
+    [
+     "Victores Sumus",
+     2025,
+     2026
+    ],
+    [
+     "Elite Nova Esports",
+     2026,
+     2026
+    ],
+    [
+     "Nebula Esports",
+     2026,
+     0
+    ]
+   ],
+   "Shadow7": [
+    [
+     "Entity Gaming",
+     2021,
+     2022
+    ],
+    [
+     "Team XSpark",
+     2024,
+     2024
+    ],
+    [
+     "Revenant XSpark",
+     2024,
+     2025
+    ],
+    [
+     "Team Versatile",
+     2025,
+     2025
+    ],
+    [
+     "Meta Ninza",
+     2025,
+     2026
+    ],
+    [
+     "Revenant XSpark",
+     2026,
+     0
+    ]
+   ],
+   "NinjaJod": [
+    [
+     "TSM",
+     2021,
+     2023
+    ],
+    [
+     "Gods Reign",
+     2023,
+     2023
+    ],
+    [
+     "Team XSpark",
+     2024,
+     2024
+    ],
+    [
+     "Gods Reign",
+     2024,
+     2025
+    ],
+    [
+     "Revenant XSpark",
+     2025,
+     2025
+    ],
+    [
+     "Team Versatile",
+     2025,
+     2025
+    ],
+    [
+     "Revenant XSpark",
+     2025,
+     0
+    ]
+   ],
+   "Pain": [
+    [
+     "Revenant XSpark",
+     2025,
+     0
+    ]
+   ],
+   "Phoenix": [
+    [
+     "Nebula Esports",
+     2025,
+     2026
+    ],
+    [
+     "Revenant XSpark",
+     2026,
+     0
+    ]
+   ],
+   "TraceGod": [
+    [
+     "FS Esports",
+     2024,
+     2024
+    ],
+    [
+     "Wyld Fangs",
+     2024,
+     2025
+    ],
+    [
+     "Revenant XSpark",
+     2025,
+     0
+    ]
+   ],
+   "Fierce": [
+    [
+     "Global Esports",
+     2021,
+     2021
+    ],
+    [
+     "Team XO",
+     2021,
+     2023
+    ],
+    [
+     "Revenant Esports",
+     2023,
+     2024
+    ],
+    [
+     "Carpe Diem",
+     2024,
+     2024
+    ],
+    [
+     "Vasista Esports",
+     2024,
+     2025
+    ],
+    [
+     "Wyld Fangs",
+     2025,
+     2025
+    ],
+    [
+     "Revenant XSpark",
+     2025,
+     2025
+    ],
+    [
+     "Meta Ninza",
+     2025,
+     2026
+    ],
+    [
+     "Epigrotive Gaming",
+     2026,
+     0
+    ]
+   ],
+   "Levii": [
+    [
+     "NoNx Esports",
+     2025,
+     2025
+    ],
+    [
+     "FS Esports",
+     2025,
+     2025
+    ],
+    [
+     "Reckoning Esports",
+     2025,
+     2026
+    ],
+    [
+     "Epigrotive Gaming",
+     2026,
+     0
+    ]
+   ],
+   "ProBGMI": [
+    [
+     "OREsports",
+     2023,
+     2024
+    ],
+    [
+     "K9 Esports",
+     2024,
+     2024
+    ],
+    [
+     "Alibaba Raiders",
+     2024,
+     2024
+    ],
+    [
+     "Team Eggy",
+     2025,
+     2025
+    ],
+    [
+     "Autobotz Esports",
+     2025,
+     2026
+    ],
+    [
+     "Reckoning Esports",
+     2026,
+     2026
+    ],
+    [
+     "Epigrotive Gaming",
+     2026,
+     0
+    ]
+   ],
+   "Roman": [
+    [
+     "NoNx Esports",
+     2025,
+     2025
+    ],
+    [
+     "FS Esports",
+     2025,
+     2025
+    ],
+    [
+     "Reckoning Esports",
+     2025,
+     2026
+    ],
+    [
+     "Epigrotive Gaming",
+     2026,
+     0
+    ]
+   ],
+   "MrIGL": [
+    [
+     "The World Of Battle",
+     2023,
+     2023
+    ],
+    [
+     "Team Tamilas",
+     2023,
+     0
+    ]
+   ],
+   "Justy": [
+    [
+     "Welt Esports",
+     2025,
+     2026
+    ],
+    [
+     "Team Tamilas",
+     2026,
+     0
+    ]
+   ],
+   "Proton": [
+    [
+     "Welt Esports",
+     2025,
+     2026
+    ],
+    [
+     "Revenant XSpark",
+     2026,
+     2026
+    ],
+    [
+     "Team Tamilas",
+     2026,
+     0
+    ]
+   ],
+   "Reaper": [
+    [
+     "Raven Esports",
+     2024,
+     2024
+    ],
+    [
+     "Meta Ninza",
+     2025,
+     2025
+    ],
+    [
+     "Team Tamilas",
+     2025,
+     0
+    ]
+   ],
+   "Sensei": [
+    [
+     "Team XO",
+     2021,
+     2023
+    ],
+    [
+     "Revenant Esports",
+     2023,
+     2024
+    ],
+    [
+     "Wyld Fangs",
+     2024,
+     2025
+    ],
+    [
+     "Revenant XSpark",
+     2025,
+     2025
+    ],
+    [
+     "Wyld Fangs",
+     2025,
+     0
+    ]
+   ],
+   "Goten": [
+    [
+     "Inferno Squad",
+     2024,
+     2025
+    ],
+    [
+     "Phoenix Esports",
+     2025,
+     2025
+    ],
+    [
+     "Revenant XSpark",
+     2025,
+     2025
+    ],
+    [
+     "Wyld Fangs",
+     2025,
+     0
+    ]
+   ],
+   "Kaanha": [
+    [
+     "NoNx Esports",
+     2025,
+     2025
+    ],
+    [
+     "Wyld Fangs",
+     2025,
+     0
+    ]
+   ],
+   "SprayGod": [
+    [
+     "Team XSpark",
+     2023,
+     2024
+    ],
+    [
+     "Revenant XSpark",
+     2024,
+     2025
+    ],
+    [
+     "Wyld Fangs",
+     2025,
+     0
+    ]
+   ],
+   "Detrox": [
+    [
+     "Myth Official",
+     2026,
+     0
+    ]
+   ],
+   "Daddy": [
+    [
+     "Myth Official",
+     2026,
+     0
+    ]
+   ],
+   "Harshil": [
+    [
+     "Myth Official",
+     2026,
+     0
+    ]
+   ],
+   "Lucifer": [
+    [
+     "Myth Official",
+     2026,
+     0
+    ]
+   ],
+   "Aadi": [
+    [
+     "Team Insane Esports",
+     2021,
+     2023
+    ],
+    [
+     "Blind Esports",
+     2024,
+     2024
+    ],
+    [
+     "Team Insane Esports",
+     2024,
+     2025
+    ],
+    [
+     "Nebula Esports",
+     2025,
+     2026
+    ],
+    [
+     "Vasista Esports",
+     2026,
+     0
+    ]
+   ],
+   "KnowMe": [
+    [
+     "Team Insane Esports",
+     2024,
+     2025
+    ],
+    [
+     "Nebula Esports",
+     2025,
+     2026
+    ],
+    [
+     "Vasista Esports",
+     2026,
+     0
+    ]
+   ],
+   "Shayaan": [
+    [
+     "Team Forever",
+     2025,
+     2025
+    ],
+    [
+     "Victores Sumus",
+     2025,
+     2025
+    ],
+    [
+     "Vasista Esports",
+     2025,
+     2026
+    ],
+    [
+     "True Rippers",
+     2026,
+     2026
+    ],
+    [
+     "Vasista Esports",
+     2026,
+     0
+    ]
+   ],
+   "KioLmao": [
+    [
+     "Team Jelly",
+     2024,
+     2025
+    ],
+    [
+     "True Rippers",
+     2025,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     2026
+    ],
+    [
+     "Vasista Esports",
+     2026,
+     0
+    ]
+   ],
+   "Pratik": [
+    [
+     "Vasista Esports",
+     2026,
+     0
+    ]
+   ],
+   "RageGod": [
+    [
+     "Vasista Esports",
+     2024,
+     2025
+    ],
+    [
+     "Vasista Esports",
+     2026,
+     0
+    ]
+   ],
+   "Saumraj": [
+    [
+     "Skylightz Gaming",
+     2021,
+     2022
+    ],
+    [
+     "Entity Gaming",
+     2023,
+     2024
+    ],
+    [
+     "Team Versatile",
+     2024,
+     2025
+    ],
+    [
+     "Team 8Bit",
+     2025,
+     2025
+    ],
+    [
+     "Phoenix Esports",
+     2025,
+     2026
+    ],
+    [
+     "K9 Esports",
+     2026,
+     0
+    ]
+   ],
+   "Beast": [
+    [
+     "Team 8Bit",
+     2022,
+     2023
+    ],
+    [
+     "Global Esports",
+     2023,
+     2024
+    ],
+    [
+     "K9 Esports",
+     2024,
+     2025
+    ],
+    [
+     "Vasista Esports",
+     2025,
+     2026
+    ],
+    [
+     "K9 Esports",
+     2026,
+     0
+    ]
+   ],
+   "Taurus": [
+    [
+     "K9 Esports",
+     2026,
+     0
+    ]
+   ],
+   "Stranger": [
+    [
+     "Phoenix Esports",
+     2025,
+     2026
+    ],
+    [
+     "K9 Esports",
+     2026,
+     0
+    ]
+   ],
+   "Viper": [
+    [
+     "Reckoning Esports",
+     2024,
+     2025
+    ],
+    [
+     "Genesis Esports",
+     2025,
+     2026
+    ]
+   ],
+   "Punkk": [
+    [
+     "Team XO",
+     2021,
+     2023
+    ],
+    [
+     "Velocity Gaming",
+     2023,
+     2023
+    ],
+    [
+     "Reckoning Esports",
+     2023,
+     2024
+    ],
+    [
+     "Revenant Esports",
+     2024,
+     2024
+    ],
+    [
+     "GodLike Esports",
+     2024,
+     2025
+    ],
+    [
+     "Revenant XSpark",
+     2025,
+     2026
+    ],
+    [
+     "True Rippers",
+     2026,
+     2026
+    ],
+    [
+     "VR1 Esports",
+     2026,
+     0
+    ]
+   ],
+   "Hector": [
+    [
+     "Entity Gaming",
+     2021,
+     2022
+    ],
+    [
+     "Team SouL",
+     2022,
+     2023
+    ],
+    [
+     "Carnival Gaming",
+     2024,
+     2024
+    ],
+    [
+     "Likitha Esports",
+     2025,
+     2025
+    ],
+    [
+     "Vasista Esports",
+     2025,
+     2026
+    ],
+    [
+     "Thunder Hawks",
+     2026,
+     0
+    ]
+   ],
+   "Termi": [
+    [
+     "Team 8Bit",
+     2024,
+     2025
+    ],
+    [
+     "Medal Esports",
+     2025,
+     2025
+    ],
+    [
+     "Learn From Past",
+     2026,
+     2026
+    ],
+    [
+     "True Rippers",
+     2026,
+     2026
+    ],
+    [
+     "Thunder Hawks",
+     2026,
+     0
+    ]
+   ],
+   "Rony": [
+    [
+     "Global Esports",
+     2022,
+     2023
+    ],
+    [
+     "Blind Esports",
+     2023,
+     2023
+    ],
+    [
+     "Team SouL",
+     2024,
+     2025
+    ],
+    [
+     "Team Versatile",
+     2025,
+     2025
+    ],
+    [
+     "Vasista Esports",
+     2026,
+     2026
+    ],
+    [
+     "Thunder Hawks",
+     2026,
+     0
+    ]
+   ],
+   "SnowJod": [
+    [
+     "Mysterious4 Esports",
+     2025,
+     2025
+    ],
+    [
+     "K9 Esports",
+     2026,
+     2026
+    ],
+    [
+     "Thunder Hawks",
+     2026,
+     0
+    ]
+   ],
+   "Rushboy": [
+    [
+     "NoNx Esports",
+     2025,
+     2025
+    ],
+    [
+     "FS Esports",
+     2025,
+     2025
+    ],
+    [
+     "Learn From Past",
+     2025,
+     2026
+    ],
+    [
+     "Higgboson Esports",
+     2026,
+     2026
+    ]
+   ],
+   "Honey": [
+    [
+     "Phoenix Esports",
+     2024,
+     2024
+    ],
+    [
+     "GENxFM Esports",
+     2025,
+     2025
+    ],
+    [
+     "Learn From Past",
+     2025,
+     2026
+    ],
+    [
+     "Blue Army",
+     2026,
+     0
+    ]
+   ],
+   "Maxx": [
+    [
+     "Celsius Esports",
+     2021,
+     2022
+    ],
+    [
+     "Nigma Galaxy",
+     2022,
+     2022
+    ],
+    [
+     "OREsports",
+     2023,
+     2023
+    ],
+    [
+     "WindGod Esports",
+     2023,
+     2024
+    ],
+    [
+     "Carpe Diem",
+     2024,
+     2024
+    ],
+    [
+     "Reckoning Esports",
+     2025,
+     2025
+    ],
+    [
+     "Learn From Past",
+     2026,
+     2026
+    ],
+    [
+     "Blue Army",
+     2026,
+     0
+    ]
+   ],
+   "Apollo": [
+    [
+     "Celsius Esports",
+     2021,
+     2022
+    ],
+    [
+     "Nigma Galaxy",
+     2022,
+     2022
+    ],
+    [
+     "Revenant Esports",
+     2023,
+     2023
+    ],
+    [
+     "Gujarat Tigers",
+     2024,
+     2024
+    ],
+    [
+     "Vasista Esports",
+     2024,
+     2024
+    ],
+    [
+     "Genesis Esports",
+     2025,
+     2025
+    ],
+    [
+     "Madkings",
+     2025,
+     2025
+    ],
+    [
+     "Meta Ninza",
+     2025,
+     0
+    ]
+   ],
+   "NadeGod": [
+    [
+     "Meta Ninza",
+     2026,
+     0
+    ]
+   ],
+   "Javin": [
+    [
+     "Meta Ninza",
+     2026,
+     0
+    ]
+   ],
+   "Adonis": [
+    [
+     "Meta Ninza",
+     2026,
+     0
+    ]
+   ],
+   "Sukuna": [
+    [
+     "Revenant XSpark",
+     2026,
+     2026
+    ],
+    [
+     "Meta Ninza",
+     2026,
+     0
+    ]
+   ],
+   "SahilOP": [
+    [
+     "Vasista Esports",
+     2025,
+     2025
+    ],
+    [
+     "FS Esports",
+     2025,
+     2025
+    ],
+    [
+     "Reckoning Esports",
+     2025,
+     2026
+    ]
+   ],
+   "Lovish": [
+    [
+     "NoNx Esports",
+     2025,
+     2025
+    ],
+    [
+     "FS Esports",
+     2025,
+     2025
+    ],
+    [
+     "Reckoning Esports",
+     2025,
+     2026
+    ],
+    [
+     "Blitz Esports",
+     2026,
+     0
+    ]
+   ],
+   "Godx": [
+    [
+     "NoNx Esports",
+     2025,
+     2025
+    ],
+    [
+     "FS Esports",
+     2025,
+     2025
+    ],
+    [
+     "Reckoning Esports",
+     2025,
+     2026
+    ],
+    [
+     "Higgboson Esports",
+     2026,
+     2026
+    ],
+    [
+     "Madkings",
+     2026,
+     0
+    ]
+   ],
+   "AimGod": [
+    [
+     "Team Tamilas",
+     2025,
+     2026
+    ]
+   ],
+   "FoxOP": [
+    [
+     "The World Of Battle",
+     2023,
+     2023
+    ],
+    [
+     "Team Tamilas",
+     2024,
+     2026
+    ],
+    [
+     "Rising Esports",
+     2026,
+     2026
+    ],
+    [
+     "Raspator Esports",
+     2026,
+     0
+    ]
+   ],
+   "Shyam": [
+    [
+     "Welt Esports",
+     2025,
+     0
+    ]
+   ],
+   "Gokul": [
+    [
+     "Team Limra",
+     2023,
+     2024
+    ],
+    [
+     "Welt Esports",
+     2025,
+     0
+    ]
+   ],
+   "Jonny": [
+    [
+     "Welt Esports",
+     2026,
+     0
+    ]
+   ],
+   "Rico": [
+    [
+     "Autobotz Esports",
+     2023,
+     2024
+    ],
+    [
+     "Team Tamilas",
+     2024,
+     2025
+    ],
+    [
+     "Welt Esports",
+     2026,
+     0
+    ]
+   ],
+   "Sam99": [
+    [
+     "Wyld Fangs",
+     2026,
+     2026
+    ]
+   ],
+   "Anonymous": [
+    [
+     "NoNx Esports",
+     2025,
+     2026
+    ],
+    [
+     "4TR Official",
+     2026,
+     0
+    ]
+   ],
+   "Eggy": [
+    [
+     "Enigma Gaming",
+     2021,
+     2023
+    ],
+    [
+     "Gujarat Tigers",
+     2023,
+     2023
+    ],
+    [
+     "WindGod Esports",
+     2023,
+     2024
+    ],
+    [
+     "TWOB",
+     2024,
+     2024
+    ],
+    [
+     "Team Bliss",
+     2024,
+     2024
+    ],
+    [
+     "Autobotz Esports",
+     2026,
+     2026
+    ],
+    [
+     "Epigrotive Gaming",
+     2026,
+     2026
+    ],
+    [
+     "4TR Official",
+     2026,
+     0
+    ]
+   ],
+   "Arther": [
+    [
+     "4TR Official",
+     2026,
+     0
+    ]
+   ],
+   "FlexJod": [
+    [
+     "4TR Official",
+     2026,
+     0
+    ]
+   ],
+   "VipeR": [
+    [
+     "4TR Official",
+     2026,
+     0
+    ]
+   ],
+   "Aryan": [
+    [
+     "Team AX",
+     2025,
+     0
+    ]
+   ],
+   "Syrax": [
+    [
+     "Team AX",
+     2025,
+     0
+    ]
+   ],
+   "Jelly": [
+    [
+     "OREsports",
+     2021,
+     2023
+    ],
+    [
+     "GodLike Esports",
+     2023,
+     2024
+    ],
+    [
+     "Team Jelly",
+     2024,
+     2025
+    ],
+    [
+     "True Rippers",
+     2025,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     2026
+    ],
+    [
+     "Team OK",
+     2026,
+     0
+    ]
+   ],
+   "Hydro": [
+    [
+     "True Rippers",
+     2025,
+     2026
+    ],
+    [
+     "Team Apex Gaming",
+     2026,
+     2026
+    ],
+    [
+     "Team OK",
+     2026,
+     0
+    ]
+   ],
+   "Ninjuu": [
+    [
+     "Numen Esports",
+     2024,
+     2024
+    ],
+    [
+     "Cincinnati Kids",
+     2024,
+     2025
+    ],
+    [
+     "Sinewy Esports",
+     2025,
+     2026
+    ],
+    [
+     "7Gods Esports",
+     2026,
+     2026
+    ]
+   ],
+   "WhiteTiger": [
+    [
+     "Meta Ninza",
+     2026,
+     2026
+    ]
+   ]
+  }
+ },
+ "rankings": {
+  "asOf": "2026-12-25",
+  "source": "Liquipedia",
+  "url": "https://liquipedia.net/pubgmobile/BGMI_Esports/KIE_Global_Leaderboard",
+  "rows": [
+   {
+    "team": "Team SouL",
+    "points": 1925
+   },
+   {
+    "team": "GodLike Esports",
+    "points": 1520
+   },
+   {
+    "team": "Team Apex Gaming",
+    "points": 1370
+   },
+   {
+    "team": "Team Outrage",
+    "points": 1340
+   },
+   {
+    "team": "Elite Nova Esports",
+    "points": 1155
+   },
+   {
+    "team": "Team 8Bit",
+    "points": 1105
+   },
+   {
+    "team": "Orangutan",
+    "points": 1090
+   },
+   {
+    "team": "Genesis Esports",
+    "points": 1015
+   },
+   {
+    "team": "Team OK",
+    "points": 1005
+   },
+   {
+    "team": "Revenant XSpark",
+    "points": 965
+   },
+   {
+    "team": "K9 Esports",
+    "points": 925
+   },
+   {
+    "team": "Vasista Esports",
+    "points": 900
+   },
+   {
+    "team": "Reckoning Esports",
+    "points": 870
+   },
+   {
+    "team": "Nebula Esports",
+    "points": 850
+   },
+   {
+    "team": "Team Tamilas",
+    "points": 830
+   },
+   {
+    "team": "Epigrotive Gaming",
+    "points": 775
+   },
+   {
+    "team": "Meta Ninza",
+    "points": 720
+   },
+   {
+    "team": "Welt Esports",
+    "points": 700
+   },
+   {
+    "team": "Wyld Fangs",
+    "points": 690
+   },
+   {
+    "team": "Myth Official",
+    "points": 675
+   }
+  ],
+  "players": [
+   {
+    "name": "Legit",
+    "points": 170.8
+   },
+   {
+    "name": "Slug",
+    "points": 135.2
+   },
+   {
+    "name": "Jonathan",
+    "points": 132.1
+   },
+   {
+    "name": "Spower",
+    "points": 130
+   },
+   {
+    "name": "HunterZ",
+    "points": 128.8
+   },
+   {
+    "name": "Knight",
+    "points": 128.6
+   },
+   {
+    "name": "NinjaBoi",
+    "points": 126.2
+   },
+   {
+    "name": "Joker",
+    "points": 122.6
+   },
+   {
+    "name": "Goblin",
+    "points": 117.9
+   },
+   {
+    "name": "Viper",
+    "points": 117.7
+   },
+   {
+    "name": "Pain",
+    "points": 112
+   },
+   {
+    "name": "Shubh",
+    "points": 109
+   },
+   {
+    "name": "Admino",
+    "points": 106.3
+   },
+   {
+    "name": "TraceGod",
+    "points": 105.9
+   },
+   {
+    "name": "Detrox",
+    "points": 105.5
+   },
+   {
+    "name": "Justin",
+    "points": 104.8
+   },
+   {
+    "name": "Sarang",
+    "points": 96
+   },
+   {
+    "name": "Mafia",
+    "points": 95.1
+   },
+   {
+    "name": "Phoenix",
+    "points": 94.2
+   },
+   {
+    "name": "Saumay",
+    "points": 93.8
+   }
+  ]
+ },
+ "honours": [
+  {
+   "year": 2022,
+   "event": "BGIS 2021",
+   "place": "Online",
+   "champion": "Skylightz Gaming",
+   "runnerUp": "TSM"
+  },
+  {
+   "year": 2022,
+   "event": "BMPS 2022",
+   "place": "Online",
+   "champion": "Team SouL",
+   "runnerUp": "OR Esports"
+  },
+  {
+   "year": 2022,
+   "event": "BGMS Season 1",
+   "place": "Delhi",
+   "champion": "Global Esports",
+   "runnerUp": "GodLike Esports"
+  },
+  {
+   "year": 2023,
+   "event": "BGMS Season 2",
+   "place": "India",
+   "champion": "Gladiators Esports",
+   "runnerUp": "Orangutan"
+  },
+  {
+   "year": 2023,
+   "event": "BGIS 2023",
+   "place": "Mumbai",
+   "champion": "Gladiators Esports",
+   "runnerUp": "Big Brother Esports"
+  },
+  {
+   "year": 2023,
+   "event": "BMPS 2023",
+   "place": "Ahmedabad",
+   "champion": "Blind Esports",
+   "runnerUp": "Gladiators Esports"
+  },
+  {
+   "year": 2024,
+   "event": "BGIS 2024",
+   "place": "Hyderabad",
+   "champion": "Team XSpark",
+   "runnerUp": "Global Esports"
+  },
+  {
+   "year": 2024,
+   "event": "BGMS Season 3",
+   "place": "New Delhi",
+   "champion": "Team SouL",
+   "runnerUp": "Entity Gaming"
+  },
+  {
+   "year": 2024,
+   "event": "BMPS 2024",
+   "place": "Kochi",
+   "champion": "Team XSpark",
+   "runnerUp": "Numen Gaming"
+  },
+  {
+   "year": 2025,
+   "event": "BGIS 2025",
+   "place": "Kolkata",
+   "champion": "Team Versatile",
+   "runnerUp": "GodLike Esports",
+   "points": 169
+  },
+  {
+   "year": 2025,
+   "event": "BMPS 2025",
+   "place": "New Delhi",
+   "champion": "Team Aryan x TMG Gaming",
+   "runnerUp": "NoNx Esports",
+   "points": 136
+  },
+  {
+   "year": 2025,
+   "event": "BGMS Season 4",
+   "place": "New Delhi",
+   "champion": "K9 Esports",
+   "runnerUp": "Sinewy Esports"
+  },
+  {
+   "year": 2025,
+   "event": "BMSD 2025",
+   "place": "Hyderabad",
+   "champion": "Orangutan",
+   "runnerUp": "K9 Esports",
+   "points": 147
+  },
+  {
+   "year": 2025,
+   "event": "BMIC 2025",
+   "place": "New Delhi",
+   "champion": "DRX",
+   "runnerUp": "True Rippers"
+  },
+  {
+   "year": 2026,
+   "event": "BGIS 2026",
+   "place": "Chennai",
+   "champion": "Team SouL",
+   "runnerUp": "Genesis Esports",
+   "points": 173
+  },
+  {
+   "year": 2026,
+   "event": "BMPS 2026",
+   "place": "Jaipur",
+   "champion": "GodLike Esports",
+   "runnerUp": "Divine Gaming"
+  },
+  {
+   "year": 2026,
+   "event": "BGMS Season 5",
+   "place": "Delhi NCR",
+   "champion": "Nebula Esports",
+   "runnerUp": "Gladiators Esports",
+   "points": 210
+  },
+  {
+   "year": 2026,
+   "event": "BMSD 2026",
+   "place": "Hyderabad",
+   "champion": "Team SouL",
+   "runnerUp": "Gladiators Esports",
+   "points": 155
+  },
+  {
+   "year": 2026,
+   "event": "BMIC 2026",
+   "place": "Mumbai",
+   "champion": "Nongshim RedForce",
+   "runnerUp": "DRX",
+   "points": 233
+  }
+ ],
+ "teams": [
+  {
+   "name": "Team SouL",
+   "tag": "SOUL",
+   "color": "#22b8f0",
+   "channel": "UCrK1EhsLO4LtXoTaYGgiWVA"
+  },
+  {
+   "name": "GodLike Esports",
+   "tag": "GODL",
+   "color": "#e8313a",
+   "channel": "UCF1KpKu_VDjDgIThFQJqYkw"
+  },
+  {
+   "name": "Orangutan",
+   "tag": "OG",
+   "color": "#ff7a1a",
+   "channel": "UCUm7FZcnD_4n0S4btbHL1HQ"
+  },
+  {
+   "name": "Gladiators Esports",
+   "tag": "GDR",
+   "color": "#d9a219",
+   "channel": "UCYLQQPoPFKiVW4Fv3oPbwKw"
+  },
+  {
+   "name": "Genesis Esports",
+   "tag": "GEN",
+   "color": "#8d5bff",
+   "channel": "UCDIGu_r65KodnsFoVsUsBkg"
+  },
+  {
+   "name": "Team 8Bit",
+   "tag": "8BIT",
+   "color": "#ee3a2c",
+   "logo": "https://lobby16gg.github.io/logos/8bit.webp"
+  },
+  {
+   "name": "K9 Esports",
+   "tag": "K9",
+   "color": "#2f6bff",
+   "channel": "UCDj6lFKddufVfsofhr4iw5Q"
+  },
+  {
+   "name": "Revenant XSpark",
+   "tag": "RNTX",
+   "color": "#7a3cff",
+   "channel": "UCYSxx46LCFrMgioT0gTB2xA"
+  },
+  {
+   "name": "Nebula Esports",
+   "tag": "NBE",
+   "color": "#b03cf0",
+   "channel": "UCRmZA07odXzTx5rkFQUNE0g"
+  },
+  {
+   "name": "Epigrotive Gaming",
+   "tag": "EPG",
+   "color": "#12a870",
+   "channel": "UCV-mMGYWfmos9UISky0MrIQ"
+  },
+  {
+   "name": "Team Outrage",
+   "tag": "OR",
+   "color": "#ff5533",
+   "channel": "UClrfkSBAxz1ZG2zWXzo9SJg"
+  },
+  {
+   "name": "Victores Sumus",
+   "tag": "VS",
+   "color": "#c22f55",
+   "channel": "UC1wLBZulQttgS72chkhaSzQ"
+  },
+  {
+   "name": "Vasista Esports",
+   "tag": "VE",
+   "color": "#f08c00",
+   "channel": "UCXwhA9RjFQIzMhhfzrDMCKQ"
+  },
+  {
+   "name": "Reckoning Esports",
+   "tag": "RGE",
+   "color": "#e0433a",
+   "channel": "UCqz8qToO12n46rNW8Gn9ImQ"
+  },
+  {
+   "name": "Team Tamilas",
+   "tag": "TT",
+   "color": "#e6a700",
+   "channel": "UCyMQRTIMH-zRXjbO7s-whiA"
+  },
+  {
+   "name": "Wyld Fangs",
+   "tag": "WF",
+   "color": "#1c9e8f",
+   "channel": "UCWYZ3NzWDmaRTBP0sG6i2ZQ"
+  },
+  {
+   "name": "Learn From Past",
+   "tag": "LFP",
+   "color": "#4d7fd6"
+  },
+  {
+   "name": "Meta Ninza",
+   "tag": "MN",
+   "color": "#5a5f73",
+   "channel": "UCe1f4fFs__ZrlnA75aFYz4w"
+  },
+  {
+   "name": "Myth Official",
+   "tag": "MYTH",
+   "color": "#9a5bd0",
+   "channel": "UCkrkEP_-U7nV8nlvK81jAjw"
+  },
+  {
+   "name": "Welt Esports",
+   "tag": "WELT",
+   "color": "#d6452b",
+   "channel": "UCUc8EaPpgzim8ZE-8ivnIng"
+  },
+  {
+   "name": "Elite Nova Esports",
+   "tag": "ENE",
+   "color": "#3a7bff",
+   "channel": "UC0_Fm4i52Ns4GGFW77NT9kg"
+  },
+  {
+   "name": "Team Apex Gaming",
+   "tag": "TAG",
+   "color": "#1fa8d8",
+   "channel": "UCU7by-M4V9uC5Cd2JHpSNQA"
+  },
+  {
+   "name": "Gods Reign",
+   "tag": "GR",
+   "color": "#b8860b"
+  },
+  {
+   "name": "Divine Gaming",
+   "tag": "DG",
+   "color": "#6a7cff"
+  },
+  {
+   "name": "Version1 x Blue Army",
+   "tag": "V1",
+   "color": "#2b59c3",
+   "channel": "UC-WeYE1yQav5Iu_sQ0Zxy0w"
+  },
+  {
+   "name": "Rapid Chaos Esports",
+   "tag": "RC",
+   "color": "#ef6c2f"
+  },
+  {
+   "name": "7Gods Esports",
+   "tag": "7G",
+   "color": "#a8791c"
+  },
+  {
+   "name": "Nongshim RedForce",
+   "tag": "NS",
+   "color": "#e3132c",
+   "channel": "UC4PoHC-R9EeJYTuUv3ndmJw"
+  },
+  {
+   "name": "DRX",
+   "tag": "DRX",
+   "color": "#3b64ff",
+   "channel": "UC5WN-znPsJK0BbA8aHxZHWQ"
+  },
+  {
+   "name": "Dplus KIA",
+   "tag": "DK",
+   "color": "#18a999",
+   "channel": "UCepHesz_5Lwr7qRaqjB-p1A"
+  },
+  {
+   "name": "Team XSpark",
+   "tag": "TX",
+   "color": "#ff5a1f",
+   "channel": "UCynqvsi_onujDCGFligDFXw"
+  },
+  {
+   "name": "Global Esports",
+   "tag": "GE",
+   "color": "#2878ff",
+   "channel": "UC2yPKilnXxzpjyTIES8i28A"
+  },
+  {
+   "name": "Skylightz Gaming",
+   "tag": "SG",
+   "color": "#27a5e8",
+   "channel": "UCVSwEIjr958RlcfIKrfok4w"
+  },
+  {
+   "name": "Blind Esports",
+   "tag": "BLND",
+   "color": "#444b5a",
+   "channel": "UC-axls2erZt5gjFgGnZloGQ"
+  },
+  {
+   "name": "Team Versatile",
+   "tag": "TV",
+   "color": "#19a463"
+  },
+  {
+   "name": "4TR Official",
+   "tag": "4TR",
+   "color": "#2a2fe0",
+   "channel": "UCEwXCqGi2bbuLDIlCKYxNNg"
+  },
+  {
+   "name": "Alpha7 Esports",
+   "tag": "A7",
+   "color": "#ff9a2e",
+   "channel": "UChcITEWQ2is3FMu3LCNEasQ"
+  },
+  {
+   "name": "S2G Esports",
+   "tag": "S2G",
+   "color": "#6a35b8",
+   "channel": "UCDJfaH0ELXZ9XjYijPmzGEQ"
+  },
+  {
+   "name": "NoNx Esports",
+   "tag": "NONX",
+   "color": "#d8323c",
+   "channel": "UCpVJcESm5GXDsLwGeFzR5vw"
+  },
+  {
+   "name": "Medal Esports",
+   "tag": "MDL",
+   "color": "#7b3ff2",
+   "channel": "UCOnOac96vvo7umx3ai1ePKA"
+  },
+  {
+   "name": "True Rippers",
+   "tag": "TR",
+   "color": "#c4161c",
+   "channel": "UCHBZiESlHA8Ek6PbRB3V-nQ"
+  },
+  {
+   "name": "Madkings",
+   "tag": "MK",
+   "color": "#2f8f4a",
+   "channel": "UCAtLDMGoQd3Rn3FZFmYAnHQ"
+  },
+  {
+   "name": "Los Hermanos",
+   "tag": "LHS",
+   "color": "#e08a2a",
+   "channel": "UCpFubbGGljSKuXtWl6QPRsg"
+  },
+  {
+   "name": "Santa Esports Titans",
+   "tag": "SET",
+   "color": "#f08a24",
+   "channel": "UCGgyFI6kxpN305FIGYewEwQ"
+  },
+  {
+   "name": "Fnatic",
+   "tag": "FNC",
+   "color": "#ff5900",
+   "channel": "UCxo56gzJQ_fhb6svPqTSewg"
+  },
+  {
+   "name": "Fire Flux Esports",
+   "tag": "FF",
+   "color": "#3f8fb0",
+   "channel": "UCY7N2aEnJPqG7sMY2apBWIA"
+  },
+  {
+   "name": "Team Insane Esports",
+   "tag": "TI",
+   "color": "#d9a02a",
+   "channel": "UCJxRJMlXCWRIOk4L0CYpKuQ"
+  },
+  {
+   "name": "OREsports",
+   "tag": "OR",
+   "color": "#f4712a",
+   "channel": "UCypl-IHNIac3duvwV0J016Q"
+  },
+  {
+   "name": "Revenant Esports",
+   "tag": "RNT",
+   "color": "#7a3cff",
+   "channel": "UCYSxx46LCFrMgioT0gTB2xA"
+  },
+  {
+   "name": "Team XO",
+   "tag": "XO",
+   "color": "#e2572b",
+   "channel": "UCtRhZ4GoqVUShf1Xke3uorg"
+  },
+  {
+   "name": "Team H4K",
+   "tag": "H4K",
+   "color": "#1fae5a",
+   "channel": "UCzTzBd-TkX4K-GQoR76eetQ"
+  },
+  {
+   "name": "Higgboson Esports",
+   "tag": "HB",
+   "color": "#5a6470",
+   "channel": "UChm43R8GUGgP5aEzVJt_lHQ"
+  },
+  {
+   "name": "Big Brother Esports",
+   "tag": "BBE",
+   "color": "#2f5fe0",
+   "channel": "UC358QfdHSdYOENMO8KTclag"
+  },
+  {
+   "name": "eArena",
+   "tag": "EA",
+   "color": "#c2407f",
+   "channel": "UCoSs6V62kUFmje8REzeJ_dw"
+  },
+  {
+   "name": "IDA Esports",
+   "tag": "IDA",
+   "color": "#2647d8",
+   "channel": "UCBd-Ax-7Pf_462jFqjuiNyA"
+  },
+  {
+   "name": "FURIA",
+   "tag": "FUR",
+   "color": "#3b4757",
+   "channel": "UCE4elIT7DqDv545IA71feHg"
+  },
+  {
+   "name": "Nigma Galaxy",
+   "tag": "NGX",
+   "color": "#7a5bc4",
+   "channel": "UC3Yq1kkPEDGaW6LOu2F9gsA"
+  },
+  {
+   "name": "ULF Esports",
+   "tag": "ULF",
+   "color": "#c9822c",
+   "channel": "UCpAkWmp4RAEDDD2QtRCZTng"
+  },
+  {
+   "name": "Regnum Carya Esports",
+   "tag": "RC",
+   "color": "#c22a3c",
+   "channel": "UCEZXfL1PbfEQV64MR-_2ZhQ"
+  },
+  {
+   "name": "Team Secret",
+   "tag": "TS",
+   "color": "#5f7d96",
+   "channel": "UCWP8yKYcurqcfGra5N2aazA"
+  },
+  {
+   "name": "AlUla Club Esports",
+   "tag": "ALU",
+   "color": "#2f7fa6",
+   "channel": "UCSpVNMWohQciZe7aa2nIVgw"
+  },
+  {
+   "name": "Gujarat Tigers",
+   "tag": "GT",
+   "color": "#d8342f",
+   "channel": "UCrawQr49P9-2l9VYWZ2SHWw"
+  },
+  {
+   "name": "WindGod Esports",
+   "tag": "WG",
+   "color": "#f0762b",
+   "channel": "UCmcZ4Zrh6BVxp0eShEw-JvQ"
+  },
+  {
+   "name": "Alter Ego Ares",
+   "tag": "AE",
+   "color": "#c93034",
+   "channel": "UCu3Oq_wEChEPaV7abgY688g"
+  },
+  {
+   "name": "Kara Esports",
+   "tag": "KE",
+   "color": "#d8a53a",
+   "channel": "UCFy-JHWfI6g3S8qFPQrhiJA"
+  },
+  {
+   "name": "TSM",
+   "tag": "TSM",
+   "color": "#6b7480",
+   "channel": "UC4Ndz98NI_-9VQM3E7fctnQ"
+  },
+  {
+   "name": "MOGO Esports",
+   "tag": "MOGO",
+   "color": "#e0564f",
+   "channel": "UCvxdDrZQqcynjwkIDSwqUJQ"
+  },
+  {
+   "name": "Celsius Esports",
+   "tag": "CS",
+   "color": "#d9992b",
+   "channel": "UCp8ovicmukaXwBZ4--_sGjA"
+  },
+  {
+   "name": "Chemin Esports",
+   "tag": "CHE",
+   "color": "#dc9a1f",
+   "channel": "UCgWaw9o4caIducSlSLC8ZSA"
+  },
+  {
+   "name": "TWOB",
+   "tag": "TWOB",
+   "color": "#3f9fd0",
+   "channel": "UCspFlaszQlYI51QeG0UvUsw"
+  },
+  {
+   "name": "Blue Army",
+   "tag": "BA",
+   "color": "#2f5fd0",
+   "channel": "UC-WeYE1yQav5Iu_sQ0Zxy0w"
+  },
+  {
+   "name": "Numen Gaming",
+   "tag": "NG",
+   "color": "#7a4fb5",
+   "channel": "UCpervyFuBgiGZiFjPjKnoRQ"
+  },
+  {
+   "name": "Likitha Esports",
+   "tag": "LE",
+   "color": "#2f86d8",
+   "channel": "UCB4dlxyCnAwCDLr1TgqhcAw"
+  },
+  {
+   "name": "Carnival Gaming",
+   "tag": "CG",
+   "color": "#c9414f",
+   "channel": "UCRmmzJ6_nKGARlHvurB6k5Q"
+  },
+  {
+   "name": "Yangon Galacticos",
+   "tag": "YG",
+   "color": "#d8762f",
+   "channel": "UCOxCAlAJnv-cs8JWZt-NNCA"
+  },
+  {
+   "name": "POWR eSports",
+   "tag": "POWR",
+   "color": "#d02f36",
+   "channel": "UCm6dEXyAMIy0njEOW-suLww"
+  },
+  {
+   "name": "Team Falcons",
+   "tag": "FLC",
+   "color": "#12a86b",
+   "channel": "UC8tgxAxKG7vYG6F7FoZVi4A"
+  },
+  {
+   "name": "Marcos Gaming",
+   "tag": "MG",
+   "color": "#5a6470",
+   "channel": "UCdZz-qKWwWRcCRH1xSq4WiA"
+  },
+  {
+   "name": "Team Flash",
+   "tag": "FL",
+   "color": "#ea5a2a",
+   "channel": "UCtOVHIxUpB81BeODZO6mEEQ"
+  },
+  {
+   "name": "Entity Gaming",
+   "tag": "ENT",
+   "color": "#2fa39c",
+   "channel": "UCfhSBgfoGqixXKnzgZftH5Q"
+  },
+  {
+   "name": "Rivalry Esports",
+   "tag": "RVL",
+   "color": "#2b3bea",
+   "channel": "UCCPEzEvTRd4e7NdeXG-NslA"
+  },
+  {
+   "name": "Horaa Esports",
+   "tag": "HE",
+   "color": "#6b35b5",
+   "channel": "UCBWjZoAw-vTwfAX_nwiC_MA"
+  },
+  {
+   "name": "Team Vitality",
+   "tag": "VIT",
+   "color": "#c9b400",
+   "channel": "UCgjhed4ZWlmC25hS4Sgs7gw"
+  },
+  {
+   "name": "Vampire Esports",
+   "tag": "VPE",
+   "color": "#e06a35",
+   "channel": "UCiPEmPTlHWrFpusx2Q3l4hw"
+  },
+  {
+   "name": "Velocity Gaming",
+   "tag": "VLT",
+   "color": "#c9a02c",
+   "channel": "UCesutXZ0hEwlsdbP3xvZE6w"
+  },
+  {
+   "name": "All Gamers",
+   "tag": "AG",
+   "color": "#e0762f",
+   "channel": "UCjm877dM_3AQE-iSfiX8GXg"
+  },
+  {
+   "name": "The World Of Battle",
+   "tag": "TWOB",
+   "color": "#3f9fd0",
+   "channel": "UCspFlaszQlYI51QeG0UvUsw"
+  },
+  {
+   "name": "TSM Entity",
+   "tag": "TSM",
+   "color": "#6b7480",
+   "channel": "UC4Ndz98NI_-9VQM3E7fctnQ"
+  },
+  {
+   "name": "OR Esports",
+   "tag": "OR",
+   "color": "#f4712a",
+   "channel": "UCypl-IHNIac3duvwV0J016Q"
+  },
+  {
+   "name": "Rivalry x NRI",
+   "tag": "RVL",
+   "color": "#2b3bea",
+   "channel": "UCCPEzEvTRd4e7NdeXG-NslA"
+  }
+ ],
+ "videos": [],
+ "news": [
+  {
+   "title": "Skyesports Championship Vanguard BGMI Day 1 Live Points Table: Higgboson Lead After Match 2",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/skyesports-championship-vanguard-bgmi-points-table/",
+   "at": "2027-01-02T07:53:13.000Z",
+   "source": "TalkEsport",
+   "about": "Higgboson Esports lead the Skyesports Championship Vanguard points table on 35 points after Match 2. Team Apex Gaming are second on 33 and GG Esports won on Erangel."
+  },
+  {
+   "title": "BGMI 4.8 Update Not Showing: How to Fix It on Android and iPhone",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/bgmi-4-8-update-not-showing/",
+   "at": "2027-01-01T09:31:04.000Z",
+   "source": "TalkEsport",
+   "about": "BGMI 4.8 is not out in India yet, so no phone can show it. These are the Play Store and App Store fixes to try on release day if the Update button is missing."
+  },
+  {
+   "title": "BGMI 4.8 Update Download: Official Links, Storage and Steps for Android and iPhone",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/bgmi-4-8-update-download/",
+   "at": "2027-01-01T09:06:44.000Z",
+   "source": "TalkEsport",
+   "about": "KRAFTON India has not released BGMI 4.8 yet. Here is where the official download will appear, how much storage to keep free, and the steps for Android and iPhone."
+  },
+  {
+   "title": "BGIS 2027 announced: ₹2 crore prize pool, new Grind and Grand Finals in Surat",
+   "url": "https://zonestandings.com/news/bgis-2027-announced-dates-format-prize-pool",
+   "at": "2027-01-01T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "KRAFTON India has announced BGIS 2027, the sixth Battlegrounds Mobile India Series. Registration is open until 10 January, the prize pool starts at ₹2 crore, and 16 teams will play the Grand Finals in Surat from 2 to 4 April."
+  },
+  {
+   "title": "Jaipur Showed What Indian Esports Can Be, Japan Showed What It Isn’t Yet",
+   "url": "https://www.talkesport.com/editorials/state-of-indian-esports-2026/",
+   "at": "2026-12-31T05:38:43.000Z",
+   "source": "TalkEsport",
+   "about": "Indian esports filled its arenas in 2026. Karan Pathak, Rohit Jagasia and Dr Rushindra Sinha tell Pranav Nalawade what it will take to build players who can win abroad in 2027."
+  },
+  {
+   "title": "BGIS 2027 In-Game Qualifiers: Dates, Rules, Maps, and More",
+   "url": "https://www.talkesport.com/news/esports/bgis-2027-in-game-qualifiers-dates-rules-maps-and-more/",
+   "at": "2026-12-30T11:05:18.000Z",
+   "source": "TalkEsport",
+   "about": "BGIS 2027 In-Game Qualifiers will be played from 15 to 21 January. All BGMI players aged 16 or above, with an in-game account level of at least 30 and a current rank of Platinum I or higher, are eligible to participate and compete in India’s biggest…"
+  },
+  {
+   "title": "PUBG Mobile 4.8 Update Release Date Announced: Check Here",
+   "url": "https://www.talkesport.com/news/pubgm/pubg-mobile-4-8-update-release-date-announced-check-here/",
+   "at": "2026-12-30T08:17:11.000Z",
+   "source": "TalkEsport",
+   "about": "KRAFTON and Level Infinite have officially announced the PUBG Mobile 4.8 update release date for both Android and iOS. The 4.8 beta version has already been live since early December, and gamers will officially be able to play the update in January 2027.…"
+  },
+  {
+   "title": "The Gauntlet recap: Vasista Esports finish on top, Team SouL rise to 2nd",
+   "url": "https://zonestandings.com/news/skyesports-championship-2026-gauntlet-final-recap",
+   "at": "2026-12-30T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "Vasista Esports top the Skyesports Championship 2026 Gauntlet with 206 points after 24 matches. Team SouL score 95 on Day 3 to rise from 10th to 2nd, and the top 12 go through to The Conquest."
+  },
+  {
+   "title": "MOGO Raised About $10M (₹92 Crore) on Indian College Esports, Signed Destro, Then Shut Its India Company",
+   "url": "https://www.talkesport.com/business/mogo-esports-india-company-dissolved-destro-college-esports/",
+   "at": "2026-12-29T18:03:09.000Z",
+   "source": "TalkEsport",
+   "about": "The American company behind MOGO Esports has dissolved its Indian business and had about $7,000 in cash at the end of September."
+  },
+  {
+   "title": "Amid recent controversies, KRAFTON’s BGIS 2027 Rules List Ringing As Serious, Whole Squad Can Be Banned",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/bgis-2027-ringing-rule-squad-ban-prize-money/",
+   "at": "2026-12-29T08:31:05.000Z",
+   "source": "TalkEsport",
+   "about": "KRAFTON can throw out a whole BGIS 2027 squad and take its prize money if one player is caught using a borrowed ID."
+  },
+  {
+   "title": "KRAFTON Wants to Run Its Own Games in China, Away from Tencent",
+   "url": "https://www.talkesport.com/business/krafton-china-direct-game-operation-tencent-pubg-mobile/",
+   "at": "2026-12-29T07:13:09.000Z",
+   "source": "TalkEsport",
+   "about": "The PUBG maker says a license alone isn't enough, and it wants Seoul to take the problem to Beijing."
+  },
+  {
+   "title": "How to Change Name in BGMI Using a Rename Card",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/how-to-change-name-in-bgmi-using-a-rename-card/",
+   "at": "2026-12-29T06:01:11.000Z",
+   "source": "TalkEsport",
+   "about": "Players need a Rename Card to change their name in BGMI. Progress Missions, events and the in-game Shop offer the Rename Card. BGMI reserves the old nickname for 48 hours after a change."
+  },
+  {
+   "title": "BGIS 2027 Full Schedule: Every Stage From 1,024 Teams to the Surat Final",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/bgis-2027-full-schedule-format-dates/",
+   "at": "2026-12-29T05:53:20.000Z",
+   "source": "TalkEsport",
+   "about": "Three LAN stages, 1,024 open teams and 64 invited ones. Here are the dates, match counts and cut-offs for every round of BGIS 2027."
+  },
+  {
+   "title": "Skyesports Championship 2026 Gauntlet Day 2: Unsigned Hold On as the Top Three Close In",
+   "url": "https://zonestandings.com/news/skyesports-championship-2026-gauntlet-day-2-recap",
+   "at": "2026-12-29T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "Unsigned still lead The Gauntlet after 16 matches, but Team Tamilas and Vasista are within seven points. Team SouL climbed out of the drop zone, and eight matches remain."
+  },
+  {
+   "title": "Skyesports Championship 2026 BGMI Gauntlet Day 1 Points Table: Unsigned Esports Finish the Day on Top",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/skyesports-championship-2026-bgmi-points-table/",
+   "at": "2026-12-28T11:41:15.000Z",
+   "source": "TalkEsport",
+   "about": "Unsigned Esports lead The Gauntlet on 79 points at the end of Day 1 at the Skyesports Championship 2026. The table covers all 16 teams."
+  },
+  {
+   "title": "90 FPS vs 185 FPS: NS RedForce Coach Explains How Game for Peace Differs From PUBG Mobile",
+   "url": "https://www.talkesport.com/news/pubgm/90-fps-vs-185-fps-ns-redforce-coach-explains-how-game-for-peace-differs-from-pubg-mobile/",
+   "at": "2026-12-28T09:11:05.000Z",
+   "source": "TalkEsport",
+   "about": "NS RedForce, the most dominant PUBG Mobile team of 2026, who won five major titles this year, including PMPS 2026 Season 1, PMMI 2026, Korean Esports League 2026, PMPS 2026 Season 2, and BMIC 2026 in Mumbai, has ended their year in 16th place at PEL…"
+  },
+  {
+   "title": "BGMI Esports 2026: The Year SouL Ruled India but Not the World",
+   "url": "https://www.talkesport.com/news/bgmi-esports-2026-the-teams-and-players-who-defined-the-year/",
+   "at": "2026-12-28T04:25:56.000Z",
+   "source": "TalkEsport",
+   "about": "SouL and GodLike shared the big trophies at home, and Korea showed how far there is still to go. A look back at the teams, players and numbers that defined BGMI in 2026."
+  },
+  {
+   "title": "Skyesports Championship 2026 Gauntlet Day 1: Unsigned Lead, Team SouL in the Drop Zone",
+   "url": "https://zonestandings.com/news/skyesports-championship-2026-gauntlet-day-1-recap",
+   "at": "2026-12-28T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "Unsigned top The Gauntlet after eight matches with 79 points and two chicken dinners. Vasista are four behind, Team Tamilas also won twice, and Team SouL end Day 1 in the bottom four."
+  },
+  {
+   "title": "PUBG Mobile Winter Rumble 2026 Pakistan: Format, Dates, Prize Pool and PMNC 2027 Slots",
+   "url": "https://zonestandings.com/news/pubg-mobile-winter-rumble-2026-pakistan",
+   "at": "2026-12-28T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "Pakistan's 2026 PUBG Mobile Winter Rumble runs from 1 to 24 January with a PKR 600,000 prize pool. The top two teams qualify for the 2027 PMNC Pakistan Spring. Here's the format, schedule and how to register."
+  },
+  {
+   "title": "Team Outrage Pull Out of Skyesports Championship 2026 Hours After GDR Ringing Decision",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/team-outrage-pull-out-skyesports-championship-2026/",
+   "at": "2026-12-27T08:47:07.000Z",
+   "source": "TalkEsport"
+  },
+  {
+   "title": "Skyesports Takes No Action Against GDR Over Jonathan Ringing Claim at CEGC 2026",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/skyesports-no-action-gdr-jonathan-ringing-claim/",
+   "at": "2026-12-27T05:11:27.000Z",
+   "source": "TalkEsport"
+  },
+  {
+   "title": "Skyesports Championship 2026 Preview: Favourites, Format and Teams to Watch",
+   "url": "https://zonestandings.com/news/skyesports-championship-2026-preview-favourites-format",
+   "at": "2026-12-27T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "28 teams, five stages and the Smash Rule. The CEGC and Google Play Arena champions start in The Gauntlet on 27 December. Here's how the Skyesports Championship 2026 works and the teams most likely to win it."
+  },
+  {
+   "title": "How to Register for BGIS 2027: Dates, Steps and the Rules That Can Get Your Squad Rejected",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/how-to-register-for-bgis-2027/",
+   "at": "2026-12-26T18:34:34.000Z",
+   "source": "TalkEsport"
+  },
+  {
+   "title": "BGIS 2027 Prize Pool Starts at ₹2 Crore, Surat Gets Finals",
+   "url": "https://www.talkesport.com/mobile-gaming/bgmi/bgis-2027-prize-pool-surat-registration/",
+   "at": "2026-12-24T12:00:00Z",
+   "source": "TalkEsport"
+  },
+  {
+   "title": "BGMI Transfer Window 2026: Final List of Every Confirmed Move",
+   "url": "https://zonestandings.com/news/bgmi-transfer-window-2026-every-confirmed-move-so-far",
+   "at": "2026-12-24T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "The BGMI transfer window closed on 26 December. The final list of every confirmed roster move, from TAG signing the Gladiators lineup to Revenant XSpark's rebuild. Rosters are now locked for six months."
+  },
+  {
+   "title": "PUBG Mobile and BGMI 2026 in review: every champion of the year",
+   "url": "https://zonestandings.com/news/pubg-mobile-and-bgmi-2026-in-review-every-champion-of-the-year",
+   "at": "2026-12-22T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "From Team SouL's double to Pakistan's first global title and Nongshim RedForce's huge year: every major BGMI and PUBG Mobile champion of 2026, in order."
+  },
+  {
+   "title": "PUBG Mobile esports 2027 calendar: every event, dates and how teams qualify",
+   "url": "https://zonestandings.com/news/pubg-mobile-esports-2027-calendar",
+   "at": "2026-12-15T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "The full 2027 PUBG Mobile esports season: PMGO Season 1 in Indonesia, PMWC in the summer, PMGO Season 2 in October and PMGC 2027 in Egypt, plus how a team gets from the in-game qualifiers to the world final."
+  },
+  {
+   "title": "PMGC 2026 Grand Finals: team-by-team review of all 16 teams",
+   "url": "https://zonestandings.com/news/pmgc-2026-grand-finals-team-by-team-review",
+   "at": "2026-12-14T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "How every team performed at the PMGC 2026 Grand Finals in Istanbul: final place, best day, chicken dinners and standout players, from champions Dplus to Team SouL."
+  },
+  {
+   "title": "PUBG Mobile Smash Rule explained: how the PMGC champion is decided",
+   "url": "https://zonestandings.com/news/pubg-mobile-smash-rule-explained",
+   "at": "2026-12-14T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "What the Smash Rule is, how the Smash point is set, what happens when nobody converts it, and how it played out at PMGC 2025 and PMGC 2026."
+  },
+  {
+   "title": "Dplus win PMGC 2026: how the Grand Finals were won in Istanbul",
+   "url": "https://zonestandings.com/news/dplus-win-pmgc-2026-how-the-grand-finals-were-won-in-istanbul",
+   "at": "2026-12-13T00:00:00.000Z",
+   "source": "Zone Standings",
+   "about": "Dplus are the PUBG Mobile world champions. Four chicken dinners and 172 points across 19 matches beat Gaming Stars and Alpha7 Esports, in a final that ran an extra match when the Smash Rule went unclaimed"
+  }
+ ],
+ "gaps": [],
+ "stagePages": {
+  "skyesports-championship-2026-grand-finals": {
+   "event": "sky-champ-2026",
+   "name": "Grand Finals",
+   "start": "2027-01-11",
+   "end": "2027-01-14",
+   "done": 0,
+   "of": 24
+  },
+  "skyesports-championship-2026-the-final-survival": {
+   "event": "sky-champ-2026",
+   "name": "The Final Survival",
+   "start": "2027-01-07",
+   "end": "2027-01-07",
+   "done": 0,
+   "of": 6
+  },
+  "skyesports-championship-2026-the-conquest": {
+   "event": "sky-champ-2026",
+   "name": "The Conquest",
+   "start": "2027-01-04",
+   "end": "2027-01-06",
+   "done": 0,
+   "of": 18
+  },
+  "skyesports-championship-2026-the-vanguard": {
+   "event": "sky-champ-2026",
+   "name": "The Vanguard",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "done": 2,
+   "of": 12
+  },
+  "skyesports-championship-2026-the-gauntlet": {
+   "event": "sky-champ-2026",
+   "name": "The Gauntlet",
+   "start": "2026-12-28",
+   "end": "2026-12-30",
+   "done": 24,
+   "of": 24
+  }
+ },
+ "rounds": [
+  {
+   "eventId": "sky-champ-2026",
+   "slug": "skyesports-championship-2026-the-vanguard",
+   "url": "https://zonestandings.com/tournaments/skyesports-championship-2026-the-vanguard",
+   "name": "The Vanguard",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "done": 2,
+   "of": 12,
+   "rows": [
+    {
+     "team": "Higg Boson",
+     "rank": 1,
+     "total": 35,
+     "pos": 10,
+     "fin": 25,
+     "w": 1,
+     "by": [
+      27,
+      8
+     ]
+    },
+    {
+     "team": "Team Apex Gaming",
+     "rank": 2,
+     "total": 33,
+     "pos": 10,
+     "fin": 23,
+     "w": 0,
+     "by": [
+      20,
+      13
+     ]
+    },
+    {
+     "team": "Myth Official",
+     "rank": 3,
+     "total": 22,
+     "pos": 7,
+     "fin": 15,
+     "w": 0,
+     "mv": 5,
+     "by": [
+      7,
+      15
+     ]
+    },
+    {
+     "team": "GG Esports",
+     "rank": 4,
+     "total": 19,
+     "pos": 12,
+     "fin": 7,
+     "w": 1,
+     "mv": 10,
+     "by": [
+      2,
+      17
+     ]
+    },
+    {
+     "team": "GOSOLO RC",
+     "rank": 5,
+     "total": 17,
+     "pos": 6,
+     "fin": 11,
+     "w": 0,
+     "mv": -2,
+     "by": [
+      17,
+      0
+     ]
+    },
+    {
+     "team": "Orangutan",
+     "rank": 6,
+     "total": 17,
+     "pos": 1,
+     "fin": 16,
+     "w": 0,
+     "mv": -1,
+     "by": [
+      10,
+      7
+     ]
+    },
+    {
+     "team": "Naqsh Esports",
+     "rank": 7,
+     "total": 15,
+     "pos": 4,
+     "fin": 11,
+     "w": 0,
+     "mv": -3,
+     "by": [
+      13,
+      2
+     ]
+    },
+    {
+     "team": "Veltrik",
+     "rank": 8,
+     "total": 13,
+     "pos": 4,
+     "fin": 9,
+     "w": 0,
+     "mv": 5,
+     "by": [
+      3,
+      10
+     ]
+    },
+    {
+     "team": "Learn From Past",
+     "rank": 9,
+     "total": 10,
+     "pos": 4,
+     "fin": 6,
+     "w": 0,
+     "mv": -3,
+     "by": [
+      9,
+      1
+     ]
+    },
+    {
+     "team": "Santa Esports Titans",
+     "rank": 10,
+     "total": 10,
+     "pos": 2,
+     "fin": 8,
+     "w": 0,
+     "mv": 1,
+     "by": [
+      4,
+      6
+     ]
+    },
+    {
+     "team": "Astrix",
+     "rank": 11,
+     "total": 9,
+     "pos": 1,
+     "fin": 8,
+     "w": 0,
+     "mv": -4,
+     "by": [
+      8,
+      1
+     ]
+    },
+    {
+     "team": "Team 8Bit",
+     "rank": 12,
+     "total": 8,
+     "pos": 0,
+     "fin": 8,
+     "w": 0,
+     "by": [
+      4,
+      4
+     ]
+    },
+    {
+     "team": "Team Areeb",
+     "rank": 13,
+     "total": 6,
+     "pos": 3,
+     "fin": 3,
+     "w": 0,
+     "mv": 3,
+     "by": [
+      1,
+      5
+     ]
+    },
+    {
+     "team": "Zero Ark",
+     "rank": 14,
+     "total": 6,
+     "pos": 0,
+     "fin": 6,
+     "w": 0,
+     "mv": -5,
+     "by": [
+      4,
+      2
+     ]
+    },
+    {
+     "team": "CRQ",
+     "rank": 15,
+     "total": 4,
+     "pos": 0,
+     "fin": 4,
+     "w": 0,
+     "by": [
+      2,
+      2
+     ]
+    },
+    {
+     "team": "VR1 Esports",
+     "rank": 16,
+     "total": 4,
+     "pos": 0,
+     "fin": 4,
+     "w": 0,
+     "mv": -6,
+     "by": [
+      4,
+      0
+     ]
+    }
+   ],
+   "matches": [
+    {
+     "n": 1,
+     "map": "Rondo",
+     "day": 1,
+     "team": "Higg Boson",
+     "fin": 17
+    },
+    {
+     "n": 2,
+     "map": "Erangel",
+     "day": 1,
+     "team": "GG Esports",
+     "fin": 7
+    }
+   ],
+   "up": {
+    "n": 4,
+    "to": "The Conquest"
+   },
+   "down": {
+    "n": 12,
+    "to": "The Final Survival"
+   },
+   "at": "2027-01-02T08:45:12.153Z"
+  },
+  {
+   "eventId": "sky-champ-2026",
+   "slug": "skyesports-championship-2026-the-gauntlet",
+   "url": "https://zonestandings.com/tournaments/skyesports-championship-2026-the-gauntlet",
+   "name": "The Gauntlet",
+   "start": "2026-12-28",
+   "end": "2026-12-30",
+   "done": 24,
+   "of": 24,
+   "rows": [
+    {
+     "team": "Vasista Esports",
+     "rank": 1,
+     "total": 206,
+     "pos": 66,
+     "fin": 140,
+     "w": 1,
+     "by": [
+      11,
+      10,
+      8,
+      6,
+      0,
+      23,
+      13,
+      4,
+      24,
+      12,
+      0,
+      2,
+      0,
+      6,
+      9,
+      2,
+      7,
+      8,
+      7,
+      20,
+      3,
+      15,
+      6,
+      10
+     ]
+    },
+    {
+     "team": "Team SouL",
+     "rank": 2,
+     "total": 196,
+     "pos": 54,
+     "fin": 142,
+     "w": 3,
+     "mv": 3,
+     "by": [
+      5,
+      4,
+      0,
+      8,
+      7,
+      1,
+      4,
+      3,
+      6,
+      5,
+      9,
+      24,
+      14,
+      3,
+      1,
+      7,
+      8,
+      3,
+      23,
+      1,
+      8,
+      17,
+      9,
+      26
+     ]
+    },
+    {
+     "team": "Unsigned Esports",
+     "rank": 3,
+     "total": 193,
+     "pos": 76,
+     "fin": 117,
+     "w": 4,
+     "mv": -1,
+     "by": [
+      3,
+      16,
+      11,
+      19,
+      19,
+      0,
+      10,
+      1,
+      18,
+      10,
+      6,
+      0,
+      11,
+      0,
+      13,
+      0,
+      15,
+      17,
+      6,
+      6,
+      0,
+      6,
+      0,
+      6
+     ]
+    },
+    {
+     "team": "Revenant XSpark",
+     "rank": 4,
+     "total": 187,
+     "pos": 43,
+     "fin": 144,
+     "w": 1,
+     "mv": -1,
+     "by": [
+      3,
+      26,
+      3,
+      7,
+      14,
+      5,
+      1,
+      6,
+      6,
+      5,
+      3,
+      6,
+      25,
+      5,
+      5,
+      5,
+      11,
+      13,
+      4,
+      11,
+      10,
+      4,
+      1,
+      8
+     ]
+    },
+    {
+     "team": "Team Tamilas",
+     "rank": 5,
+     "total": 183,
+     "pos": 70,
+     "fin": 113,
+     "w": 4,
+     "mv": -1,
+     "by": [
+      6,
+      20,
+      1,
+      9,
+      0,
+      2,
+      5,
+      22,
+      8,
+      10,
+      18,
+      8,
+      13,
+      8,
+      2,
+      2,
+      7,
+      6,
+      3,
+      3,
+      18,
+      6,
+      1,
+      5
+     ]
+    },
+    {
+     "team": "Nebula Esports",
+     "rank": 6,
+     "total": 174,
+     "pos": 62,
+     "fin": 112,
+     "w": 2,
+     "mv": 1,
+     "by": [
+      8,
+      13,
+      6,
+      5,
+      3,
+      8,
+      6,
+      2,
+      6,
+      27,
+      2,
+      1,
+      6,
+      6,
+      6,
+      2,
+      0,
+      8,
+      5,
+      7,
+      13,
+      3,
+      24,
+      7
+     ]
+    },
+    {
+     "team": "WELT Esports",
+     "rank": 7,
+     "total": 173,
+     "pos": 69,
+     "fin": 104,
+     "w": 2,
+     "mv": -1,
+     "by": [
+      12,
+      1,
+      2,
+      0,
+      0,
+      8,
+      3,
+      14,
+      10,
+      11,
+      9,
+      3,
+      2,
+      7,
+      15,
+      18,
+      11,
+      14,
+      6,
+      1,
+      1,
+      14,
+      7,
+      4
+     ]
+    },
+    {
+     "team": "Wyld Fangs",
+     "rank": 8,
+     "total": 161,
+     "pos": 59,
+     "fin": 102,
+     "w": 1,
+     "by": [
+      4,
+      3,
+      5,
+      8,
+      5,
+      5,
+      3,
+      3,
+      14,
+      7,
+      1,
+      12,
+      6,
+      12,
+      9,
+      2,
+      3,
+      26,
+      2,
+      5,
+      15,
+      3,
+      6,
+      2
+     ]
+    },
+    {
+     "team": "Genesis Esports",
+     "rank": 9,
+     "total": 150,
+     "pos": 40,
+     "fin": 110,
+     "w": 2,
+     "by": [
+      14,
+      4,
+      2,
+      0,
+      16,
+      13,
+      1,
+      0,
+      4,
+      22,
+      1,
+      0,
+      3,
+      23,
+      0,
+      11,
+      4,
+      8,
+      2,
+      20,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "team": "Thunder Hawks",
+     "rank": 10,
+     "total": 148,
+     "pos": 57,
+     "fin": 91,
+     "w": 0,
+     "by": [
+      7,
+      12,
+      6,
+      11,
+      10,
+      7,
+      0,
+      11,
+      11,
+      8,
+      10,
+      4,
+      0,
+      3,
+      4,
+      0,
+      18,
+      2,
+      2,
+      1,
+      2,
+      7,
+      12,
+      0
+     ]
+    },
+    {
+     "team": "K9 Esports",
+     "rank": 11,
+     "total": 145,
+     "pos": 44,
+     "fin": 101,
+     "w": 1,
+     "by": [
+      29,
+      2,
+      4,
+      1,
+      11,
+      4,
+      6,
+      4,
+      2,
+      3,
+      1,
+      17,
+      0,
+      15,
+      6,
+      12,
+      2,
+      10,
+      3,
+      0,
+      1,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "team": "Epigrotive Gaming",
+     "rank": 12,
+     "total": 123,
+     "pos": 31,
+     "fin": 92,
+     "w": 1,
+     "by": [
+      10,
+      9,
+      11,
+      1,
+      5,
+      1,
+      9,
+      0,
+      11,
+      2,
+      3,
+      8,
+      1,
+      1,
+      0,
+      3,
+      24,
+      5,
+      3,
+      6,
+      3,
+      3,
+      3,
+      1
+     ]
+    },
+    {
+     "team": "Orangutan",
+     "rank": 13,
+     "total": 118,
+     "pos": 32,
+     "fin": 86,
+     "w": 1,
+     "by": [
+      6,
+      4,
+      20,
+      4,
+      0,
+      4,
+      2,
+      12,
+      4,
+      4,
+      11,
+      3,
+      0,
+      0,
+      10,
+      10,
+      3,
+      4,
+      4,
+      0,
+      2,
+      3,
+      8,
+      0
+     ]
+    },
+    {
+     "team": "Team 8Bit",
+     "rank": 14,
+     "total": 105,
+     "pos": 27,
+     "fin": 78,
+     "w": 1,
+     "by": [
+      4,
+      10,
+      4,
+      3,
+      0,
+      6,
+      19,
+      1,
+      4,
+      2,
+      4,
+      0,
+      1,
+      5,
+      5,
+      1,
+      6,
+      3,
+      10,
+      7,
+      1,
+      4,
+      4,
+      1
+     ]
+    },
+    {
+     "team": "Santa Esports Titans",
+     "rank": 15,
+     "total": 99,
+     "pos": 23,
+     "fin": 76,
+     "w": 0,
+     "by": [
+      1,
+      3,
+      1,
+      7,
+      0,
+      0,
+      5,
+      1,
+      3,
+      7,
+      8,
+      2,
+      3,
+      0,
+      2,
+      10,
+      4,
+      4,
+      10,
+      2,
+      12,
+      5,
+      0,
+      9
+     ]
+    },
+    {
+     "team": "Team Apex Gaming",
+     "rank": 16,
+     "total": 95,
+     "pos": 15,
+     "fin": 80,
+     "w": 0,
+     "by": [
+      9,
+      5,
+      4,
+      1,
+      2,
+      1,
+      3,
+      8,
+      8,
+      1,
+      5,
+      4,
+      7,
+      0,
+      3,
+      7,
+      6,
+      8,
+      2,
+      0,
+      2,
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   "matches": [
+    {
+     "n": 1,
+     "map": "Rondo",
+     "day": 1,
+     "team": "K9 Esports",
+     "fin": 19,
+     "mvp": "Taurus06",
+     "mf": 7
+    },
+    {
+     "n": 2,
+     "map": "Rondo",
+     "day": 1,
+     "team": "Team Tamilas",
+     "fin": 10,
+     "mvp": "Trace",
+     "mf": 10
+    },
+    {
+     "n": 3,
+     "map": "Erangel",
+     "day": 1,
+     "team": "Orangutan",
+     "fin": 10,
+     "mvp": "Romann",
+     "mf": 4
+    },
+    {
+     "n": 4,
+     "map": "Erangel",
+     "day": 1,
+     "team": "Unsigned Esports",
+     "fin": 9,
+     "mvp": "WhiteT1ger",
+     "mf": 4
+    },
+    {
+     "n": 5,
+     "map": "Erangel",
+     "day": 1,
+     "team": "Unsigned Esports",
+     "fin": 9,
+     "mvp": "Viper",
+     "mf": 7
+    },
+    {
+     "n": 6,
+     "map": "Miramar",
+     "day": 1,
+     "team": "Vasista Esports",
+     "fin": 13,
+     "mvp": "Pratik",
+     "mf": 4
+    },
+    {
+     "n": 7,
+     "map": "Miramar",
+     "day": 1,
+     "team": "Team 8Bit",
+     "fin": 9,
+     "mvp": "Shubh1",
+     "mf": 5
+    },
+    {
+     "n": 8,
+     "map": "Miramar",
+     "day": 1,
+     "team": "Team Tamilas",
+     "fin": 12,
+     "mvp": "Proton",
+     "mf": 5
+    },
+    {
+     "n": 9,
+     "map": "Rondo",
+     "day": 2,
+     "team": "Unsigned Esports",
+     "fin": 8,
+     "mvp": "Fragger",
+     "mf": 6
+    },
+    {
+     "n": 10,
+     "map": "Rondo",
+     "day": 2,
+     "team": "Nebula Esports",
+     "fin": 17,
+     "mvp": "ScaryJoD",
+     "mf": 8
+    },
+    {
+     "n": 11,
+     "map": "Erangel",
+     "day": 2,
+     "team": "Team Tamilas",
+     "fin": 8,
+     "mvp": "Proton",
+     "mf": 5
+    },
+    {
+     "n": 12,
+     "map": "Erangel",
+     "day": 2,
+     "team": "Team SouL",
+     "fin": 14,
+     "mvp": "Goblin",
+     "mf": 7
+    },
+    {
+     "n": 13,
+     "map": "Erangel",
+     "day": 2,
+     "team": "Revenant XSpark",
+     "fin": 15,
+     "mvp": "Trace",
+     "mf": 7
+    },
+    {
+     "n": 14,
+     "map": "Miramar",
+     "day": 2,
+     "team": "Genesis Esports",
+     "fin": 13,
+     "mvp": "Taurus06",
+     "mf": 5
+    },
+    {
+     "n": 15,
+     "map": "Miramar",
+     "day": 2,
+     "team": "Unsigned Esports",
+     "fin": 3,
+     "mvp": "Pratik",
+     "mf": 6
+    },
+    {
+     "n": 16,
+     "map": "Miramar",
+     "day": 2,
+     "team": "WELT Esports",
+     "fin": 8,
+     "mvp": "AimGod",
+     "mf": 5
+    },
+    {
+     "n": 17,
+     "map": "Rondo",
+     "day": 3,
+     "team": "Epigrotive Gaming",
+     "fin": 14,
+     "mvp": "Fierce",
+     "mf": 7
+    },
+    {
+     "n": 18,
+     "map": "Rondo",
+     "day": 3,
+     "team": "Wyld Fangs",
+     "fin": 16,
+     "mvp": "Pain",
+     "mf": 7
+    },
+    {
+     "n": 19,
+     "map": "Erangel",
+     "day": 3,
+     "team": "Team SouL",
+     "fin": 13,
+     "mvp": "Goblin",
+     "mf": 6
+    },
+    {
+     "n": 20,
+     "map": "Erangel",
+     "day": 3,
+     "team": "Genesis Esports",
+     "fin": 10,
+     "mvp": "Flash",
+     "mf": 6
+    },
+    {
+     "n": 21,
+     "map": "Erangel",
+     "day": 3,
+     "team": "Team Tamilas",
+     "fin": 8,
+     "mvp": "Goten",
+     "mf": 7
+    },
+    {
+     "n": 22,
+     "map": "Miramar",
+     "day": 3,
+     "team": "WELT Esports",
+     "fin": 4,
+     "mvp": "Pratik",
+     "mf": 5
+    },
+    {
+     "n": 23,
+     "map": "Miramar",
+     "day": 3,
+     "team": "Nebula Esports",
+     "fin": 14,
+     "mvp": "Mafiaa",
+     "mf": 4
+    },
+    {
+     "n": 24,
+     "map": "Miramar",
+     "day": 3,
+     "team": "Team SouL",
+     "fin": 16,
+     "mvp": "Legit",
+     "mf": 6
+    }
+   ],
+   "up": {
+    "n": 12,
+    "to": "The Conquest"
+   },
+   "down": {
+    "n": 4,
+    "to": "The Vanguard"
+   },
+   "at": "2026-12-30T13:28:59.152Z"
+  }
+ ]
+}

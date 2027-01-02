@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Trophy maker</title>
+<!-- Draws the trophies on the site. Our own 3D models, shaped after the real ones. Open this page and run await make() in the console: it returns each picture for site/cups. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Figtree:wght@800;900&display=swap">
+<style>body{margin:0;background:#14303f;display:flex;flex-wrap:wrap}canvas{width:300px}</style>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import { CUPS, studio } from '../site/cups3d.js';
+const W = 560, H = 760, PI = Math.PI;
+window.make = async () => {
+  await Promise.all([document.fonts.load('900 100px Figtree'), document.fonts.load('800 100px "Baloo 2"')]);
+  const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W * 2, H * 2); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.12; const env = studio(r), out = {};
+  for (const [name, build] of Object.entries(CUPS)) {
+    const s = new T.Scene(), g = new T.Group(); s.environment = env; build(g); g.rotation.y = name === 'BGIS' ? -.62 : -.28; s.add(g);
+    const k = new T.DirectionalLight(0xfff0d0, 2.2); k.position.set(-4, 6, 6); s.add(k); const b = new T.Box3().setFromObject(g), c = b.getCenter(new T.Vector3()), z = b.getSize(new T.Vector3());
+    const cam = new T.PerspectiveCamera(20, W / H, .1, 100), d = Math.max(z.y * 1.07, Math.max(z.x, 0) * 1.12 * H / W) / 2 / Math.tan(PI / 18); cam.position.set(0, c.y + d * .16, d + z.z / 2); cam.lookAt(0, c.y, 0); r.render(s, cam);
+    const o = document.createElement('canvas'); o.width = W; o.height = H; const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(r.domElement, 0, 0, W, H); document.body.append(o);
+    const sm = document.createElement('canvas'); sm.width = 280; sm.height = 380; const y = sm.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(o, 0, 0, 280, 380); out[name] = sm.toDataURL('image/webp', .86);
+  }
+  return out;
+};
+</script>
