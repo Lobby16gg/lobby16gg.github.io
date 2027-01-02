@@ -4,6 +4,7 @@ name: Check the site
 on:
   schedule: [{ cron: '41 1,7,13,19 * * *' }]
   workflow_dispatch:
+  push: { branches: [main], paths: ['.github/workflows/check.yml', 'scripts/check.mjs'] }
 permissions: { contents: read, issues: write }
 concurrency: { group: check, cancel-in-progress: false }
 jobs:

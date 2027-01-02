@@ -24,5 +24,12 @@ jobs:
       - name: Run the updater
         continue-on-error: true
         run: gh workflow run update.yml --ref main
+      # GitHub's own clock can skip the site check, so it is started from here whenever the last one is six hours old.
+      - name: Check the site four times a day
+        continue-on-error: true
+        run: |
+          last=$(gh run list --workflow check.yml --limit 1 --json createdAt --jq '.[0].createdAt // "2020-01-01T00:00:00Z"')
+          age=$(( $(date +%s) - $(date -d "$last" +%s) )); echo "Last site check ${age}s ago"
+          if [ "$age" -ge 21000 ]; then gh workflow run check.yml --ref main; fi
       - name: Start the next wait
         run: for i in 1 2 3; do gh workflow run timer.yml --ref main && exit 0; sleep 15; done; exit 1
